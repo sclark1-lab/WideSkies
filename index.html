@@ -2283,12 +2283,16 @@ addEventListener('blur',()=>{keys.f=keys.b=keys.l=keys.r=0;walk=0});
 // ---------- sizing ----------
 function resize(){
  const w=stage.clientWidth;if(!w)return;
- const h=w<640?Math.round(Math.min(Math.max(400,innerHeight-stage.getBoundingClientRect().top-window.scrollY-14),w*2.3)):Math.round(Math.max(380,Math.min(680,w*.58)));
+ // On phones, fill the visible screen. Inside another page (like a preview frame) the reported window
+ // height can be far taller than the phone, so cap it by the real screen height there.
+ let emb=false;try{emb=window.self!==window.top}catch(e){emb=true}
+ const vv=window.visualViewport,avail=Math.min(innerHeight,vv&&vv.height||innerHeight,emb?screen.height*.75:1e9);
+ const h=w<640?Math.round(Math.min(Math.max(360,avail-stage.getBoundingClientRect().top-window.scrollY-14),emb?w*1.6:w*2.3)):Math.round(Math.max(380,Math.min(680,w*.58)));
  if(w===vw&&h===vh)return;vw=w;vh=h;
  R3.setSize(vw,vh,false);glc.style.height=vh+'px';camera.aspect=vw/vh;camera.updateProjectionMatrix();
  const dpr=Math.min(2,window.devicePixelRatio||1);ovc.width=Math.round(vw*dpr);ovc.height=Math.round(vh*dpr);ovc.style.height=vh+'px';oc.setTransform(dpr,0,0,dpr,0,0);
 }
-const ro=new ResizeObserver(resize);ro.observe(stage);
+const ro=new ResizeObserver(resize);ro.observe(stage);addEventListener('resize',()=>{vw=0;resize()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{vw=0;resize()});
 
 // ---------- persistence ----------
 function snap(){return{found:st.found,feathers:st.feathers,mammals:st.mammals,hab:st.hab,gf:st.gf,fday:st.fday,gseen:st.gseen}}
