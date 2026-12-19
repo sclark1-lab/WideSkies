@@ -1,6 +1,6 @@
 // Wide Skies offline support: keeps a copy of the game so it opens without internet.
 // Each launch uses the saved copy right away and quietly fetches any update for next time.
-const CACHE = 'wide-skies-v7';
+const CACHE = 'wide-skies-v13';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 self.addEventListener('install', e => {

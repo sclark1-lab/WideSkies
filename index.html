@@ -72,6 +72,25 @@ h1{font-size:clamp(34px,6vw,50px)}
 .bino[aria-pressed=true]{background:var(--acc);color:#1a1a1a}
 .crouch{bottom:72px}.bino.sit{bottom:132px}.bino.sit[aria-pressed=true]{background:var(--acc);color:#1a1a1a}.bino[hidden]{display:none}
 .gnext{margin:14px 0 4px;font-size:15px}
+.casebtn{display:inline-flex;align-items:center;gap:7px;font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;margin-left:auto;margin-right:12px}
+.casebtn:hover{border-color:#e0a020}
+.tr .fc{pointer-events:auto;cursor:pointer;border-radius:999px;padding:2px 6px;margin:-2px -6px}.hud.tr{pointer-events:auto}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.box{display:flex;flex-direction:column;gap:2px}.box canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.box b{font-size:15px;margin-top:4px}.box small{color:var(--mute);font-size:13px}.box.empty b{color:var(--mute)}.box.full small{color:#8a6a10;font-weight:700}
+@media(max-width:480px){.cases{grid-template-columns:repeat(2,1fr);gap:10px}.casebtn{font-size:13px;padding:6px 10px;margin-right:0}}
+.tr .cc{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700}.tr .cc.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.35)}}
+.tools button{position:relative}.tbadge{position:absolute;top:4px;right:4px;min-width:17px;height:17px;border-radius:9px;background:#e8442a;color:#fff;font:700 11px/17px "Atkinson Hyperlegible",Verdana,sans-serif;font-style:normal;text-align:center;padding:0 4px}.tbadge[hidden]{display:none}
+.pcard h3{font-size:19px;margin:18px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pcard h3 small{font:400 13px "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--mute)}
+.tasks,.shop{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tasks li,.shop li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tasks li>div,.shop li>div:first-child{flex:1;display:flex;flex-direction:column;gap:4px}.tasks li span,.shop li span{font-size:13px;color:var(--mute)}
+.tasks li .prog{margin:2px 0}.tasks li em,.shop li em{font-style:normal;font-weight:700;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.tasks li.done{background:var(--card)}.tasks li.done b{color:var(--mute);text-decoration:line-through}
+.shop li .own{color:#2e7d4f;font-weight:700}.shop li.got{background:var(--card)}
+.sbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.sb{display:inline-flex;align-items:center;gap:4px;font:700 14px "Atkinson Hyperlegible",Verdana,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer}
+.sb:disabled{opacity:.45;cursor:not-allowed}.sb.put{background:var(--acc);border-color:var(--acc);color:#1a1a1a}
+.coinbal{display:inline-flex;align-items:center;gap:6px;font-size:17px;margin:6px 0 2px;background:var(--card);border-radius:999px;padding:6px 14px}.feedon{background:#fff4d6;border-radius:10px;padding:8px 12px;margin:10px 0 0}
 .gear{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .gear li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--mute)}
 .gear li svg{flex:none;color:var(--mute)}.gear li div{display:flex;flex-direction:column;flex:1}.gear li b{color:var(--ink)}.gear li span{font-size:14px}
@@ -98,7 +117,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .tl ol{list-style:none;margin:3px 0 0;padding:0;font-size:13px;color:#d6e3dc}
 .tl ol li{display:flex;justify-content:space-between;gap:12px}
 .tl .cr{display:inline-block;background:var(--acc);color:#1a1a1a;font-weight:700;font-size:12px;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px}
-@media(max-width:480px){.tl{padding:7px 10px 8px;font-size:13px;max-width:58%}.tr{padding:6px 9px;gap:6px}.tr>span:not(.fc){display:none}.tr .meter{width:46px}.tr .fc{margin-right:0}.tl .tm b{font-size:21px}.tl .sun,.tl ol{font-size:12px}.tl ol li:nth-child(n+3){display:none}}
+@media(max-width:480px){.tl{padding:7px 10px 8px;font-size:13px;max-width:58%}.tr{padding:6px 9px;gap:6px}.tr>span:not(.fc):not(.cc){display:none}.tr .meter{width:46px}.tr .fc{margin-right:0}.tl .tm b{font-size:21px}.tl .sun,.tl ol{font-size:12px}.tl ol li:nth-child(n+3){display:none}}
 .tr{top:10px;right:10px;display:flex;align-items:center;gap:8px}
 .fc{display:flex;align-items:center;gap:4px;margin-right:6px}.fc b{font-size:15px}
 .fprog{width:100%;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.fprog i{display:block;height:100%;background:var(--acc)}
@@ -107,8 +126,9 @@ h1{font-size:clamp(34px,6vw,50px)}
 .meter i{display:block;height:100%;width:0;background:var(--acc)}
 .boot{min-height:300px;display:grid;place-content:center;padding:24px;text-align:center;color:#e8f0ec;font-size:17px;max-width:520px;margin:0 auto}
 .boot b{display:block;font-size:20px;margin-bottom:6px}
-@media(max-width:480px){.tools button{padding:0 11px;font-size:15px;gap:5px}.lbl-long{display:none}.bino{bottom:72px}.bino.crouch{bottom:132px}.bino.sit{bottom:192px}.pcard .grid{grid-template-columns:repeat(2,1fr);gap:8px}.pcard .guide{padding:20px 14px 24px}}
+@media(max-width:480px){.tools{gap:4px;left:6px}.tools button{padding:0 7px;font-size:13px;gap:4px;min-width:40px}.tools button svg{width:18px;height:18px}.lbl-long{display:none}.bino{bottom:72px}.bino.crouch{bottom:132px}.bino.sit{bottom:192px}.pcard .grid{grid-template-columns:repeat(2,1fr);gap:8px}.pcard .guide{padding:20px 14px 24px}}
 @media(min-width:481px){.lbl-short{display:none}}
+@media(max-width:374px){.tools .lbl-short{display:none}.tools button{min-width:46px;justify-content:center}}
 .pcard .guide>.ghead:first-child{padding-right:56px}
 @media(max-width:640px){.top{padding:12px 0 0}h1{font-size:30px}.top p{display:none}.ctl{gap:6px;margin:8px 0 10px}.ctl>div{width:100%}.ctl .lab{display:none}.ctl .grp{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.ctl .chip{flex:none;min-height:40px;padding:8px 13px;font-size:14px}.wrap{padding:0 10px}.stage{border-radius:12px}}
 .snd{position:absolute;top:50px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(8,18,14,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -166,12 +186,13 @@ dt{color:var(--mute)}dd{margin:0}
       <canvas id="ov" aria-hidden="true"></canvas>
       <div class="lens"></div>
       <div class="hud tl" id="where"></div>
-      <div class="hud tr"><span class="fc" title="Feathers collected"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 4C11 4 6 9 5 18l-1 2 1.5.5 1-2C14 18 19 12 20 4z" fill="#f4b400"/><path d="M5.5 18.5 15 9" stroke="#163a2e" stroke-width="1.3"/></svg><b id="fcount">0</b></span><span>Patience</span><div class="meter"><i id="pat"></i></div></div>
+      <div class="hud tr"><span class="fc" title="Feathers collected"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 4C11 4 6 9 5 18l-1 2 1.5.5 1-2C14 18 19 12 20 4z" fill="#f4b400"/><path d="M5.5 18.5 15 9" stroke="#163a2e" stroke-width="1.3"/></svg><b id="fcount">0</b></span><span class="cc" title="Coins"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f4b400" stroke="#b07a00" stroke-width="1.5"/><path d="M12 7.5v9M9.5 10h4a1.8 1.8 0 0 1 0 3.6h-3" fill="none" stroke="#7a5200" stroke-width="1.6" stroke-linecap="round"/></svg><b id="ccount">0</b></span><span>Patience</span><div class="meter"><i id="pat"></i></div></div>
       <div class="walk" aria-hidden="true"><button id="wf" tabindex="-1" aria-label="Walk forward">▲</button><button id="wb" tabindex="-1" aria-label="Walk backward">▼</button></div>
       <div class="tools">
         <button id="openGuide" aria-haspopup="dialog" title="Field guide (G)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 5.8v13.6" stroke="currentColor" stroke-width="2"/></svg><span class="lbl-long">Field guide</span><span class="lbl-short">Guide</span></button>
         <button id="openHab" aria-haspopup="dialog" title="Change habitat (H)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 19l6.5-10 4 6 2.5-3.5L22 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="6" r="2" fill="currentColor"/></svg><span>Habitat</span></button>
-        <button id="openGear" aria-haspopup="dialog" title="Gear (K)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 7V5a4 4 0 0 1 8 0v2M5 7h14l-1 14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6" stroke="currentColor" stroke-width="2"/></svg><span>Gear</span></button>
+        <button id="openTasks" aria-haspopup="dialog" title="Challenges (T)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><span class="lbl-long">Challenges</span><span class="lbl-short">Tasks</span><i class="tbadge" id="taskBadge" hidden></i></button>
+        <button id="openGear" aria-haspopup="dialog" title="Gear and shop (K)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 7V5a4 4 0 0 1 8 0v2M5 7h14l-1 14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6" stroke="currentColor" stroke-width="2"/></svg><span>Gear</span></button>
         <button id="openHelp" aria-haspopup="dialog" aria-label="How to play" title="How to play (I)"><span style="font-size:20px">?</span></button>
       </div>
       <button class="bino" id="bino" aria-pressed="false">Binoculars</button>
@@ -191,6 +212,7 @@ dt{color:var(--mute)}dd{margin:0}
 <section class="guide">
   <div class="ghead">
     <h2 id="gTitle">Field guide</h2>
+    <button class="casebtn" id="openCase"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 4C11 4 6 9 5 18l-1 2 1.5.5 1-2C14 18 19 12 20 4z" fill="#f4b400"/><path d="M5.5 18.5 15 9" stroke="#163a2e" stroke-width="1.3"/></svg>Feather case</button>
     <div class="tally" id="tally"></div>
   </div>
   <div class="tiers" id="tiers"></div>
@@ -201,6 +223,18 @@ dt{color:var(--mute)}dd{margin:0}
   <div class="tiers" id="mbadges"></div>
   <div class="grid" id="mgrid"></div>
   <button class="reset" id="reset">Reset field guide</button>
+</section>
+</div>
+</div>
+
+<div class="panel" id="pCase" hidden>
+<div class="pcard wide" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+<button class="x" data-close aria-label="Close feather case">×</button>
+<section class="guide">
+  <div class="ghead"><h2 id="cTitle">Feather display case</h2><div class="tally" id="caseTally"></div></div>
+  <p class="hint">Every bird has four kinds of feathers: a stiff wing feather for flying, a tail feather for steering, a colorful body feather, and soft down that keeps it warm. Find all four to complete a bird's shadow box. Birds only drop feathers you still need.</p>
+  <div class="grp gf" id="cf" role="group" aria-label="Filter display case by habitat"></div>
+  <div class="cases" id="caseGrid"></div>
 </section>
 </div>
 </div>
@@ -218,10 +252,22 @@ dt{color:var(--mute)}dd{margin:0}
 <div class="panel" id="pGear" hidden>
 <div class="pcard small" role="dialog" aria-modal="true" aria-labelledby="kTitle">
 <button class="x" data-close aria-label="Close gear">×</button>
-<h2 id="kTitle">Your gear</h2>
+<h2 id="kTitle">Gear &amp; shop</h2>
+<div class="coinbal" id="coinBal"></div>
+<div id="shopList"></div>
+<h3>Earned gear</h3>
 <p class="hint">Log more birds and mammals in your field guide to earn better equipment.</p>
 <div class="gnext" id="gearNext"></div>
 <ul class="gear" id="gearList"></ul>
+</div>
+</div>
+
+<div class="panel" id="pTasks" hidden>
+<div class="pcard small" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+<button class="x" data-close aria-label="Close challenges">×</button>
+<h2 id="tTitle">Challenges</h2>
+<p class="hint">Complete challenges to earn coins, then spend them in the shop. Each bird only counts once, so look for new individuals.</p>
+<div id="taskList"></div>
 </div>
 </div>
 
@@ -236,14 +282,15 @@ dt{color:var(--mute)}dd{margin:0}
 <li><b>Binoculars</b> (<kbd>B</kbd>) zoom in. <b>Crouch</b> (<kbd>C</kbd>) lets you sneak up slowly, because walking right up to animals scares them off.</li>
 <li><b>Listen:</b> every bird has its own song, and you will often hear one before you see it. Sounds come from the bird's direction, so headphones help. Each habitat also has its own sounds, like wind, waves, crickets and frogs, which change with the season and time of day. In the field guide, tap Hear its call to learn each song. Tap the speaker button (or press <kbd>M</kbd>) to turn sound off.</li>
 <li><b>Weather</b> changes every 2 to 4 hours of real time. Rain and storms send most songbirds and hawks into cover, but ducks, herons and gulls carry on. Windy days bring out soaring hawks, snow keeps winter finches feeding, and fog hides distant birds, so listen for them. The clock panel shows what is coming next.</li>
+<li><b>Challenges:</b> new daily and weekly challenges earn coins (tap Challenges or press <kbd>T</kbd>). Each individual bird only counts once. Spend coins in <b>Gear &amp; shop</b> on feeder food, which draws birds to you for 10 minutes, and on handy tools.</li>
 <li><b>Benches:</b> walk up to a bench and tap Sit (or press <kbd>E</kbd>). Sitting quietly builds patience twice as fast, and walking again stands you up.</li>
 <li><b>Gear:</b> log more species to earn quiet boots, better binoculars, camouflage and more. Tap Gear to see what you have and what is next.</li>
 <li><b>Patience:</b> stand still and the meter fills, drawing shy, rare birds closer.</li>
 <li><b>Real time:</b> day and night follow your real clock, so night birds and mammals only come out when it is really night. The season changes every day at midnight, so a full year passes every 4 days.</li>
 <li><b>Rare animals</b> aren't around every day. If you can't find one, try another day, season or time of day.</li>
-<li><b>Feathers:</b> tap glinting feathers to collect them. The extremely rare birds only appear after you collect 10 of their feathers, and only a few of their feathers turn up each day.</li>
+<li><b>Feathers:</b> walk up to glinting feathers to collect them. Every bird has four kinds (wing, tail, body and down) to fill its shadow box in your <b>feather display case</b> (tap the feather counter or press <kbd>F</kbd>). The extremely rare birds only appear once you have all four of their feathers, and their feathers only turn up on some days.</li>
 <li><b>Mammals:</b> find every one to earn golden binoculars.</li>
-<li><b>Shortcuts:</b> <kbd>G</kbd> field guide, <kbd>H</kbd> habitat, <kbd>I</kbd> these instructions, <kbd>K</kbd> gear, <kbd>E</kbd> sit, <kbd>Esc</kbd> close.</li>
+<li><b>Shortcuts:</b> <kbd>G</kbd> field guide, <kbd>H</kbd> habitat, <kbd>I</kbd> these instructions, <kbd>K</kbd> gear, <kbd>F</kbd> feather case, <kbd>T</kbd> challenges, <kbd>E</kbd> sit, <kbd>Esc</kbd> close.</li>
 </ul>
 <button class="go" data-close style="margin-top:8px">Start exploring</button>
 </div>
@@ -582,7 +629,7 @@ function portrait(cv,sp,sil){
 
 // ---------- state ----------
 const KEY='wideSkies.v1';
-const st={hab:'Y',season:'w',tod:'day',found:{},feathers:{},mammals:{},gf:'all',fday:{}};
+const st={hab:'Y',season:'w',tod:'day',found:{},fset:{},mammals:{},gf:'all',cf:'all',fday:{}};
 function dayOfYear(d){return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
 function sunTimes(d){const dl=12+3.1*Math.cos(2*Math.PI*(dayOfYear(d)-172)/365),jan=new Date(d.getFullYear(),0,1).getTimezoneOffset(),jul=new Date(d.getFullYear(),6,1).getTimezoneOffset(),dst=d.getTimezoneOffset()<Math.max(jan,jul),noon=12.6+(dst?1:0);return[noon-dl/2,noon+dl/2]}
 function realTod(d){const [r,s]=sunTimes(d),h=d.getHours()+d.getMinutes()/60;if(h>=r-.75&&h<r+.75)return'dawn';if(h>=r+.75&&h<s-.75)return'day';if(h>=s-.75&&h<s+.75)return'dusk';return'night'}
@@ -775,6 +822,14 @@ function groundTex(kind,rep){
 }
 const leafTex=()=>canTex(256,(x,S,R)=>{x.fillStyle='#e2e2e2';x.fillRect(0,0,S,S);
  for(let i=0;i<2600;i++){const px=R()*S,py=R()*S,rr=2+R()*5,v=R();x.fillStyle=v<.55?`rgba(0,0,0,${.1+R()*.28})`:`rgba(255,255,255,${.12+R()*.35})`;wrapDo(S,px,py,rr,(a,b)=>{x.beginPath();x.ellipse(a,b,rr,rr*.6,R()*3,0,7);x.fill()})}},2,2);
+let BGEO=null;
+function bigTreeGeo(){if(BGEO)return BGEO;
+ const t=new THREE.CylinderGeometry(.55,1,1,16,12).translate(0,.5,0),p=t.attributes.position,uv=t.attributes.uv;
+ for(let i=0;i<p.count;i++){const y=p.getY(i);if(y<.1){const k=1+Math.pow((.1-y)/.1,2)*.55;p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k)}}
+ for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*2,uv.getY(i)*6);t.computeVertexNormals();
+ const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(1,0);sh.quadraticCurveTo(.1,.08,0,1);sh.lineTo(0,0);
+ const f=new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false,curveSegments:14}).translate(0,0,-.5);f.computeVertexNormals();
+ return BGEO={trunk:t,fin:f}}
 const barkTex=()=>canTex(256,(x,S,R)=>{x.fillStyle='#d0d0d0';x.fillRect(0,0,S,S);
  for(let i=0;i<260;i++){const px=R()*S,w=1+R()*4,dk=R()<.7;x.fillStyle=dk?`rgba(0,0,0,${.15+R()*.35})`:`rgba(255,255,255,${.1+R()*.2})`;let py=R()*S;const l=20+R()*90;x.fillRect(px,py,w,l);if(py+l>S)x.fillRect(px,py-S,w,l)}
  for(let i=0;i<120;i++){x.fillStyle='rgba(0,0,0,.25)';x.fillRect(R()*S,R()*S,3+R()*10,1.5)}},2,3);
@@ -884,7 +939,7 @@ function build(){
  if(h==='B'){const dx=TRAIL.B.f(-9.5);Z.decks.push({a:[dx,-9.5],b:[dx,-21],w:1.7,y:Math.max(.45,hAt(dx,-9.5)+.1),rail:0})}
  const TR=TRAIL[h]||null,onTrail=(x,z,m)=>TR&&z>TR.z0-1&&z<TR.z1+1&&Math.abs(x-TR.f(z))<TR.w/2+(m||0);
  const L={trunk:[],branch:[],blob:[],tiers:[[],[],[]],snows:[[],[],[]],flower:[],rocks:[[],[],[]],shrub:[],box:[],stick:[],col:[],farTree:[],farPine:[],mtn:[[],[],[]],mesa:[[],[]],cloud:[],
-  gTall:[],gLawn:[],gShort:[],gDune:[],gReed:[],walls:[],gable:[],roof:[],trim:[],glass:[],brick:[],dark:[]};
+  bigTrunk:[],fin:[],gTall:[],gLawn:[],gShort:[],gDune:[],gReed:[],walls:[],gable:[],roof:[],trim:[],glass:[],brick:[],dark:[]};
  // terrain
  const size=h==='B'||h==='D'?640:460,seg=coarse?160:230,tg=own(new THREE.PlaneGeometry(size,size,seg,seg).rotateX(-Math.PI/2));
  const pa=tg.attributes.position,cols=new Float32Array(pa.count*3),gc=new THREE.Color(GROUND[h][s]),sand=new THREE.Color(h==='C'?'#c2ac7c':'#6b5b42'),dry=new THREE.Color(h==='C'?'#e6dcc4':'#000');
@@ -958,10 +1013,9 @@ function build(){
  // rainforest trees
  const RFOL=['#2f6a30','#2a5e2c','#3a7a34','#24552a','#336f2e'];
  const emergent=(x,z,hh)=>{
-  const y=hAt(x,z),tr=.42+hh*.012;L.trunk.push({p:[x,y-.3,z],s:[tr,hh*.86,tr],c:vary('#b8ae9a',.06)});
+  const y=hAt(x,z),tr=.42+hh*.012,bc=vary('#a39c86',.05);L.bigTrunk.push({p:[x,y-.3,z],s:[tr,hh*.86,tr],c:bc});
   const nb=4+(rnd()*2|0);
-  for(let i=0;i<nb;i++){const a=i/nb*6.283+rnd()*.5,ca=Math.cos(a),sa=Math.sin(a),bc=vary('#968c78',.05);
-   for(let k=0;k<3;k++){const dd=tr*(1+k*.55),ln=tr*.9;L.box.push({p:[x+ca*dd,y-.25,z+sa*dd],s:[ln,hh*(.07-k*.02)+.2,.09],r:[0,-a,0],c:bc})}}
+  for(let i=0;i<nb;i++){const a=i/nb*6.283+(rnd()-.5)*.6,len=tr*(3+rnd()*1.6),ht=hh*(.09+rnd()*.05);L.fin.push({p:[x,y-.25,z],s:[len,ht,.17],r:[0,-a,0],c:vary(bc,.03)})}
   const cy=y+hh*.86,cr=hh*.36;
   for(let i=0;i<6;i++){const a=rnd()*6.283,el=.35+rnd()*.35,d=new V3(Math.cos(a)*Math.cos(el),Math.sin(el),Math.sin(a)*Math.cos(el)),by=y+hh*(.66+rnd()*.12),len=cr*(.8+rnd()*.3);
    L.branch.push({p:[x,by,z],q:Q.clone().setFromUnitVectors(UP,d),s:[tr*.32,len,tr*.32],c:'#a89e8a'});const tip=new V3(x,by,z).addScaledVector(d,len);Z.perch.push({p:tip.clone().add(new V3(0,.15,0)),occ:null});
@@ -1048,6 +1102,36 @@ function build(){
   for(const [x,,z] of spots(12,8,45,y=>y<-.3))snag(x,z,4+rnd()*3);
   grassF(L.gShort,N(w?900:5000),0,60,.25,.6,GRASS[s],y=>y>.25);
   rocks(8,6,50,y=>y>.25);
+  // wet meadow on the grass side
+  const clr=(x,z)=>Math.hypot(x,z-5)>3&&!Z.decks.some(d=>segD(x,z,d)<d.w/2+.6);
+  const sedge=s==='w'?'#a8956a':s==='f'?'#a89a5a':s==='s'?'#6aa040':'#5a8a34';
+  for(const [cx,,cz] of spots(N(48),5,62,y=>y>.3)){const rr=1.5+rnd()*3,n=30+(rnd()*40|0);
+   for(let k=0;k<n;k++){const a=rnd()*6.283,d=Math.sqrt(rnd())*rr,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d,y=hAt(x,z);if(y<.25||!clr(x,z))continue;
+    const wd=.7+rnd()*.5;L.gTall.push({p:[x,y-.04,z],s:[wd,.6+rnd()*.7,wd],r:[0,rnd()*6.28,0],c:vary(sedge,.1)})}}
+  const willow=(x,z,hh)=>{const y=hAt(x,z),tr=hh*.055,lc=s==='f'?'#c8b040':s==='s'?'#a8c860':'#7f9e42';
+   L.trunk.push({p:[x,y-.2,z],s:[tr,hh*.5,tr],c:'#5e5040'});
+   for(let i=0;i<5;i++){const a=i/5*6.283+rnd()*.5,el=.55+rnd()*.4,d=new V3(Math.cos(a)*Math.cos(el),Math.sin(el),Math.sin(a)*Math.cos(el)),by=y+hh*(.4+rnd()*.12),len=hh*(.3+rnd()*.1);
+    L.branch.push({p:[x,by,z],q:Q.clone().setFromUnitVectors(UP,d),s:[tr*.35,len,tr*.35],c:'#5e5040'});const tip=new V3(x,by,z).addScaledVector(d,len);Z.perch.push({p:tip.clone(),occ:null});
+    if(w)for(let k=0;k<5;k++){const ll=hh*(.25+rnd()*.2);L.stick.push({p:[tip.x+(rnd()-.5)*.8,tip.y-ll,tip.z+(rnd()-.5)*.8],s:[.012,ll,.012],c:'#c8a040'})}}
+   if(!w)for(let k=0;k<18;k++){const a=rnd()*6.283,d=Math.sqrt(rnd())*hh*.36,br=hh*(.08+rnd()*.05),by=y+hh*(.5+rnd()*.3);
+    L.blob.push({p:[x+Math.cos(a)*d,by,z+Math.sin(a)*d],s:[br*.75,br*1.7,br*.75],r:[0,rnd()*3,0],c:vary(lc,.07)})}
+   Z.trunk.push({x,z,r:tr*.8,y0:y+hh*.15,y1:y+hh*.45})};
+  for(const [x,,z] of spots(N(8),8,55,(y,x,z)=>y>.3&&y<1.1&&clr(x,z)))willow(x,z,6+rnd()*3);
+  for(const [x,,z] of spots(N(12),22,78,(y,x,z)=>y>.5&&z>0))decid(x,z,8+rnd()*5,false);
+  const thick=s==='w'?'#8a3428':s==='f'?'#8e4436':s==='s'?'#6a9a48':'#4a7a3a';
+  for(const [cx,,cz] of spots(N(24),7,62,y=>y>.3)){const k=3+(rnd()*4|0);
+   for(let i=0;i<k;i++){const x=cx+(rnd()-.5)*3,z=cz+(rnd()-.5)*3,y=hAt(x,z);if(y<.25||!clr(x,z))continue;const sc=.45+rnd()*.6;
+    if(w){for(let j=0;j<7;j++){const d=new V3(rnd()-.5,2.4,rnd()-.5).normalize();L.stick.push({p:[x,y,z],q:Q.clone().setFromUnitVectors(UP,d),s:[.02,sc*1.8,.02],c:vary(thick,.08)})}}
+    else{L.shrub.push({p:[x,y+sc*.4,z],s:[sc,sc*.75,sc],r:[0,rnd()*3,0],c:vary(thick,.08)});if(s==='u'&&rnd()<.5)for(let j=0;j<4;j++){const a=rnd()*6.283;L.flower.push({p:[x+Math.cos(a)*sc*.85,y+sc*(.5+rnd()*.5),z+Math.sin(a)*sc*.85],s:[.06,.05,.06],c:'#f4f2e8'})}}
+    if(i===0)Z.perch.push({p:new V3(x,y+sc*1.1,z),occ:null})}}
+  // seasonal wildflowers: [colour, min height, max height, head size]
+  const WF={s:[['#5a5ad0',.5,.85,1],['#f0d020',.2,.35,.9],['#f6f4ec',.3,.5,.8]],
+   u:[['#e07aaa',.8,1.2,1.2],['#c07aa0',1.2,1.8,1.9],['#d42030',.7,1.1,.9],['#f4f2e8',.8,1.3,1.4]],
+   f:[['#e8c020',.8,1.3,1.5],['#8a5ac8',.6,1.1,1],['#e8c020',.7,1.2,1.3],['#b8a0e0',.5,.9,.9]],
+   w:[['#6a5040',.8,1.4,1.2],['#7a6650',.6,1.1,.9]]};
+  for(const [cx,,cz] of spots(N(s==='w'?25:55),4,58,y=>y>.3)){const sp=pick(WF[s]),k=4+(rnd()*9|0);
+   for(let i=0;i<k;i++){const x=cx+(rnd()-.5)*2.6,z=cz+(rnd()-.5)*2.6,y=hAt(x,z);if(y<.25||!clr(x,z))continue;const hh=sp[1]+rnd()*(sp[2]-sp[1]),f=sp[3];
+    L.stick.push({p:[x,y-.02,z],s:[.012,hh,.012],c:w?'#6a5a42':'#4a7a34'});const fc=vary(sp[0],.06);for(let j=0;j<4;j++)L.flower.push({p:[x+(rnd()-.5)*.09*f,y+hh-j*.035*f,z+(rnd()-.5)*.09*f],s:[.045*f,.03*f,.045*f],c:fc})}}
   farForest(1400,FAR[s],false);
  }else if(h==='C'){
   for(let g=0;g<3;g++){const bx=-30+g*30+rnd()*8;for(let k=0;k<4;k++){const x=bx+k*1.6,z=-13.5-k*.3,y=hAt(x,z),hh=2.6-k*.25;L.col.push({p:[x,y-.5,z],s:[.17,hh-y+.5,.17],c:vary('#5a4a3a',.06)});Z.perch.push({p:new V3(x,hh+.02,z),occ:null})}}
@@ -1156,6 +1240,12 @@ function build(){
    if(rnd()<.16&&s!=='f'){const c=pick(['#fbfbf4','#f4c6d6']);L.dcap.push({p:[x+r*.3,.03,z],s:[.07,.06,.07],c})}}
   for(const [x,,z] of spots(3,9,30,y=>y<-.4)){put(L.dbox,x,-.8,z,0,0,0,0,.1,2.9,.1,'#6b5038');put(L.dbox,x,1.9,z,0,0,0,0,.34,.5,.34,'#7a5e44');L.droof.push({p:[x,2.4,z],r:[0,0,0],s:[.32,.18,.32],c:'#5a4a40'});
    put(L.dcol,x,2.2,z,Math.atan2(x,z-5),0,0,-.175,.06,.012,.06,'#1d1a17',Math.PI/2);perch(new V3(x,2.6,z))}
+  // meadow bench, tree swallow boxes and fallen logs on the grass side
+  bench(-8,3.2,.25);
+  for(const [x,z] of [[9,9],[-15,13],[17,20],[-4,24]]){const y=meshH(x,z),yaw=Math.atan2(x,z-5);
+   put(L.dbox,x,y-.3,z,0,0,0,0,.08,1.9,.08,'#6b5038');put(L.dbox,x,y+1.55,z,yaw,0,0,0,.24,.32,.22,'#8a6e50');
+   L.droof.push({p:[x,y+1.71,z],r:[0,yaw,0],s:[.22,.1,.22],c:'#6a5a4a'});put(L.dcol,x,y+1.62,z,yaw,0,0,-.115,.035,.012,.035,'#1d1a17',Math.PI/2);perch(new V3(x,y+1.86,z))}
+  for(const [x,,z] of spots(4,9,40,y=>y>.35))log(x,z,2.2+rnd()*2,.16+rnd()*.1,'#7a6a58',snowy);
  }
  if(h==='C'){
   bench(-5,7,0);bench(7,7.4,-.08);
@@ -1210,7 +1300,7 @@ function build(){
  {const cc=w?'#f3f6f8':'#ffffff';for(let i=0;i<14;i++){const a=rnd()*6.283,d=90+rnd()*220,x=Math.cos(a)*d,z=Math.sin(a)*d,y=70+rnd()*50;for(let k=0;k<6;k++)L.cloud.push({p:[x+(k-2.5)*8+rnd()*4,y+rnd()*5,z+rnd()*8],s:[8+rnd()*7,4+rnd()*3,7+rnd()*4],c:cc})}}
  // materials + meshes
  const bark=barkTex(),leaf=leafTex(),gm=grassMat();
- inst(G.trunk,L.trunk,{map:bark});inst(G.stick,L.branch,{map:bark});inst(G.blob,L.blob,{flat:true,map:leaf});
+ inst(G.trunk,L.trunk,{map:bark});if(L.bigTrunk.length){const BG=bigTreeGeo();inst(BG.trunk,L.bigTrunk,{map:bark});inst(BG.fin,L.fin,{map:bark})}inst(G.stick,L.branch,{map:bark});inst(G.blob,L.blob,{flat:true,map:leaf});
  L.tiers.forEach((l,i)=>inst(TG[i],l,{flat:true,map:leaf}));L.snows.forEach((l,i)=>inst(TG[i],l,{flat:true,cast:false}));
  L.rocks.forEach((l,i)=>inst(RG[i],l,{flat:true}));
  inst(G.flat,L.flower,{cast:false});inst(G.blob,L.shrub,{flat:true,map:leaf});
@@ -1342,7 +1432,7 @@ function clockUI(){const d=new Date(),c=cycle(d),[r,s2]=sunTimes(d),h=d.getHours
 <div class="wxl">${wxIcon(wx.ty)}<b>${WXT[wx.ty].n}</b><span>${wx.next!==wx.ty?`${WXT[wx.next].n.toLowerCase()} at ${fmtT(wx.end.getHours()+wx.end.getMinutes()/60)}`:`until ${fmtT(wx.end.getHours()+wx.end.getMinutes()/60)}`}</span></div>
 <div class="ss"><b>${SEAS[st.season]}</b> · ${SEAS[c.next]} in ${fmtH(c.left)}<ol aria-label="Upcoming seasons">${up}</ol></div>`}
 let clockT=0;
-function clockTick(dt){clockT-=dt;if(clockT>0)return;clockT=10;wxUpdate(true);const d=new Date(),ns=cycle(d).s,nt=realTod(d);today=dayNum(d);
+function clockTick(dt){clockT-=dt;if(clockT>0)return;clockT=10;wxUpdate(true);if(st.ch)ensureCh();if(openPanel&&openPanel.id==='pTasks')renderTasks();if(openPanel&&openPanel.id==='pGear'&&feeder)renderShop();const d=new Date(),ns=cycle(d).s,nt=realTod(d);today=dayNum(d);
  if(ns!==st.season){st.season=ns;st.tod=nt;clockUI();newScene(false);toast(`The season has turned. It is now ${SEAS[ns].toLowerCase()}.`,true);renderGuide();return}
  if(nt!==st.tod){st.tod=nt;applyTod();toast({dawn:'Dawn is breaking. The birds are waking up.',day:'Full daylight now.',dusk:'The sun is going down. Dusk animals are stirring.',night:'Night has fallen. Listen for owls.'}[nt],true)}
  clockUI()}
@@ -1399,7 +1489,7 @@ const mainLeft=()=>SPEC.filter(x=>!isBonus(x)&&!st.found[x.id]).length+MAM.filte
 const mainTotal=()=>SPEC.filter(x=>!isBonus(x)).length+MAM.filter(x=>!isBonus(x)).length;
 const bonusOn=()=>mainLeft()===0;
 const vis=x=>!isBonus(x)||bonusOn();
-function weightOf(sp){if(locked(sp)||!around(sp))return 0;let w=RW[sp.r]*ACTF[sp.act][st.tod]*wxBird(sp);if(sp.r===5&&!st.found[sp.id])w*=10;if(sp.r>=3)w*=1+3*pat;if(birds.some(b=>b.sp===sp))w*=.35;return w}
+function weightOf(sp){if(locked(sp)||!around(sp))return 0;let w=RW[sp.r]*ACTF[sp.act][st.tod]*wxBird(sp)*feedK(sp);if(sp.r===5&&!st.found[sp.id])w*=10;if(sp.r>=3)w*=1+3*pat;if(birds.some(b=>b.sp===sp))w*=.35;return w}
 const ZONES={perch:['perch','ground'],trunk:['trunk','perch'],ground:['ground'],swim:['swim','wade','ground'],wade:['wade','shore','ground'],shore:['shore','wade','ground'],soar:['soar'],hover:['hover','perch'],owl:['perch','ground']};
 function zoneFor(beh){for(const z of ZONES[beh]){if(z==='perch'&&Z.perch.length||z==='trunk'&&Z.trunk.length||z==='swim'&&Z.swim||z==='wade'&&Z.wade||z==='shore'&&Z.shore||z==='hover'&&Z.fl.length||z==='ground'||z==='soar')return z}return 'ground'}
 function aimPoint(inView){const d=inView?(Math.random()-.5)*1.3:(Math.random()<.5?1:-1)*(1.1+Math.random()*1.9);return player.yaw+d}
@@ -1422,6 +1512,7 @@ function dirWord(p){const dx=p.x-player.x,dz=p.z-player.z,fx=-Math.sin(player.ya
 function makeBird(sp,view){
  const zone=sp.beh==='owl'?'owl':zoneFor(sp.beh),z=zone==='owl'?zoneFor('owl'):zone;
  const b={sp,zone,z,st:'in',ph:Math.random()*9,it:0,ht:2+Math.random()*4,obs:0,walk:false,dir:new V3(1,0,0),pos:new V3(),tgt:new V3(),pose:'fly'};
+ if(feeder&&FOOD[feeder.k].t(sp)&&Math.random()<.7){const fp=feeder.pts.find(p=>!p.occ);if(fp&&(z==='perch'||z==='hover'||z==='trunk'||z==='ground')){fp.occ=b;b.anchor=fp;b.tgt.copy(fp.p);b.z=z==='hover'?'hover':'perch';b.M=buildBird(sp);world.add(b.M.root);const a=Math.random()*6.283;b.pos.set(b.tgt.x+Math.cos(a)*45,b.tgt.y+18+Math.random()*10,b.tgt.z+Math.sin(a)*45);b.life=14+Math.random()*16;return b}}
  if(z==='perch'||z==='hover'){const list=z==='perch'?Z.perch:Z.fl,pt=sample(()=>true,view,5,22)||new V3(player.x,0,player.z-10);const p=nearFree(list,pt,16)||nearFree(list,new V3(player.x,0,player.z),45);if(!p)return null;p.occ=b;b.anchor=p;b.tgt.copy(p.p)}
  else if(z==='trunk'){const pt=sample(()=>true,view,5,22)||new V3(player.x,0,player.z-10);let tr=null,bd=1e9;for(const t of Z.trunk){const d=Math.hypot(t.x-pt.x,t.z-pt.z);if(d<bd&&!t.occ){bd=d;tr=t}}if(!tr)return null;
   tr.occ=b;b.tr=tr;const a=Math.atan2(player.z-tr.z,player.x-tr.x)+(Math.random()-.5)*1.8;b.n=new V3(Math.cos(a),0,Math.sin(a));b.tgt.set(tr.x+b.n.x*(tr.r+.6*sp.sz0*.022),tr.y0+Math.random()*(tr.y1-tr.y0),tr.z+b.n.z*(tr.r+.6*sp.sz0*.022))}
@@ -1515,18 +1606,18 @@ function frame(ts){
  pat=moving?Math.max(0,pat-dt*.8):Math.min(1,pat+dt/35*patK());
  $('pat').style.width=(pat*100).toFixed(1)+'%';
  spawnT-=dt;const maxB=st.tod==='night'?5:9;
- if(spawnT<=0){spawnT=(3+Math.random()*4)*(st.tod==='night'?1.6:1)*(wx.ty==='storm'?2.2:wx.ty==='rain'?1.4:1);if(birds.length<maxB)spawn(false)}
+ if(spawnT<=0){spawnT=(3+Math.random()*4)*(st.tod==='night'?1.6:1)*(wx.ty==='storm'?2.2:wx.ty==='rain'?1.4:1)*(feeder?.65:1);if(birds.length<maxB)spawn(false)}
  birds=birds.filter(b=>updateBird(b,dt,moving));updFeathers(dt);
  mamT-=dt;if(mamT<=0){mamT=35+Math.random()*50;if(mams.length<2)spawnMammal()}
  mams=mams.filter(o=>updMammal(o,dt,walkingNow));clockTick(dt);
- updListener();ambTick(dt);updParts(dt);updRain(dt);windU.value=T;if(Z&&Z.waterTex)Z.waterTex.offset.set(T*.006,T*.004);
+ updListener();ambTick(dt);updFeeder(dt);updParts(dt);updRain(dt);windU.value=T;if(Z&&Z.waterTex)Z.waterTex.offset.set(T*.006,T*.004);
  if(Z&&Z.foam){Z.foam.position.z=-11.2+Math.sin(T*.6)*1.1;Z.foam.material.opacity=.35+.25*Math.sin(T*.6+1)}
  sky.position.copy(camera.position);stars.position.copy(camera.position);
  const sd=skyU.sunDir.value;sun.position.set(player.x+sd.x*90,gy+Math.max(sd.y,.25)*90,player.z+sd.z*90);sun.target.position.set(player.x,gy,player.z);
  if(ptr.mode==='obs'&&ptr.b){const b=ptr.b;
   if(!(b.kind==='m'?mams:birds).includes(b)||b.st==='out'||b.st==='flee'){ptr.b=null;ptr.mode=null}
   else{const s=toScreen(cOf(b,new V3())),R=Math.max(coarse?40:30,pxRadius(b)*2.4),d=Math.hypot(s.x-ptr.x,s.y-ptr.y);
-   if(s.vis&&d<R*1.6)b.obs+=dt/(.8+b.sp.r*.3)*(zoom?zoomID():1)*(isGolden()?2:1);else b.obs=Math.max(0,b.obs-dt*.6);
+   if(b.done){ptr.b=null;ptr.mode=null}else if(s.vis&&d<R*1.6)b.obs+=dt/(.8+b.sp.r*.3)*(zoom?zoomID():1)*(isGolden()?2:1)*(hasTool('lens')?1.25:1);else b.obs=Math.max(0,b.obs-dt*.6);
    if(b.obs>=1){if(b.kind==='m')identifyMammal(b);else identify(b)}}}
  R3.render(scene,camera);
  overlay();
@@ -1537,8 +1628,8 @@ function frame(ts){
 function overlay(){
  const c=oc;c.clearRect(0,0,vw,vh);
  const show=ptr.mode==='obs'&&ptr.b?ptr.b:ptr.in&&!ptr.down?pickBird(ptr.x,ptr.y):null;
- if(!show&&ptr.in&&!ptr.down){const f=pickFeather(ptr.x,ptr.y);if(f){const s=toScreen(f.pos),txt=f.sp.r===5||st.found[f.sp.id]?f.sp.n+' feather':'Feather';c.font='700 14px "Atkinson Hyperlegible",Verdana,sans-serif';const tw=c.measureText(txt).width+18;c.fillStyle='rgba(8,18,14,.8)';c.beginPath();c.roundRect?c.roundRect(s.x-tw/2,s.y-46,tw,24,12):c.rect(s.x-tw/2,s.y-46,tw,24);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,s.x,s.y-33)}}
- if(show){const s=toScreen(cOf(show,new V3())),f=known(show),txt=f?show.sp.n:'?';
+ if(!show&&ptr.in&&!ptr.down){const f=pickFeather(ptr.x,ptr.y);if(f){const s=toScreen(f.pos),txt=fName(f).replace(/^./,m=>m.toUpperCase());c.font='700 14px "Atkinson Hyperlegible",Verdana,sans-serif';const tw=c.measureText(txt).width+18;c.fillStyle='rgba(8,18,14,.8)';c.beginPath();c.roundRect?c.roundRect(s.x-tw/2,s.y-46,tw,24,12):c.rect(s.x-tw/2,s.y-46,tw,24);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,s.x,s.y-33)}}
+ if(show){const s=toScreen(cOf(show,new V3())),f=known(show),txt=(f?show.sp.n:'?')+(show.done?' ✓':'');
   c.font='700 14px "Atkinson Hyperlegible",Verdana,sans-serif';const tw=c.measureText(txt).width+18,lx=s.x,ly=s.y-Math.max(30,pxRadius(show)*2.2+18);
   c.fillStyle='rgba(8,18,14,.8)';c.beginPath();c.roundRect?c.roundRect(lx-tw/2,ly-12,tw,24,12):c.rect(lx-tw/2,ly-12,tw,24);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,lx,ly+1)}
  if(ptr.mode==='obs'&&ptr.b){const s=toScreen(cOf(ptr.b,new V3())),R=Math.max(30,pxRadius(ptr.b)*2.2);
@@ -1899,11 +1990,11 @@ const SND_ON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
 const SND_OFF='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function chime(){try{if(!actx)return;const t=actx.currentTime;[784,1175].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(.12,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.6);o.connect(g).connect(actx.destination);o.start(t+i*.12);o.stop(t+i*.12+.7)})}catch(e){}}
 function identify(b){
- const sp=b.sp;ptr.mode=null;ptr.b=null;b.obs=0;b.life=Math.max(b.life,3);
+ const sp=b.sp;ptr.mode=null;ptr.b=null;b.obs=0;b.life=Math.max(b.life,3);b.done=true;
  const rec=st.found[sp.id];
  if(rec){rec.n++;toast(`${sp.n} · seen ${rec.n} times`)}
- else{st.found[sp.id]={n:1,where:st.hab,season:st.season,tod:st.tod};chime();openModal(sp,true)}
- save();renderGuide();
+ else{st.found[sp.id]={n:1,where:st.hab,season:st.season,tod:st.tod};chime();openModal(sp,true);addCoins(1)}
+ chEvent({k:'bird',sp,isNew:!rec});save();renderGuide();
 }
 let lastFocus=null;
 function openModal(sp,isNew,isM){
@@ -1911,10 +2002,10 @@ function openModal(sp,isNew,isM){
  $('mnew').hidden=!isNew;$('mnew').textContent=isM?'New mammal!':'New species!';$('mname').textContent=sp.n;$('msci').textContent=sp.sci;$('mplay').hidden=!SONG.VOC[sp.id];$('mplay').dataset.id=sp.id;
  const mr=$('mrar');mr.className='rar r'+sp.r;mr.textContent=RAR[sp.r];$('mfact').textContent=sp.fact;
  const rows=[['Habitats',sp.h.split('').map(k=>HABS[k].n).join(', ')],['Seasons',sp.se.length===4?'All year':sp.se.split('').map(k=>SEAS[k]).join(', ')],['Active',ACT[sp.act]],['Weather',wxNote(sp,isM)],['Times seen',String(f?f.n:0)]];
- if(!isM)rows.push(['Feathers',String(st.feathers[sp.id]||0)+(sp.r===5?` (${NEED} unlock this bird)`:'')]);
+ if(!isM)rows.push(['Feathers',`${fCount(sp.id)} of ${NEED}`+(fCount(sp.id)?` (${FT.filter((t,i)=>fHas(sp.id,i)).map(t=>t.k).join(', ')})`:'')+(sp.r===5?' · collect all four to see this bird':'')]);
  if(f)rows.push(['First seen',`${HABS[f.where].n}, ${SEAS[f.season].toLowerCase()} ${TODS[f.tod].toLowerCase()}`]);
  $('mmeta').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
- $('modal').hidden=false;if(isM)portraitM($('mcv'),sp,false);else portrait3D($('mcv'),sp);$('mclose').focus();
+ $('modal').hidden=false;if(isM)portraitM($('mcv'),sp,false);else portrait3D($('mcv'),sp);const mc=document.querySelector('#modal .mcard');try{$('mclose').focus({preventScroll:true})}catch(e){$('mclose').focus()}if(mc){mc.scrollTop=0;requestAnimationFrame(()=>{mc.scrollTop=0})}
  keys.f=keys.b=keys.l=keys.r=0;walk=0;
 }
 function closeModal(){$('modal').hidden=true;(lastFocus&&lastFocus.focus)?lastFocus.focus():glc.focus()}
@@ -1923,6 +2014,9 @@ $('mplay').onclick=()=>{ensureAudio();const go=()=>playVoice($('mplay').dataset.
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 let openPanel=null,panelFocus=null;
 function showPanel(id){if(openPanel)hidePanel(true);
+ if(id==='pTasks'){ensureCh();renderTasks()}
+ if(id==='pGear')renderShop();
+ if(id==='pCase'){if(st.hab!=='R'||bonusOn())st.cf=st.hab;renderCase();const g=document.querySelector('#pCase .pcard');if(g)g.scrollTop=0}
  if(id==='pGuide'&&st.gf!==st.hab&&(st.hab!=='R'||bonusOn())){st.gf=st.hab;for(const x of $('gf').children)x.setAttribute('aria-pressed',x.dataset.k===st.gf);renderGuide();const g=document.querySelector('#pGuide .pcard');if(g)g.scrollTop=0}
 panelFocus=document.activeElement;openPanel=$(id);openPanel.hidden=false;keys.f=keys.b=keys.l=keys.r=0;walk=0;
  const f=openPanel.querySelector(id==='pHab'?'.chip[aria-pressed=true]':'.x');if(f)f.focus()}
@@ -2292,11 +2386,11 @@ function updMammal(o,dt,walking){
  M.root.position.copy(o.pos);return true;
 }
 function identifyMammal(o){
- const m=o.m;ptr.mode=null;ptr.b=null;o.obs=0;o.life=Math.max(o.life,4);
- const rec=st.mammals[m.id];
+ const m=o.m;ptr.mode=null;ptr.b=null;o.obs=0;o.life=Math.max(o.life,4);o.done=true;
+ const rec=st.mammals[m.id];if(!rec)addCoins(1);chEvent({k:'mammal',sp:m});
  if(rec){rec.n++;toast(`${m.n} · seen ${rec.n} times`)}
  else{st.mammals[m.id]={n:1,where:st.hab,season:st.season,tod:st.tod};chime();openModal(m,true,true);
-  for(const hk of HK){const list=MAM.filter(x=>x.h.includes(hk));if(list.includes(m)&&list.every(x=>st.mammals[x.id]))setTimeout(()=>toast(`You found every mammal in the ${HABS[hk].n.toLowerCase()}!`,true),600)}
+  for(const hk of HK){const list=MAM.filter(x=>x.h.includes(hk));if(list.includes(m)&&list.every(x=>st.mammals[x.id]))setTimeout(()=>toast(`You found every mammal in the ${hLow(hk)}!`,true),600)}
   if(MAM.every(x=>isBonus(x)||st.mammals[x.id])&&!isBonus(m))setTimeout(()=>{toast('Master naturalist! Golden binoculars unlocked: you now identify animals twice as fast.',true);golden()},1400)}
  save();renderGuide();
 }
@@ -2304,77 +2398,235 @@ const isGolden=()=>MAM.every(x=>isBonus(x)||st.mammals[x.id]);
 function golden(){$('bino').classList.toggle('gold',isGolden());stage.classList.toggle('goldlens',isGolden())}
 
 // ---------- feathers ----------
-const NEED=10;
-const locked=sp=>sp.r===5&&(st.feathers[sp.id]||0)<NEED;
+// Every bird has a set of four feather types. Each one fills a slot in its shadow box in the display case.
+const FT=[{k:'wing',n:'wing feather'},{k:'tail',n:'tail feather'},{k:'body',n:'body feather'},{k:'down',n:'down feather'}];
+const NEED=4;
+const fBits=id=>st.fset[id]||0,fHas=(id,i)=>!!(fBits(id)&(1<<i)),fCount=id=>{let b=fBits(id),n=0;while(b){n+=b&1;b>>=1}return n};
+const fTotal=()=>Object.keys(st.fset).reduce((a,k)=>a+fCount(k),0);
+const fMissing=sp=>[0,1,2,3].filter(i=>!fHas(sp.id,i)&&!feathers.some(f=>f.sp===sp&&f.ty===i));
+const locked=sp=>sp.r===5&&fCount(sp.id)<NEED;
 let feathers=[],featherT=8,glowTex=null;
 function getGlow(){if(glowTex)return glowTex;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.25,'rgba(255,240,180,.6)');g.addColorStop(1,'rgba(255,230,150,0)');x.fillStyle=g;x.fillRect(0,0,64,64);glowTex=new THREE.CanvasTexture(c);return glowTex}
-function featherModel(sp,big){
- const g=new THREE.Group(),Lf=big?.6:.4,C=sp.col,F=sp.f;
- const vane=big||sp.r>=4?C.b:C.w;
+// the colors each feather type takes from the bird
+function featherCols(sp,ty){const C=sp.col,F=sp.f,cl=c=>new THREE.Color(c),sat=c=>{const h={};cl(c).getHSL(h);return h.s*(1-Math.abs(h.l-.5))};
+ const dk=(c,k)=>'#'+cl(c).offsetHSL(0,0,-k).getHexString(),lt=(c,k)=>'#'+cl(c).lerp(cl('#eae6de'),k).getHexString();
+ if(ty===0)return{main:C.w,tip:dk(C.w,.14),band:F.wp||F.wb||F.wt||null};
+ if(ty===1){const t=typeof F.tl==='string'?F.tl:C.w;return{main:t,tip:dk(t,.12),band:sp.f.st?null:null}}
+ if(ty===2){const c=[C.b,C.u,C.h].sort((a,b)=>sat(b)-sat(a))[0];return{main:c,tip:lt(c,.15),band:null}}
+ return{main:lt(C.u,.45),tip:lt(C.b,.35),band:null}}
+function featherModel(sp,big,ty){
+ const g=new THREE.Group(),Lf=(big?1.4:1)*[.42,.4,.26,.16][ty],P=featherCols(sp,ty);
  const add=(geo,col,px,py,pz,sx,sy,sz)=>{const m=new THREE.Mesh(geo,mat(col));m.position.set(px,py,pz);m.scale.set(sx,sy,sz);g.add(m);return m};
- add(G.sph,vane,Lf*.05,0,Lf*.035,Lf*.46,.008,Lf*.1);
- add(G.sph,vane,Lf*.08,0,-Lf*.03,Lf*.42,.008,Lf*.075);
- add(G.sph,F.wb||F.wt||F.wp||C.h,Lf*.38,.004,0,Lf*.13,.009,Lf*.09);
- add(G.sph,C.u,-Lf*.33,.002,0,Lf*.1,.01,Lf*.07);
- add(G.cyl,'#eee8da',0,.006,0,.006,Lf*1.1,.006).rotation.z=Math.PI/2;
+ if(ty===3){for(let i=0;i<7;i++){const a=i/7*6.283;add(G.sph,i%2?P.main:P.tip,Math.cos(a)*Lf*.25,.02,Math.sin(a)*Lf*.25,Lf*.3,.03,Lf*.3)}add(G.sph,P.main,0,.03,0,Lf*.35,.05,Lf*.35)}
+ else{const w=ty===0?[.07,.12]:ty===1?[.13,.13]:[.2,.2];
+  add(G.sph,P.main,Lf*.08,0,Lf*w[0]*.45,Lf*.44,.008,Lf*w[0]);add(G.sph,P.main,Lf*.08,0,-Lf*w[1]*.45,Lf*.44,.008,Lf*w[1]);
+  add(G.sph,P.tip,Lf*.4,.004,0,Lf*.12,.009,Lf*Math.max(w[0],w[1])*.8);if(P.band)add(G.sph,P.band,Lf*.15,.006,0,Lf*.07,.009,Lf*Math.max(w[0],w[1]));
+  if(ty===2)add(G.sph,'#ebe6dc',-Lf*.3,.004,0,Lf*.12,.01,Lf*.12);
+  add(G.cyl,'#eee8da',0,.006,0,.006,Lf*1.1,.006).rotation.z=Math.PI/2}
  const sm=new THREE.SpriteMaterial({map:getGlow(),color:big?0xffd860:0xfff4d0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
  const spr=new THREE.Sprite(sm);spr.scale.set(big?2.6:1.7,big?2.6:1.7,1);spr.position.y=.08;g.add(spr);g.userData.spr=spr;
  return g;
 }
-function placeFeather(sp,pos){
- const big=sp.r===5,M=featherModel(sp,big);M.position.copy(pos);M.rotation.y=Math.random()*6.28;world.add(M);
- const f={sp,pos:pos.clone(),M,big,ph:Math.random()*9};feathers.push(f);
+function placeFeather(sp,pos,ty){
+ const big=sp.r===5,M=featherModel(sp,big,ty);M.position.copy(pos);M.rotation.y=Math.random()*6.28;world.add(M);
+ const f={sp,ty,pos:pos.clone(),M,big,ph:Math.random()*9};feathers.push(f);
  while(feathers.length>5){const o=feathers.shift();world.remove(o.M)}
  return f;
 }
 function featherPool(){
- const here=SPEC.filter(inScene);
- const legend=here.filter(sp=>locked(sp)&&legendLeft(sp)>0&&!feathers.some(f=>f.sp===sp));
+ const here=SPEC.filter(sp=>inScene(sp)&&fMissing(sp).length);
+ const legend=here.filter(sp=>locked(sp)&&legendLeft(sp)>0);
  if(legend.length&&Math.random()<.4)return pick(legend);
  const pool=here.filter(sp=>sp.r<5);if(!pool.length)return null;
  let tot=0;const ws=pool.map(sp=>{const w=RW[sp.r];tot+=w;return w});let q=Math.random()*tot;
  for(let i=0;i<pool.length;i++){q-=ws[i];if(q<=0)return pool[i]}return pool[0];
 }
-// Extremely rare feathers are capped per real day: 1 a day for year-round birds, more for birds
-// that are only here in one or two seasons, so each one takes about 10 days of visits.
-function legendLeft(sp){const cap=Math.ceil(4/sp.se.length),d=st.fday[sp.id];return cap-(d&&d[0]===today?d[1]:0)}
+// Extremely rare birds leave a feather trail only on some days, at most one feather a day,
+// so a full set of four still takes a couple of weeks of visits.
+function legendLeft(sp){const d=st.fday[sp.id];if(d&&d[0]===today&&d[1]>=1)return 0;return dayRoll(sp.id+'|f',today)<Math.min(1,.45*4/sp.se.length)?1:0}
 function spawnFeather(){
- const sp=featherPool();if(!sp)return;
+ const sp=featherPool();if(!sp)return;const miss=fMissing(sp);if(!miss.length)return;
  const view=Math.random()<.6,pt=sample(y=>Z.ground(y),view,4,20);if(!pt)return;
- pt.y+=.08;placeFeather(sp,pt);
+ pt.y+=.08;placeFeather(sp,pt,pick(miss));
  if(sp.r===5)toast(`A large feather glints ${dirWord(pt)}…`,true);
 }
 function dropFeather(b){
- if(Math.random()>.18||b.sp.r===5||b.z==='soar'||b.z==='swim')return;
+ if(Math.random()>.18||b.sp.r===5||b.z==='soar'||b.z==='swim')return;const miss=fMissing(b.sp);if(!miss.length)return;
  const x=b.pos.x+(Math.random()-.5)*.6,z=b.pos.z+(Math.random()-.5)*.6,y=hAt(x,z);if(!Z.ground(y))return;
- placeFeather(b.sp,new V3(x,y+.08,z));
+ placeFeather(b.sp,new V3(x,y+.08,z),pick(miss));
 }
 function pickFeather(sx,sy){let best=null,bd=1e9;
  for(const f of feathers){const d3=f.pos.distanceTo(camera.position);if(d3>30)continue;const s=toScreen(f.pos);if(!s.vis)continue;const R=Math.max(coarse?40:30,.4/Math.max(.1,d3)*(vh/2)/Math.tan(camera.fov*Math.PI/360)),d=Math.hypot(s.x-sx,s.y-sy);if(d<R&&d<bd){bd=d;best=f}}
  return best}
+const fName=f=>(f.sp.r===5||st.found[f.sp.id]?f.sp.n+' ':'')+FT[f.ty].n;
 function collect(f){
  feathers=feathers.filter(x=>x!==f);world.remove(f.M);
- const sp=f.sp,n=(st.feathers[sp.id]||0)+1;st.feathers[sp.id]=n;
+ const sp=f.sp;if(fHas(sp.id,f.ty)){save();return}
+ st.fset[sp.id]=fBits(sp.id)|(1<<f.ty);const n=fCount(sp.id);
  if(sp.r===5){const d=st.fday[sp.id];st.fday[sp.id]=[today,(d&&d[0]===today?d[1]:0)+1]}
- const total=Object.values(st.feathers).reduce((a,b)=>a+b,0);$('fcount').textContent=total;
+ $('fcount').textContent=fTotal();chEvent({k:'feather',sp});if(n===NEED&&!st.found[sp.id]&&sp.r<5){chEvent({k:'set',sp});addCoins(5)}
  try{if(actx){const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(1760,t+.15);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.4)}}catch(e){}
+ const nm=FT[f.ty].n;
  if(sp.r===5){
-  if(n<NEED)toast(`${sp.n} feather ${n} of ${NEED}`,true);
-  else if(n===NEED){chime();toast(`You gathered ${NEED} ${sp.n} feathers! Keep watch…`,true);forceId=sp.id;spawnT=Math.min(spawnT,3)}
-  else toast(`${sp.n} feather · ${n} collected`);
- }else if(st.found[sp.id])toast(`${sp.n} feather · ${n} collected`);
- else toast('A mystery feather! Identify its bird to learn whose it is.');
- save();renderGuide();
+  if(n<NEED)toast(`${sp.n} ${nm}! ${n} of ${NEED} in its shadow box.`,true);
+  else{chime();toast(`You have all four ${sp.n} feathers! Keep watch…`,true);forceId=sp.id;spawnT=Math.min(spawnT,3);chEvent({k:'set',sp});addCoins(5)}
+ }else if(st.found[sp.id]){if(n===NEED){chime();toast(`Complete set! All four ${sp.n} feathers are in your display case. +5 coins`,true);chEvent({k:'set',sp});addCoins(5)}else toast(`${sp.n} ${nm} added to your display case (${n} of ${NEED}).`)}
+ else toast(`A mystery ${nm}! It's in your display case. Spot its bird to learn whose it is.`);
+ save();renderGuide();if(openPanel&&openPanel.id==='pCase')renderCase();
 }
 function updFeathers(dt){
- if(Z&&Z.ground){featherT-=dt;if(featherT<=0){featherT=25+Math.random()*20;spawnFeather()}}
+ if(Z&&Z.ground){featherT-=dt;if(featherT<=0){featherT=(25+Math.random()*20)*(hasTool('finder')?.5:1);spawnFeather()}}
  for(const f of feathers){f.M.position.y=f.pos.y+Math.sin(T*2+f.ph)*.03;f.M.rotation.y+=dt*.3;const s=f.M.userData.spr;s.material.opacity=.7+.3*Math.sin(T*3+f.ph);
   if(Math.hypot(f.pos.x-player.x,f.pos.z-player.z)<1.3){collect(f);break}}
 }
+// ---- display case drawing ----
+function drawFeather2D(c,ty,P,x,y,len,ang,ghost){
+ c.save();c.translate(x,y);c.rotate(ang);
+ if(ty===3){const r=len*.5,R=wrnd(7+Math.round(x));
+  if(ghost){c.setLineDash([4,4]);c.strokeStyle='rgba(90,70,50,.35)';c.lineWidth=1.5;c.beginPath();c.arc(r*.2,0,r*.75,0,7);c.stroke();c.restore();return}
+  c.strokeStyle='#e8e2d4';c.lineWidth=1.4;c.beginPath();c.moveTo(-r*.6,0);c.lineTo(r*.15,0);c.stroke();
+  for(let i=0;i<70;i++){const a=R()*6.283,l=r*(.35+R()*.65),cx=r*.15,cy=0;c.strokeStyle=i%3?P.main:P.tip;c.globalAlpha=.55;c.lineWidth=.9;c.beginPath();c.moveTo(cx,cy);c.quadraticCurveTo(cx+Math.cos(a+.6)*l*.6,cy+Math.sin(a+.6)*l*.6,cx+Math.cos(a)*l,cy+Math.sin(a)*l);c.stroke()}
+  c.globalAlpha=1;c.restore();return}
+ const W=ty===0?[len*.07,len*.15]:ty===1?[len*.15,len*.15]:[len*.26,len*.26],b0=ty===2?len*.3:len*.14;
+ const vane=()=>{c.beginPath();c.moveTo(b0,0);c.bezierCurveTo(len*.35,-W[0]*1.25,len*.86,-W[0]*1.1,len,0);c.bezierCurveTo(len*.86,W[1]*1.1,len*.35,W[1]*1.25,b0,0);c.closePath()};
+ if(ghost){vane();c.setLineDash([5,4]);c.strokeStyle='rgba(90,70,50,.35)';c.lineWidth=1.5;c.stroke();c.setLineDash([]);c.beginPath();c.moveTo(0,0);c.lineTo(len,0);c.stroke();c.restore();return}
+ vane();const g=c.createLinearGradient(b0,0,len,0);g.addColorStop(0,P.main);g.addColorStop(.75,P.main);g.addColorStop(1,P.tip);c.fillStyle=g;c.fill();
+ c.save();vane();c.clip();
+ if(P.band){c.fillStyle=P.band;c.fillRect(len*.48,-len,len*.12,len*2)}
+ c.lineWidth=.7;for(let s=b0;s<len;s+=3.2){c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.moveTo(s,0);c.lineTo(s+len*.12,-len*.3);c.stroke();c.strokeStyle='rgba(0,0,0,.14)';c.beginPath();c.moveTo(s,0);c.lineTo(s+len*.12,len*.3);c.stroke()}
+ c.restore();
+ if(ty===2){const R=wrnd(11);for(let i=0;i<18;i++){const a=(R()-.5)*2.6,l=len*(.12+R()*.16);c.strokeStyle='rgba(235,230,220,.8)';c.lineWidth=.8;c.beginPath();c.moveTo(b0*.6,0);c.quadraticCurveTo(b0*.6+Math.cos(a)*l*.4,Math.sin(a)*l*.7,b0*.6+Math.cos(a)*l,Math.sin(a)*l);c.stroke()}}
+ c.strokeStyle='#efe6d2';c.lineWidth=ty===0?2:1.6;c.beginPath();c.moveTo(0,0);c.lineTo(len*.98,0);c.stroke();
+ c.fillStyle='#b8452a';c.beginPath();c.arc(2,0,2.6,0,7);c.fill();
+ c.restore()}
+function drawCase(cv,sp){
+ const c=cv.getContext('2d'),w=cv.width,h=cv.height,full=fCount(sp.id)===NEED;
+ const wood=c.createLinearGradient(0,0,0,h);wood.addColorStop(0,full?'#9a7426':'#6e4b2e');wood.addColorStop(1,full?'#6e5018':'#4a3120');c.fillStyle=wood;c.fillRect(0,0,w,h);
+ const bw=12;const lin=c.createLinearGradient(0,bw,0,h-bw);lin.addColorStop(0,'#f1ead9');lin.addColorStop(1,'#e2d8c2');c.fillStyle=lin;c.fillRect(bw,bw,w-bw*2,h-bw*2);
+ c.fillStyle='rgba(0,0,0,.12)';c.fillRect(bw,bw,w-bw*2,6);c.fillRect(bw,bw,6,h-bw*2);
+ const L=[[w*.09,h-34,h*.74,-1.08],[w*.33,h-34,h*.68,-1.08],[w*.57,h-38,h*.46,-1.1],[w*.83,h*.47,w*.17,0]];
+ for(let i=0;i<4;i++)drawFeather2D(c,i,featherCols(sp,i),L[i][0],L[i][1],L[i][2],L[i][3],!fHas(sp.id,i));
+ c.font='700 11px "Atkinson Hyperlegible",Verdana,sans-serif';c.fillStyle='rgba(60,45,30,.55)';c.textAlign='center';
+ [['Wing',w*.17],['Tail',w*.41],['Body',w*.63],['Down',w*.85]].forEach(([t,x])=>c.fillText(t,x,h-17));
+}
+function renderCase(){
+ const on=bonusOn(),hab=st.cf==='R'&&!on?'all':st.cf||'all';
+ const all=SPEC.filter(vis),tot=all.length*NEED,got=all.reduce((a,sp)=>a+fCount(sp.id),0),sets=all.filter(sp=>fCount(sp.id)===NEED).length;
+ $('caseTally').innerHTML=`<strong>${got}</strong> of ${tot} feathers · <strong>${sets}</strong> complete set${sets===1?'':'s'}<div class="prog"><i style="width:${(got/tot*100).toFixed(1)}%"></i></div>`;
+ const habs=Object.assign({all:'All habitats'},HABS);if(!on)delete habs.R;
+ $('cf').innerHTML=Object.entries(habs).map(([k,v])=>{const l=SPEC.filter(sp=>vis(sp)&&(k==='all'||sp.h.includes(k))),done=l.length&&l.every(sp=>fCount(sp.id)===NEED);return`<button class="chip" data-k="${k}" aria-pressed="${hab===k}">${typeof v==='string'?v:v.n}${done?' ✓':''}</button>`}).join('');
+ const list=all.filter(sp=>hab==='all'||sp.h.includes(hab)).sort((a,b)=>fCount(b.id)-fCount(a.id)||a.r-b.r);
+ $('caseGrid').innerHTML=list.map(sp=>{const n=fCount(sp.id),known=st.found[sp.id]||sp.r===5,name=n||known?(known?sp.n:'Unidentified bird'):'Not yet found';
+  return`<div class="box${n===NEED?' full':''}${n?'':' empty'}"><canvas data-c="${sp.id}" width="340" height="200"></canvas><b>${name}</b><small>${n} of ${NEED} feathers${n===NEED?' · Complete set':''}</small></div>`}).join('');
+ for(const el of $('caseGrid').querySelectorAll('canvas'))drawCase(el,SPEC.find(s=>s.id===el.dataset.c));
+}
 let forceId=null;
+// ---------- coins, challenges and shop ----------
+// Challenge groups, by body type
+const CGROUPS={
+ woodp:{n:'woodpeckers',one:'woodpecker',t:sp=>sp.look==='woodp'},
+ duck:{n:'ducks, geese or swans',one:'duck, goose or swan',t:sp=>['duck','goose','swan'].includes(sp.look)},
+ rapt:{n:'hawks, eagles or falcons',one:'hawk, eagle or falcon',t:sp=>sp.look==='raptor'||sp.look==='eagle'},
+ owl:{n:'owls',one:'owl',t:sp=>sp.look==='owl'},
+ hum:{n:'hummingbirds',one:'hummingbird',t:sp=>sp.look==='hum'},
+ shore:{n:'shorebirds',one:'shorebird',t:sp=>sp.look==='shore'||sp.look==='plover'},
+ wader:{n:'herons, egrets or cranes',one:'heron, egret or crane',t:sp=>['heron','bittern','crane'].includes(sp.look)},
+ song:{n:'songbirds',one:'songbird',t:sp=>['song','finch','wren'].includes(sp.look)},
+ gull:{n:'gulls or terns',one:'gull or tern',t:sp=>sp.look==='gull'||sp.look==='tern'},
+ trop:{n:'parrots, toucans or trogons',one:'parrot, toucan or trogon',t:sp=>['parrot','macaw','toucan','trogon'].includes(sp.look)}};
+const hLow=k=>/^(Sonoran|Atlantic)/.test(HABS[k].n)?HABS[k].n:HABS[k].n.toLowerCase();
+const openHabs=()=>HK.split('').filter(k=>k!=='R'||bonusOn());
+const availSpec=(season,filt)=>SPEC.filter(sp=>vis(sp)&&!locked(sp)&&sp.r<=2&&(!season||sp.se.includes(season))&&sp.h.split('').some(k=>openHabs().includes(k))&&(!filt||filt(sp)));
+const CTXT={any:c=>`Identify ${c.n} birds`,hab:c=>`Identify ${c.n} birds in the ${hLow(c.h)}`,grp:c=>c.n===1?`Identify a ${CGROUPS[c.g].one}`:`Identify ${c.n} ${CGROUPS[c.g].n}`,
+ dist:c=>`Identify ${c.n} different species`,fth:c=>`Collect ${c.n} feather${c.n>1?'s':''}`,mam:c=>c.n===1?'Spot a mammal':`Spot ${c.n} mammals`,sit:c=>`Identify ${c.n} birds while sitting`,
+ rare:c=>'Identify an uncommon or rarer bird',newsp:c=>'Log a species you have never seen',set:c=>'Complete a feather set',dawn:c=>'Identify a bird at dawn or dusk'};
+function genChallenges(kind,key){
+ const R=wrnd(key*7919+(kind==='w'?31:7)),season=kind==='d'?st.season:null,out=[],used=new Set();
+ const okGroups=Object.keys(CGROUPS).filter(g=>availSpec(season,CGROUPS[g].t).length>=1);
+ const okHabs=openHabs().filter(h=>availSpec(season,sp=>sp.h.includes(h)).length>=3);
+ const pickR=a=>a[Math.floor(R()*a.length)];
+ const add=(t,n,extra,reward)=>{out.push(Object.assign({t,n,reward},extra||{}))};
+ if(kind==='d'){
+  if(R()<.5)add('any',4+Math.floor(R()*3),null,10);else{add('hab',3,{h:pickR(okHabs)},15)}
+  const g=pickR(okGroups),cnt=availSpec(season,CGROUPS[g].t).length;add('grp',cnt>=3?3:cnt>=2?2:1,{g},cnt>=3?20:15);used.add(g);
+  const m=pickR(out[0].t==='hab'?['fth','mam','sit']:['fth','mam','sit','hab2']);
+  if(m==='fth')add('fth',2,null,15);else if(m==='mam')add('mam',1,null,20);else if(m==='sit')add('sit',2,null,15);
+  else{const h=pickR(okHabs.filter(x=>!out.some(o=>o.h===x)))||pickR(okHabs);add('hab',2,{h},10)}
+ }else{
+  add('any',25,null,50);
+  if(R()<.5)add('dist',10,null,75);else{const g=pickR(okGroups.filter(g=>availSpec(null,CGROUPS[g].t).length>=3))||'song';add('grp',5,{g},75)}
+  const opts=['rare','set','dawn'];if(availSpec(null,sp=>!st.found[sp.id]).length)opts.push('newsp');add(pickR(opts),1,null,100)}
+ return out.map(c=>Object.assign(c,{p:0,ids:[],done:false}))}
+const weekNum=dn=>Math.floor((dn+3)/7);
+function ensureCh(){
+ if(!st.ch)st.ch={};let ch=false;
+ if(!st.ch.d||st.ch.d.k!==today){st.ch.d={k:today,list:genChallenges('d',today)};ch=true}
+ const wk=weekNum(today);if(!st.ch.w||st.ch.w.k!==wk){st.ch.w={k:wk,list:genChallenges('w',wk)};ch=true}
+ if(ch){save();renderTasks()}}
+function chEvent(ev){ensureCh();let any=false;
+ for(const grp of[st.ch.d,st.ch.w])for(const c of grp.list){if(c.done)continue;let hit=false;const sp=ev.sp;
+  switch(c.t){
+   case 'any':hit=ev.k==='bird';break;
+   case 'hab':hit=ev.k==='bird'&&st.hab===c.h;break;
+   case 'grp':hit=ev.k==='bird'&&CGROUPS[c.g].t(sp);break;
+   case 'dist':if(ev.k==='bird'&&!c.ids.includes(sp.id)){c.ids.push(sp.id);hit=true}break;
+   case 'fth':hit=ev.k==='feather';break;
+   case 'mam':hit=ev.k==='mammal';break;
+   case 'sit':hit=ev.k==='bird'&&!!sitting;break;
+   case 'rare':hit=ev.k==='bird'&&sp.r>=2;break;
+   case 'newsp':hit=ev.k==='bird'&&ev.isNew;break;
+   case 'set':hit=ev.k==='set';break;
+   case 'dawn':hit=ev.k==='bird'&&(st.tod==='dawn'||st.tod==='dusk');break}
+  if(hit){c.p++;any=true;if(c.p>=c.n){c.done=true;const txt=CTXT[c.t](c);setTimeout(()=>{chime();addCoins(c.reward);toast(`Challenge complete: ${txt}! +${c.reward} coins`,true)},900)}}}
+ if(any){save();renderTasks()}}
+function addCoins(n){st.coins=(st.coins||0)+n;$('ccount').textContent=st.coins;const el=document.querySelector('.tr .cc');if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}save();if(openPanel&&openPanel.id==='pGear')renderShop()}
+function tLeft(ms){const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h>=24?`${Math.floor(h/24)} d ${h%24} h`:h?`${h} h ${m} min`:`${m} min`}
+const coinSvg='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f4b400" stroke="#b07a00" stroke-width="1.5"/><path d="M12 7.5v9M9.5 10h4a1.8 1.8 0 0 1 0 3.6h-3" fill="none" stroke="#7a5200" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function renderTasks(){
+ if(!st.ch||!$('taskList'))return;const now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),dow=(now.getDay()+6)%7,mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()+7-dow);
+ const row=c=>`<li class="${c.done?'done':''}"><div><b>${CTXT[c.t](c)}</b><div class="prog"><i style="width:${Math.min(100,c.p/c.n*100).toFixed(0)}%"></i></div><span>${c.done?'Complete':`${Math.min(c.p,c.n)} of ${c.n}`}</span></div><em>${c.done?'✓':''} ${coinSvg}${c.reward}</em></li>`;
+ $('taskList').innerHTML=`<h3>Daily <small>New challenges in ${tLeft(mid-now)}</small></h3><ul class="tasks">${st.ch.d.list.map(row).join('')}</ul><h3>Weekly <small>Resets in ${tLeft(mon-now)}</small></h3><ul class="tasks">${st.ch.w.list.map(row).join('')}</ul>`;
+ const left=st.ch.d.list.filter(c=>!c.done).length;const bd=$('taskBadge');if(bd){bd.textContent=left;bd.hidden=!left}}
+// ---- shop ----
+const FOOD={
+ seed:{n:'Sunflower seed',cost:20,d:'Cardinals, jays, chickadees, finches, sparrows, doves and parrots.',col:'#3a3530',t:sp=>['finch','dove','fowl','parrot','macaw'].includes(sp.look)||['bluejay','chickadee','titmouse','nuthatch','canjay','borchick','junco','evegros','pinegros','wwcross','dickcissel'].includes(sp.id)},
+ suet:{n:'Suet cake',cost:25,d:'Woodpeckers, nuthatches, chickadees, titmice and wrens.',col:'#e8dcb8',t:sp=>sp.look==='woodp'||sp.look==='trunk'||['nuthatch','chickadee','titmouse','carwren','borchick','canjay','bluejay','yrwarbler','cactuswren'].includes(sp.id)},
+ nectar:{n:'Nectar',cost:20,d:'Hummingbirds, orioles and honeycreepers.',col:'#e03040',t:sp=>sp.look==='hum'||['oriole','honeycreeper','verdin'].includes(sp.id)},
+ fruit:{n:'Fruit',cost:25,d:'Robins, thrushes, orioles, tanagers, toucans, trogons and more.',col:'#e07a20',t:sp=>['toucan','trogon','motmot','parrot','macaw'].includes(sp.look)||['robin','woodthrush','claythrush','oriole','tanager','phainopepla','oropendola','kiskadee','gila','honeycreeper','bluejay','pinegros'].includes(sp.id)}};
+const TOOLS={
+ lens:{n:'Quick-focus lens',cost:250,d:'Identify animals 25% faster, with or without binoculars.'},
+ finder:{n:'Feather finder',cost:350,d:'Feathers turn up twice as often.'},
+ blind:{n:'Pop-up blind',cost:500,d:'While sitting, patience builds three times as fast and animals let you get much closer.'}};
+const hasTool=k=>!!(st.tools&&st.tools[k]);
+let feeder=null;
+function buy(k){const it=FOOD[k]||TOOLS[k];if(!it)return;if((st.coins||0)<it.cost){toast(`You need ${it.cost-(st.coins||0)} more coins.`);return}
+ st.coins-=it.cost;$('ccount').textContent=st.coins;
+ if(FOOD[k]){st.inv=st.inv||{};st.inv[k]=(st.inv[k]||0)+1;toast(`Bought ${it.n.toLowerCase()}. Put it out from this screen whenever you like.`)}else{st.tools=st.tools||{};st.tools[k]=1;chime();toast(`New tool: ${it.n}! ${it.d}`,true)}
+ save();renderShop()}
+function putOut(k){
+ if(!st.inv||!st.inv[k])return;if(!Z||!Z.ground){toast('Find solid ground first.');return}
+ const fx=player.x-Math.sin(player.yaw)*4,fz=player.z-Math.cos(player.yaw)*4;let gy=groundY(fx,fz);if(!Z.ground(hAt(fx,fz))){toast('Find solid ground to put out a feeder.');return}
+ st.inv[k]--;removeFeeder();
+ const g=new THREE.Group(),F=FOOD[k],m=(geo,c,x,y,z,sx,sy,sz)=>{const o=new THREE.Mesh(geo,mat(c));o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o};
+ m(G.cyl,'#2d2d2d',0,0,0,.035,1.55,.035);
+ if(k==='nectar'){m(G.cyl,'#d42a30',0,1.25,0,.17,.08,.17);m(G.sph,'#ffcfd4',0,1.42,0,.11,.17,.11);for(let i=0;i<4;i++){const a=i/4*6.283;m(G.sph,'#f2d020',Math.cos(a)*.15,1.33,Math.sin(a)*.15,.03,.02,.03)}}
+ else if(k==='suet'){m(G.box,'#3a3a3a',-.14,1.05,-.04,.28,.3,.08);m(G.box,F.col,-.14,1.08,-.04,.24,.24,.06)}
+ else{m(G.cyl,'#6a4a30',0,1.3,0,.32,.05,.32);m(G.cyl,F.col,0,1.35,0,.28,.04,.28);m(G.cone,'#5a6a4a',0,1.62,0,.38,.22,.38)}
+ g.position.set(fx,gy,fz);world.add(g);
+ const pts=[];for(let i=0;i<5;i++){const a=i/5*6.283,r=k==='nectar'?.18:k==='suet'?.2:.33;const p={p:new V3(fx+Math.cos(a)*r,gy+(k==='suet'?1.2:1.36),fz+Math.sin(a)*r),occ:null,feed:1};pts.push(p);(k==='nectar'?Z.fl:Z.perch).push(p)}
+ feeder={k,g,pts,left:600,x:fx,z:fz};hidePanel();
+ toast(`${F.n} is out! For the next 10 minutes, the birds that love it will come much more often.`,true)}
+function removeFeeder(){if(!feeder)return;if(world)world.remove(feeder.g);if(Z){Z.perch=Z.perch.filter(p=>!p.feed);Z.fl=Z.fl.filter(p=>!p.feed)}for(const p of feeder.pts)if(p.occ&&p.occ.anchor===p)p.occ=null;feeder=null}
+const feedK=sp=>feeder&&FOOD[feeder.k].t(sp)?4:1;
+function updFeeder(dt){if(!feeder)return;feeder.left-=dt;if(feeder.left<=0){removeFeeder();toast('The feeder is empty. Buy more food in the shop.')}}
+function renderShop(){
+ if(!$('shopList'))return;const c=st.coins||0;$('coinBal').innerHTML=`${coinSvg}<b>${c}</b> coins`;
+ const f=Object.entries(FOOD).map(([k,v])=>{const n=st.inv&&st.inv[k]||0;return`<li><div><b>${v.n}</b><span>Attracts ${v.d.charAt(0).toLowerCase()+v.d.slice(1)} Lasts 10 minutes.</span>${n?`<span class="own">You have ${n}</span>`:''}</div><div class="sbtns">${n?`<button class="sb put" data-put="${k}">Put out</button>`:''}<button class="sb" data-buy="${k}"${c<v.cost?' disabled':''}>${coinSvg}${v.cost}</button></div></li>`}).join('');
+ const t=Object.entries(TOOLS).map(([k,v])=>`<li class="${hasTool(k)?'got':''}"><div><b>${v.n}</b><span>${v.d}</span></div><div class="sbtns">${hasTool(k)?'<em>Owned</em>':`<button class="sb" data-buy="${k}"${c<v.cost?' disabled':''}>${coinSvg}${v.cost}</button>`}</div></li>`).join('');
+ $('shopList').innerHTML=`${feeder?`<p class="feedon">${FOOD[feeder.k].n} feeder is out: ${Math.ceil(feeder.left/60)} min left.</p>`:''}<h3>Feeder food</h3><ul class="shop">${f}</ul><h3>Tools</h3><ul class="shop">${t}</ul><p class="hint">Earn coins by completing challenges (plus 1 coin for each new species and 5 for each complete feather set).</p>`}
 
 // ---------- scene changes ----------
-function newScene(announce){sitting=null;wx=wxAt(new Date());setTimeout(warmSongs,400);setTimeout(()=>ambUpdate(true),60);
+function newScene(announce){sitting=null;feeder=null;wx=wxAt(new Date());setTimeout(warmSongs,400);setTimeout(()=>ambUpdate(true),60);
  for(const b of birds){release(b);if(world)world.remove(b.M.root)}birds=[];feathers=[];featherT=5;forceId=null;
  for(const o of mams)if(o.tr)o.tr.occ=null;mams=[];mamT=25+Math.random()*35;closeWarned=false;
  build();
@@ -2395,16 +2647,16 @@ function chips(el,obj,key,label){
 // ---------- field guide ----------
 function renderGuide(){refreshGear();
  const VS=SPEC.filter(vis),total=VS.length,got=VS.filter(sp=>st.found[sp.id]).length;
- const fsum=Object.values(st.feathers).reduce((a,b)=>a+b,0);$('fcount').textContent=fsum;
+ const fsum=fTotal();$('fcount').textContent=fsum;
  $('tally').innerHTML=`<strong>${got}</strong> of ${total} species logged · <strong>${fsum}</strong> feather${fsum===1?'':'s'}<div class="prog"><i style="width:${(got/total*100).toFixed(1)}%"></i></div>`;
  $('tiers').innerHTML=[1,2,3,4,5].map(r=>{const all=SPEC.filter(sp=>vis(sp)&&sp.r===r),g=all.filter(sp=>st.found[sp.id]).length;return`<span><span class="rar r${r}">${RAR[r]}</span> ${g} / ${all.length}</span>`}).join('');
  const list=SPEC.filter(sp=>vis(sp)&&(st.gf==='all'||sp.h.includes(st.gf)));
  $('grid').innerHTML=list.map(sp=>{const f=st.found[sp.id];
   const hint=`${sp.h.split('').map(k=>HABS[k].n).join(', ')} · ${sp.se.length===4?'All year':sp.se.split('').map(k=>SEAS[k]).join(', ')}${sp.act!=='d'?' · '+ACT[sp.act]:''}`;
-  const fn=st.feathers[sp.id]||0,fl=fn?` · ${fn} feather${fn>1?'s':''}`:'';
-  if(locked(sp))return`<div class="card unk lock"><canvas data-c="${sp.id}" width="400" height="260"></canvas><span class="rar r${sp.r}">${RAR[sp.r]}</span><b>${sp.n}</b><small>Hidden until you collect ${NEED} of its feathers. Look in: ${hint}</small><div class="fprog" aria-label="${fn} of ${NEED} feathers"><i style="width:${fn/NEED*100}%"></i></div><small><strong>${fn} / ${NEED}</strong> feathers</small></div>`;
+  const fn=fCount(sp.id),fl=fn?` · ${fn} of ${NEED} feathers`:'';
+  if(locked(sp))return`<div class="card unk lock"><canvas data-c="${sp.id}" width="400" height="260"></canvas><span class="rar r${sp.r}">${RAR[sp.r]}</span><b>${sp.n}</b><small>Hidden until you collect all four of its feathers: wing, tail, body and down. Look in: ${hint}</small><div class="fprog" aria-label="${fn} of ${NEED} feathers"><i style="width:${fn/NEED*100}%"></i></div><small><strong>${fn} / ${NEED}</strong> feathers</small></div>`;
   return f?`<button class="card" data-id="${sp.id}"><canvas data-c="${sp.id}" width="400" height="260"></canvas><span class="rar r${sp.r}">${RAR[sp.r]}</span><b>${sp.n}</b><small>Seen ${f.n} time${f.n>1?'s':''}${fl}</small></button>`
-   :`<div class="card unk"><canvas data-c="${sp.id}" width="400" height="260"></canvas><span class="rar r${sp.r}">${RAR[sp.r]}</span><b>Not yet seen</b><small>${hint}${fn?`<br>${fn} mystery feather${fn>1?'s':''}`:''}</small></div>`}).join('');
+   :`<div class="card unk"><canvas data-c="${sp.id}" width="400" height="260"></canvas><span class="rar r${sp.r}">${RAR[sp.r]}</span><b>Not yet seen</b><small>${hint}${fn?`<br>${fn} mystery feather${fn>1?'s':''} in your case`:''}</small></div>`}).join('');
  for(const el of $('grid').querySelectorAll('canvas')){const sp=SPEC.find(s=>s.id===el.dataset.c);if(st.found[sp.id])cardPortrait(el,sp);else portrait(el,sp,true)}
  renderMammals();
 }
@@ -2431,13 +2683,13 @@ const GEAR=[
  {id:'ghillie',e:'Animals let you get twice as close before they flee, shy rare birds rarely flush, and patience builds 40% faster.',n:'Ghillie suit',need:60,d:'Leafy camouflage that makes you nearly invisible. Animals let you get very close, and patience builds faster.',ic:'<path d="M12 2c-3 3-7 4-7 10 0 4 3 8 7 10 4-2 7-6 7-10 0-6-4-7-7-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v14M12 11l-4-3M12 15l4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}];
 const gear={};
 const logged=()=>Object.keys(st.found).length+Object.keys(st.mammals).length;
-const scareK=()=>gear.ghillie?.5:gear.camo?.7:1;
+const scareK=()=>(gear.ghillie?.5:gear.camo?.7:1)*(sitting&&hasTool('blind')?.6:1);
 const flushK=()=>gear.ghillie?.25:gear.camo?.5:1;
 const zoomFov=()=>gear.bino10?9:gear.bino8?12:16;
 const zoomID=()=>gear.bino10?2.2:gear.bino8?1.8:1.5;
 let sitting=null;
 const stealth=()=>crouch||!!sitting;
-const patK=()=>(sitting?2:1)*(gear.ghillie?1.4:1);
+const patK=()=>(sitting?(hasTool('blind')?3:2):1)*(gear.ghillie?1.4:1);
 function bonusCheck(){
  const on=bonusOn();
  if(on&&!st.bonusSeen){st.bonusSeen=true;save();renderHabChips();setTimeout(()=>{chime();toast('Incredible! You have logged every bird and mammal in all seven habitats. A bonus habitat is now open: the Costa Rican rainforest. Choose it from the Habitat menu.',true)},1800)}
@@ -2465,7 +2717,7 @@ function setSit(v){
  whereUI();sitUI(true)}
 let resetArm=0;
 $('reset').onclick=()=>{if(!resetArm){resetArm=1;$('reset').textContent='Tap again to erase every sighting';setTimeout(()=>{resetArm=0;$('reset').textContent='Reset field guide'},3500);return}
- resetArm=0;st.found={};st.feathers={};st.mammals={};st.fday={};$('reset').textContent='Reset field guide';save();renderGuide();toast('Field guide cleared.')};
+ resetArm=0;st.found={};st.fset={};st.coins=0;st.inv={};st.tools={};st.ch=null;$('ccount').textContent=0;st.mammals={};st.fday={};$('reset').textContent='Reset field guide';save();renderGuide();toast('Field guide cleared.')};
 
 // ---------- input ----------
 addEventListener('pointerdown',ensureAudio,true);addEventListener('keydown',ensureAudio,true);
@@ -2473,7 +2725,7 @@ function pos(e){const r=glc.getBoundingClientRect();return{x:e.clientX-r.left,y:
 glc.addEventListener('pointerdown',e=>{
  try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(err){}
  const p=pos(e);Object.assign(ptr,p);ptr.down=true;ptr.lx=e.clientX;ptr.ly=e.clientY;ptr.in=e.pointerType==='mouse';
- const b=pickBird(p.x,p.y);if(b){ptr.mode='obs';ptr.b=b}else{const f=pickFeather(p.x,p.y);if(f)collect(f);ptr.mode='look';ptr.b=null}
+ const b=pickBird(p.x,p.y);if(b&&b.done){toast(`You already identified this ${known(b)?b.sp.n:'animal'}. Look for a different one.`);ptr.mode='look';ptr.b=null}else if(b){ptr.mode='obs';ptr.b=b}else{const f=pickFeather(p.x,p.y);if(f)collect(f);ptr.mode='look';ptr.b=null}
  try{glc.setPointerCapture(e.pointerId)}catch(err){}
 });
 glc.addEventListener('pointermove',e=>{
@@ -2490,12 +2742,13 @@ for(const [id,d] of [['wf',1],['wb',-1]]){const el=$(id);
  el.addEventListener('contextmenu',e=>e.preventDefault());}
 const setCrouch=v=>{if(v&&sitting){sitting=null;sitUI(true)}crouch=v;$('crouch').setAttribute('aria-pressed',crouch);whereUI()};
 $('crouch').onclick=()=>setCrouch(!crouch);
-$('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openGuide').onclick=()=>showPanel('pGuide');$('openHab').onclick=()=>showPanel('pHab');$('openHelp').onclick=()=>showPanel('pHelp');
+$('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openTasks').onclick=()=>showPanel('pTasks');document.querySelector('.tr .cc').onclick=()=>showPanel('pGear');
+$('shopList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buy(b.dataset.buy);else if(b.dataset.put)putOut(b.dataset.put)};$('openCase').onclick=()=>showPanel('pCase');document.querySelector('.tr .fc').onclick=()=>showPanel('pCase');$('cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cf=b.dataset.k;renderCase();save()};$('openGuide').onclick=()=>showPanel('pGuide');$('openHab').onclick=()=>showPanel('pHab');$('openHelp').onclick=()=>showPanel('pHelp');
 const setZoom=v=>{zoom=v;$('bino').setAttribute('aria-pressed',zoom);stage.classList.toggle('zoomed',zoom)};
 $('bino').onclick=()=>setZoom(!zoom);
 addEventListener('keydown',e=>{
  if(!$('modal').hidden)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
- if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const pk={g:'pGuide',h:'pHab',i:'pHelp',k:'pGear'}[e.key.toLowerCase()];
+ if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const pk={g:'pGuide',h:'pHab',i:'pHelp',k:'pGear',f:'pCase',t:'pTasks'}[e.key.toLowerCase()];
   if(pk){e.preventDefault();if(openPanel&&openPanel.id===pk)hidePanel();else showPanel(pk);return}}
  if(openPanel)return;
  const inGame=t===glc||t===document.body,k=e.key.toLowerCase();
@@ -2537,7 +2790,7 @@ if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{for(const
 setTimeout(refit,300);setTimeout(refit,1500);
 
 // ---------- persistence ----------
-function snap(){return{found:st.found,feathers:st.feathers,mammals:st.mammals,hab:st.hab,gf:st.gf,fday:st.fday,gseen:st.gseen}}
+function snap(){return{found:st.found,fset:st.fset,mammals:st.mammals,hab:st.hab,gf:st.gf,fday:st.fday,gseen:st.gseen,coins:st.coins||0,inv:st.inv||{},tools:st.tools||{},ch:st.ch||null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(snap()))}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>snap());
 function start(d){
@@ -2549,11 +2802,13 @@ function start(d){
   if(saved.mammals&&typeof saved.mammals==='object')for(const [k,v] of Object.entries(saved.mammals))if(MAM.some(m=>m.id===k)&&v&&v.n)st.mammals[k]=v;
   if(saved.gf==='all'||HABS[saved.gf])st.gf=saved.gf;
   if(typeof saved.gseen==='number')st.gseen=saved.gseen;
+  if(typeof saved.coins==='number'&&saved.coins>=0)st.coins=Math.floor(saved.coins);if(saved.inv&&typeof saved.inv==='object')st.inv=saved.inv;if(saved.tools&&typeof saved.tools==='object')st.tools=saved.tools;if(saved.ch&&typeof saved.ch==='object')st.ch=saved.ch;
   if(saved.fday&&typeof saved.fday==='object')for(const [k,v] of Object.entries(saved.fday))if(Array.isArray(v)&&v.length===2)st.fday[k]=[+v[0],+v[1]];
-  if(saved.feathers&&typeof saved.feathers==='object')for(const [k,v] of Object.entries(saved.feathers))if(SPEC.some(s=>s.id===k)&&v>0)st.feathers[k]=Math.floor(v);
+  if(saved.fset&&typeof saved.fset==='object'){for(const [k,v] of Object.entries(saved.fset))if(SPEC.some(s=>s.id===k)&&v>0)st.fset[k]=v&15}
+  else if(saved.feathers&&typeof saved.feathers==='object')for(const [k,v] of Object.entries(saved.feathers))if(SPEC.some(s=>s.id===k)&&v>0)st.fset[k]=(1<<Math.min(4,Math.floor(v)))-1; // older saves: fill slots in order
  }
  if(st.hab==='R'&&!bonusOn())st.hab='Y';if(st.gf==='R'&&!bonusOn())st.gf='all';st.bonusSeen=bonusOn();
- renderHabChips();clockUI();setSound(soundOn);
+ renderHabChips();clockUI();setSound(soundOn);ensureCh();$('ccount').textContent=st.coins||0;
  $('boot').style.display='none';
  resize();newScene(false);renderGuide();
  toast('Drag to look around. Press and hold on a bird to identify it.');
