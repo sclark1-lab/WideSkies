@@ -74,6 +74,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .gear{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .gear li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--mute)}
 .gear li svg{flex:none;color:var(--mute)}.gear li div{display:flex;flex-direction:column;flex:1}.gear li b{color:var(--ink)}.gear li span{font-size:14px}
+.gear li .eff{margin-top:4px;color:var(--ink)}.gear li .eff b{font-weight:700}
 .gear li.got{background:var(--card);color:var(--ink)}.gear li.got svg{color:#2e7d4f}.gear li em{font-style:normal;font-weight:700;font-size:13px;background:var(--acc);color:#1a1a1a;border-radius:999px;padding:2px 9px}
 .bino.gold{background:linear-gradient(#f6d365,#c99a12);color:#1a1a1a}
 .goldlens .lens{background:radial-gradient(circle closest-side at 50% 50%,transparent 0 86%,#c9a227 88.5%,rgba(0,0,0,.94) 97%)}
@@ -89,6 +90,8 @@ h1{font-size:clamp(34px,6vw,50px)}
 .tl .tm{display:flex;align-items:baseline;gap:8px;margin-top:2px}
 .tl .tm b{font:600 26px/1.05 Fraunces,Georgia,serif}
 .tl .sun{display:flex;flex-wrap:wrap;gap:2px 10px;color:#d6e3dc;font-size:13px;margin-top:3px}
+.tl .wxl{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:13px}.tl .wxl b{font-size:14px}.tl .wxl span{color:#d6e3dc;margin-left:auto;text-align:right}.tl .wxl svg{flex:none;color:#ffe2a0}
+.flash{position:absolute;inset:0;background:#eef3ff;opacity:0;pointer-events:none;border-radius:inherit}
 .tl .ss{border-top:1px solid rgba(255,255,255,.2);margin-top:7px;padding-top:6px}
 .tl .ss>b{color:var(--acc)}
 .tl ol{list-style:none;margin:3px 0 0;padding:0;font-size:13px;color:#d6e3dc}
@@ -173,6 +176,7 @@ dt{color:var(--mute)}dd{margin:0}
       <button class="bino" id="bino" aria-pressed="false">Binoculars</button>
       <button class="bino crouch" id="crouch" aria-pressed="false">Crouch</button>
       <button class="bino sit" id="sit" aria-pressed="false" hidden>Sit</button>
+      <div class="flash" id="flash" aria-hidden="true"></div>
       <button class="snd" id="snd" aria-pressed="true" aria-label="Sound on" title="Sound (M)"></button>
       <div class="toasts" id="toasts" aria-live="polite"></div>
       <div class="boot" id="boot"><b>Loading the 3D world…</b> If this message stays, the page may have opened in a file preview, which doesn't run games. Open your GitHub Pages link (yourname.github.io/…) in Safari or Chrome instead.</div>
@@ -229,6 +233,7 @@ dt{color:var(--mute)}dd{margin:0}
 <li><b>Identify:</b> press and hold on a bird or mammal until the ring fills.</li>
 <li><b>Binoculars</b> (<kbd>B</kbd>) zoom in. <b>Crouch</b> (<kbd>C</kbd>) lets you sneak up slowly, because walking right up to animals scares them off.</li>
 <li><b>Listen:</b> every bird has its own song, and you will often hear one before you see it. Sounds come from the bird's direction, so headphones help. Each habitat also has its own sounds, like wind, waves, crickets and frogs, which change with the season and time of day. In the field guide, tap Hear its call to learn each song. Tap the speaker button (or press <kbd>M</kbd>) to turn sound off.</li>
+<li><b>Weather</b> changes every 2 to 4 hours of real time. Rain and storms send most songbirds and hawks into cover, but ducks, herons and gulls carry on. Windy days bring out soaring hawks, snow keeps winter finches feeding, and fog hides distant birds, so listen for them. The clock panel shows what is coming next.</li>
 <li><b>Benches:</b> walk up to a bench and tap Sit (or press <kbd>E</kbd>). Sitting quietly builds patience twice as fast, and walking again stands you up.</li>
 <li><b>Gear:</b> log more species to earn quiet boots, better binoculars, camouflage and more. Tap Gear to see what you have and what is next.</li>
 <li><b>Patience:</b> stand still and the meter fills, drawing shy, rare birds closer.</li>
@@ -705,7 +710,7 @@ const FOL={s:['#9ccc65','#8bc34a','#7cb342','#a5d46a'],u:['#3f7d3a','#4a8a3f','#
 const GROUND={F:{s:'#5e8a3c',u:'#40662c',f:'#7e6a3c',w:'#eef2f5'},Y:{s:'#78b24c',u:'#5c933a',f:'#8b9a48',w:'#eef2f5'},B:{s:'#6a8452',u:'#4f7442',f:'#7e7e46',w:'#eef2f6'},P:{s:'#7aa64e',u:'#7f9a40',f:'#b39552',w:'#e8ebec'},M:{s:'#76964a',u:'#5b8638',f:'#a08e58',w:'#e8edf0'},C:{s:'#d9caa2',u:'#dccba0',f:'#d6c69e',w:'#cfc6b2'},D:{s:'#d8b98a',u:'#d4b07e',f:'#d2b083',w:'#c9ae88'}};
 const GRASS={s:'#6fae3e',u:'#4c8a2e',f:'#b09550',w:'#b8a272'};
 const FAR={s:'#6f9a58',u:'#3c6e3e',f:'#a8682f',w:'#7d7468'};
-const windU={value:0};
+const windU={value:0},windAmp={value:1};
 let disp=[];
 const own=o=>{disp.push(o);return o};
 
@@ -762,7 +767,7 @@ function clumpGeo(n,lean,wide,curl){
  const g=own(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);g.normalizeNormals();return g;
 }
 function grassMat(){const m=own(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));
- m.onBeforeCompile=sh=>{sh.uniforms.uTime=windU;sh.vertexShader='uniform float uTime;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.31+instanceMatrix[3].z*.23;float sw=position.y*position.y;transformed.x+=(sin(uTime*1.6+ph)*.09+sin(uTime*3.7+ph*2.1)*.025)*sw;transformed.z+=cos(uTime*1.2+ph*1.4)*.05*sw;\n#endif');sh.fragmentShader=sh.fragmentShader.split('( gl_FrontFacing ) ? vLightFront : vLightBack').join('vLightFront').split('( gl_FrontFacing ) ? vIndirectFront : vIndirectBack').join('vIndirectFront')};return m}
+ m.onBeforeCompile=sh=>{sh.uniforms.uTime=windU;sh.uniforms.uWind=windAmp;sh.vertexShader='uniform float uTime;uniform float uWind;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.31+instanceMatrix[3].z*.23;float sw=position.y*position.y;transformed.x+=(sin(uTime*1.6*(.6+.4*uWind)+ph)*.09+sin(uTime*3.7*(.6+.4*uWind)+ph*2.1)*.025)*sw*uWind+.04*sw*(uWind-1.);transformed.z+=cos(uTime*1.2+ph*1.4)*.05*sw*uWind;\n#endif');sh.fragmentShader=sh.fragmentShader.split('( gl_FrontFacing ) ? vLightFront : vLightBack').join('vLightFront').split('( gl_FrontFacing ) ? vIndirectFront : vIndirectBack').join('vIndirectFront')};return m}
 function tierGeo(seed){const R=rng(seed),g=own(new THREE.ConeGeometry(1,1,15,3).translate(0,.5,0)),p=g.attributes.position;
  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y>.97)continue;const a=Math.atan2(z,x),j=Math.sin(a*7+seed)*.5+Math.sin(a*13+seed*2)*.5;
   const k=y<.02?1+.18*j+.06:1+.1*j;p.setXYZ(i,x*k,y<.02?y-.07-.06*Math.abs(j):y,z*k)}
@@ -1162,9 +1167,88 @@ function build(){
  lighting();makeParts();
 }
 
+// ---------- weather ----------
+// A chain of 2-4 hour weather spells per real day, chosen from the real clock so reloading can't reroll it.
+const WXT={
+ clear:{n:'Clear',cloud:.15,dark:0,fog:1,light:1,wind:1},
+ partly:{n:'Partly cloudy',cloud:.6,dark:.08,fog:1,light:.95,wind:1.1},
+ overcast:{n:'Overcast',cloud:1,dark:.45,fog:.75,light:.7,wind:1.2},
+ fog:{n:'Fog',cloud:0,dark:.5,fog:.2,light:.65,wind:.5},
+ rain:{n:'Rain',cloud:1,dark:.6,fog:.5,light:.55,wind:1.4},
+ storm:{n:'Thunderstorm',cloud:1,dark:.82,fog:.38,light:.4,wind:2.3},
+ snow:{n:'Snow',cloud:1,dark:.42,fog:.45,light:.72,wind:.9},
+ windy:{n:'Windy',cloud:.5,dark:.05,fog:.95,light:1,wind:2.4}};
+const WXW={s:{clear:3,partly:3,overcast:2,fog:1,rain:2.5,storm:1,windy:1.5},u:{clear:4,partly:3,overcast:1,fog:.7,rain:1.5,storm:1.5,windy:.8},
+ f:{clear:3,partly:3,overcast:2,fog:1.5,rain:2,storm:.4,windy:2},w:{clear:2.5,partly:2,overcast:3,fog:1,rain:3,storm:.5,windy:2}};
+function wrnd(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const wxCache={};
+function wxDay(dn){if(wxCache[dn])return wxCache[dn];const r=wrnd(dn*977+13),s='sufw'[((dn%4)+4)%4],W=WXW[s],segs=[];let t=0,prev=null;
+ const lens=[];let sum=0;while(sum<24){const l=2+2*r();lens.push(l);sum+=l}
+ if(sum-24>lens[lens.length-1]/2&&lens.length>1){sum-=lens.pop()}const k=24/sum;
+ for(const l0 of lens){const len=l0*k;let tot=0;const ws={};for(const ty in W){ws[ty]=ty===prev?0:W[ty]*(prev&&WXNB[prev].includes(ty)?1.6:1);tot+=ws[ty]}
+  let q=r()*tot,ty='clear';for(const x in ws){q-=ws[x];if(q<=0){ty=x;break}}
+  segs.push({a:t,b:Math.min(24,t+len),ty,r2:r()});prev=ty;t+=len}
+ segs[segs.length-1].b=24;
+ return wxCache[dn]={s,segs}}
+const WXNB={clear:['partly','windy'],partly:['clear','overcast'],overcast:['rain','partly','fog'],fog:['overcast','partly'],rain:['overcast','storm'],storm:['rain','overcast'],windy:['clear','partly']};
+// what that weather means in a particular habitat
+function wxLocal(seg,s,h){let t=seg.ty;
+ if(h==='D'){if(t==='rain')t=s==='u'?'rain':'partly';else if(t==='storm')t=s==='u'?'storm':'windy';else if(t==='fog'||t==='overcast')t='partly'}
+ if(s==='w'&&h!=='D'){if(h==='C'){if(t==='storm')t='windy'}else if(t==='rain')t='snow';else if(t==='storm')t='snow'}
+ if(t==='partly'&&(h==='C'||h==='M')&&seg.r2<.3)t='fog';
+ return t}
+function wxAt(d){const lh=d.getTime()/36e5-d.getTimezoneOffset()/60,dn=Math.floor(lh/24),hr=lh-dn*24,day=wxDay(dn);
+ let i=day.segs.findIndex(g=>hr>=g.a&&hr<g.b);if(i<0)i=day.segs.length-1;const g=day.segs[i];
+ let ng,ns;if(i+1<day.segs.length){ng=day.segs[i+1];ns=day.s}else{const nd=wxDay(dn+1);ng=nd.segs[0];ns=nd.s}
+ return{ty:wxLocal(g,day.s,st.hab),next:wxLocal(ng,ns,st.hab),end:new Date(d.getTime()+(g.b-hr)*36e5)}}
+let wx={ty:'clear',next:'clear',end:new Date()};
+const wxK=()=>WXT[wx.ty];
+// how each kind of bird responds
+const WXB={clear:{},partly:{},overcast:{rapt:.7,owl:1.2},fog:{song:.8,rapt:.3,owl:1.2,shore:1.1},
+ rain:{song:.3,hum:.15,rapt:.25,owl:.4,water:1.1,gull:1.1,shore:.7,fowl:.4},storm:{song:.1,hum:.05,rapt:.05,owl:.1,water:.5,gull:.4,shore:.3,fowl:.15},
+ snow:{song:.6,finch:1.6,hum:.1,rapt:.6,owl:.9,water:.8,shore:.6,fowl:.8},windy:{song:.5,finch:.5,hum:.2,rapt:2.2,owl:.6,water:1,gull:1.5,shore:1}};
+function wxCat(sp){const l=sp.look;if(l==='finch')return'finch';if(l==='hum')return'hum';if('song wren dove woodp trunk groundtrunk ground bank'.split(' ').includes(l))return'song';
+ if(l==='raptor'||l==='eagle')return'rapt';if(l==='owl'||l==='nightjar')return'owl';if('gull tern sea pelican puffin'.split(' ').includes(l))return'gull';if(l==='shore'||l==='plover')return'shore';if(l==='fowl')return'fowl';return'water'}
+function wxBird(sp){const t=WXB[wx.ty],c=wxCat(sp);if(sp.id==='robin'&&wx.ty==='rain')return 1.3;let k=t[c];if(k==null&&(c==='finch'||c==='hum'))k=t.song;if(k==null&&c==='gull')k=t.water;return k==null?1:k}
+const AQUA=new Set(['muskrat','beaver','mink','otter','seal','dolphin','humpback']);
+function wxMam(m){if(AQUA.has(m.id))return 1;return{clear:1,partly:1,overcast:1.1,fog:1,rain:.45,storm:.15,snow:m.id==='chipmunk'||m.id==='gsq'?.2:.9,windy:.8}[wx.ty]}
+const WXNOTE={song:'Hides from rain, storms and strong wind',finch:'Keeps feeding in snow, but hides from rain and wind',hum:'Hides from rain and wind',rapt:'Soars most on windy days, but stays perched in rain and fog',
+ owl:'Quiet during rain and storms',gull:'Rides the wind and stays out in the rain',water:'Stays active in the rain',shore:'Keeps feeding in fog, but shelters from storms',fowl:'Shelters from rain and storms'};
+function wxNote(sp,isM){if(isM)return AQUA.has(sp.id)?'Unbothered by rain':'Shelters from rain and storms';if(sp.id==='robin')return'Comes out to hunt worms in light rain';return WXNOTE[wxCat(sp)]}
+const WXICON={clear:'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ partly:'<circle cx="9" cy="9" r="4" fill="currentColor"/><path d="M8 19h10a4 4 0 0 0 0-8 5 5 0 0 0-9.5 1.5A3.3 3.3 0 0 0 8 19z" fill="currentColor" stroke="#22322b" stroke-width="1.5"/>',
+ overcast:'<path d="M6 18h12a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.3 2A3.5 3.5 0 0 0 6 18z" fill="currentColor"/>',
+ fog:'<path d="M3 8h18M5 12h14M3 16h18M7 20h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ rain:'<path d="M6 14h12a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.4 1.8A3.2 3.2 0 0 0 6 14z" fill="currentColor"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ storm:'<path d="M6 13h12a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.4 1.8A3.2 3.2 0 0 0 6 13z" fill="currentColor"/><path d="M13 14l-3 5h3l-2 4" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/>',
+ snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ windy:'<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+const wxIcon=t=>`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">${WXICON[t]}</svg>`;
+const WXMSG={clear:'The sky is clearing.',partly:'Clouds are drifting in.',overcast:'The sky has clouded over. Hawks have a harder time soaring without sunshine.',
+ fog:'Fog is rolling in. Listen closely, because distant birds are hard to see.',rain:"Rain is falling. Most songbirds and hawks take cover, but ducks and herons don't mind.",
+ storm:'A thunderstorm is rolling through! Most birds are hunkered down until it passes.',snow:'Snow is falling. Juncos, finches and other winter birds keep feeding.',windy:'The wind is picking up. Watch for hawks riding the gusts.'};
+function wxUpdate(announce){const n=wxAt(new Date()),ch=n.ty!==wx.ty;wx=n;if(ch){if(world)applyWeather();if(announce)toast(WXMSG[wx.ty],true)}return ch}
+function applyWeather(){lighting();cloudTint();makeParts();makeRain();windAmp.value=wxK().wind;if(actx)ambUpdate(true);clockUI()}
+// rain streaks
+let rainObj=null,rainN=0;
+function makeRain(){if(rainObj){scene.remove(rainObj);rainObj.geometry.dispose();rainObj.material.dispose();rainObj=null}
+ if(wx.ty!=='rain'&&wx.ty!=='storm')return;rainN=(wx.ty==='storm'?2:1)*(coarse?700:1300);
+ const p=new Float32Array(rainN*6);for(let i=0;i<rainN;i++){const x=(Math.random()-.5)*44,y=Math.random()*22,z=(Math.random()-.5)*44;p.set([x,y,z,x,y-.4,z],i*6)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+ rainObj=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:st.tod==='night'?0x8090a8:0xc4d0dc,transparent:true,opacity:st.tod==='night'?.3:.5,depthWrite:false}));rainObj.frustumCulled=false;scene.add(rainObj)}
+let flash=0,flashT=6,thunderQ=[];
+function updRain(dt){
+ if(rainObj){const a=rainObj.geometry.attributes.position,arr=a.array,sp=wx.ty==='storm'?17:12,wdx=wx.ty==='storm'?.22:.08,ln=wx.ty==='storm'?.55:.4;
+  for(let i=0;i<rainN;i++){const o=i*6;let y=arr[o+1]-sp*dt*(.85+(i%7)*.04),x=arr[o]+wdx*sp*dt;if(y<0){y+=22;x=(Math.random()-.5)*44}if(x>22)x-=44;
+   arr[o]=x;arr[o+1]=y;arr[o+3]=x-wdx*ln;arr[o+4]=y-ln}
+  a.needsUpdate=true;rainObj.position.set(player.x,groundY(player.x,player.z)-1,player.z)}
+ if(wx.ty==='storm'){flashT-=dt;if(flashT<=0){flashT=7+Math.random()*18;flash=1;setTimeout(()=>{flash=Math.max(flash,.8)},120+Math.random()*120);
+  thunderQ.push(1+Math.random()*4)}}
+ for(let i=thunderQ.length-1;i>=0;i--){thunderQ[i]-=dt;if(thunderQ[i]<=0){thunderQ.splice(i,1);playEvt('thunder')}}
+ if(flash>0){flash=Math.max(0,flash-dt*5);$('flash').style.opacity=(flash*.55).toFixed(2)}}
 // ---------- lighting / sky ----------
-function cloudTint(){if(!Z||!Z.cloudMat)return;const w=st.season==='w';Z.cloudMat.color.set(st.tod==='dusk'?'#ffc0a8':st.tod==='dawn'?'#ffd8cc':'#ffffff');Z.cloudMat.emissive.set(st.tod==='day'?(w?'#c8ccd0':'#c4c4c4'):st.tod==='dusk'?'#b06a58':'#c08a7c');if(Z.cloudMesh)Z.cloudMesh.visible=st.tod!=='night'}
-function applyTod(){setTimeout(()=>ambUpdate(true),60);lighting();makeParts();cloudTint();if(Z.lampMat)Z.lampMat.color.set(st.tod==='night'||st.tod==='dusk'?0xffe08a:0xdfe9ec);if(Z.glassMat)Z.glassMat.emissive.set(st.tod==='night'||st.tod==='dusk'?0x6a4a10:0x000000);quietShown=false;whereUI()}
+function cloudTint(){if(!Z||!Z.cloudMat)return;const w=st.season==='w';if(Z.cloudMesh){if(Z.cloudN==null)Z.cloudN=Z.cloudMesh.count;Z.cloudMesh.count=Math.max(1,Math.round(Z.cloudN*wxK().cloud))}Z.cloudMat.color.set(st.tod==='dusk'?'#ffc0a8':st.tod==='dawn'?'#ffd8cc':'#ffffff');Z.cloudMat.emissive.set(st.tod==='day'?(w?'#c8ccd0':'#c4c4c4'):st.tod==='dusk'?'#b06a58':'#c08a7c');if(Z.cloudMesh)Z.cloudMesh.visible=st.tod!=='night';const dk=wxK().dark;if(dk>0){Z.cloudMat.color.lerp(new THREE.Color(wx.ty==='storm'?'#5a6068':'#9aa2aa'),dk);Z.cloudMat.emissive.lerp(new THREE.Color(wx.ty==='storm'?'#30343a':'#7a8088'),dk)}}
+function applyTod(){setTimeout(()=>ambUpdate(true),60);lighting();makeParts();makeRain();windAmp.value=wxK().wind;cloudTint();if(Z.lampMat)Z.lampMat.color.set(st.tod==='night'||st.tod==='dusk'?0xffe08a:0xdfe9ec);if(Z.glassMat)Z.glassMat.emissive.set(st.tod==='night'||st.tod==='dusk'?0x6a4a10:0x000000);quietShown=false;whereUI()}
 function whereUI(){clockUI()}
 function clockUI(){const d=new Date(),c=cycle(d),[r,s2]=sunTimes(d),h=d.getHours()+d.getMinutes()/60;
  const order='sufw',i=order.indexOf(c.s),up=[1,2,3].map(n=>{const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
@@ -1172,9 +1256,10 @@ function clockUI(){const d=new Date(),c=cycle(d),[r,s2]=sunTimes(d),h=d.getHours
  $('where').innerHTML=`<b class="hn">${HABS[st.hab].n}${sitting?'<span class="cr">Sitting</span>':crouch?'<span class="cr">Crouching</span>':''}</b>
 <div class="tm"><b>${fmtT(h)}</b><span>${TODS[st.tod]}</span></div>
 <div class="sun"><span>Sunrise ${fmtT(r)}</span><span>Sunset ${fmtT(s2)}</span></div>
+<div class="wxl">${wxIcon(wx.ty)}<b>${WXT[wx.ty].n}</b><span>${wx.next!==wx.ty?`${WXT[wx.next].n.toLowerCase()} at ${fmtT(wx.end.getHours()+wx.end.getMinutes()/60)}`:`until ${fmtT(wx.end.getHours()+wx.end.getMinutes()/60)}`}</span></div>
 <div class="ss"><b>${SEAS[st.season]}</b> · ${SEAS[c.next]} in ${fmtH(c.left)}<ol aria-label="Upcoming seasons">${up}</ol></div>`}
 let clockT=0;
-function clockTick(dt){clockT-=dt;if(clockT>0)return;clockT=10;const d=new Date(),ns=cycle(d).s,nt=realTod(d);today=dayNum(d);
+function clockTick(dt){clockT-=dt;if(clockT>0)return;clockT=10;wxUpdate(true);const d=new Date(),ns=cycle(d).s,nt=realTod(d);today=dayNum(d);
  if(ns!==st.season){st.season=ns;st.tod=nt;clockUI();newScene(false);toast(`The season has turned. It is now ${SEAS[ns].toLowerCase()}.`,true);renderGuide();return}
  if(nt!==st.tod){st.tod=nt;applyTod();toast({dawn:'Dawn is breaking. The birds are waking up.',day:'Full daylight now.',dusk:'The sun is going down. Dusk animals are stirring.',night:'Night has fallen. Listen for owls.'}[nt],true)}
  clockUI()}
@@ -1185,10 +1270,14 @@ function lighting(){
  else if(tod==='dusk'){top='#2b2f62';bot='#f28a4a';sd=[.6,.1,-.8];sc='#ff9a5a';si=.7;hs='#b89ab0';hg='#4a3a30';hi=.42}
  else if(tod==='night'){top='#03060f';bot='#18244a';sd=[-.3,.55,-.78];sc='#d8e0ff';si=.3;hs='#5a6a9a';hg='#1a2030';hi=.38;glow=.25}
  else{top=s==='w'?'#7fa6c8':h==='D'?'#3d8bd9':'#3f8fdc';bot=s==='w'?'#e2eaf0':h==='D'?'#f1e1c3':'#cfe6f7';sd=[.45,.85,.35];sc='#fff2d0';si=1.05;hs='#d6ebff';hg='#6b7a4a';hi=.62}
- skyU.top.value.set(top);skyU.bot.value.set(bot);skyU.sunCol.value.set(tod==='night'?'#cfd8ff':sc);skyU.sunDir.value.set(...sd).normalize();skyU.glow.value=glow;
- sun.color.set(sc);sun.intensity=si;hemi.color.set(hs);hemi.groundColor.set(hg);hemi.intensity=hi;
- scene.fog=new THREE.Fog(bot,h==='C'?60:h==='B'||h==='D'?55:35,h==='C'?320:h==='B'||h==='D'?420:210);
- R3.setClearColor(bot);
+ const W=wxK(),dk=W.dark,ct=new THREE.Color(top),cb=new THREE.Color(bot);
+ if(dk>0){const g1=new THREE.Color(tod==='night'?'#0c1018':tod==='day'?'#8a96a2':'#6a6e7a'),g2=new THREE.Color(tod==='night'?'#1a2230':tod==='day'?(wx.ty==='fog'?'#c4cbd0':'#a9b2ba'):'#8f8a8c');
+  if(wx.ty==='storm'){g1.offsetHSL(0,0,-.18);g2.offsetHSL(0,0,-.22)}ct.lerp(g1,dk);cb.lerp(g2,Math.min(1,dk*1.15));glow*=1-Math.min(1,dk*1.3)}
+ skyU.top.value.copy(ct);skyU.bot.value.copy(cb);skyU.sunCol.value.set(tod==='night'?'#cfd8ff':sc);skyU.sunDir.value.set(...sd).normalize();skyU.glow.value=glow;
+ sun.color.set(sc);sun.intensity=si*W.light*(1-.8*dk);hemi.color.set(hs);hemi.color.lerp(new THREE.Color('#b8c0c8'),dk*.6);hemi.groundColor.set(hg);hemi.intensity=hi*(1+dk*.45);
+ const fn=h==='C'?60:h==='B'||h==='D'?55:35,ff=h==='C'?320:h==='B'||h==='D'?420:210;
+ scene.fog=new THREE.Fog(cb,wx.ty==='fog'?6:fn*W.fog,wx.ty==='fog'?60:Math.max(70,ff*W.fog));
+ R3.setClearColor(cb);
  stars.material.opacity=tod==='night'?1:tod==='day'?0:.3;stars.visible=tod!=='day';
 }
 
@@ -1196,10 +1285,10 @@ function lighting(){
 function makeParts(){
  if(parts){scene.remove(parts);parts.geometry.dispose();parts.material.dispose();parts=null}
  const s=st.season,h=st.hab,tod=st.tod;let k=null,n=0;
- if(s==='w'&&h!=='D'&&h!=='C'){k='snow';n=coarse?700:1200}
+ if(wx.ty==='snow'){k='snow';n=coarse?700:1200}
  else if(s==='f'&&'FYBP'.includes(h)){k='leaf';n=160}
  else if(s==='s'&&'FY'.includes(h)){k='petal';n=120}
- else if(s==='u'&&(tod==='dusk'||tod==='night')&&'FYPM'.includes(h)){k='fly';n=160}
+ else if(s==='u'&&(tod==='dusk'||tod==='night')&&'FYPM'.includes(h)&&wx.ty!=='rain'&&wx.ty!=='storm'){k='fly';n=160}
  partKind=k;if(!k)return;
  const p=new Float32Array(n*3),c=new Float32Array(n*3);
  for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*60;p[i*3+1]=k==='fly'?Math.random()*3:Math.random()*25;p[i*3+2]=(Math.random()-.5)*60;
@@ -1221,7 +1310,7 @@ function updParts(dt){
 
 // ---------- birds ----------
 const inScene=sp=>sp.h.includes(st.hab)&&sp.se.includes(st.season);
-function weightOf(sp){if(locked(sp)||!around(sp))return 0;let w=RW[sp.r]*ACTF[sp.act][st.tod];if(sp.r===5&&!st.found[sp.id])w*=10;if(sp.r>=3)w*=1+3*pat;if(birds.some(b=>b.sp===sp))w*=.35;return w}
+function weightOf(sp){if(locked(sp)||!around(sp))return 0;let w=RW[sp.r]*ACTF[sp.act][st.tod]*wxBird(sp);if(sp.r===5&&!st.found[sp.id])w*=10;if(sp.r>=3)w*=1+3*pat;if(birds.some(b=>b.sp===sp))w*=.35;return w}
 const ZONES={perch:['perch','ground'],trunk:['trunk','perch'],ground:['ground'],swim:['swim','wade','ground'],wade:['wade','shore','ground'],shore:['shore','wade','ground'],soar:['soar'],hover:['hover','perch'],owl:['perch','ground']};
 function zoneFor(beh){for(const z of ZONES[beh]){if(z==='perch'&&Z.perch.length||z==='trunk'&&Z.trunk.length||z==='swim'&&Z.swim||z==='wade'&&Z.wade||z==='shore'&&Z.shore||z==='hover'&&Z.fl.length||z==='ground'||z==='soar')return z}return 'ground'}
 function aimPoint(inView){const d=inView?(Math.random()-.5)*1.3:(Math.random()<.5?1:-1)*(1.1+Math.random()*1.9);return player.yaw+d}
@@ -1335,11 +1424,11 @@ function frame(ts){
  pat=moving?Math.max(0,pat-dt*.8):Math.min(1,pat+dt/35*patK());
  $('pat').style.width=(pat*100).toFixed(1)+'%';
  spawnT-=dt;const maxB=st.tod==='night'?5:9;
- if(spawnT<=0){spawnT=(3+Math.random()*4)*(st.tod==='night'?1.6:1);if(birds.length<maxB)spawn(false)}
+ if(spawnT<=0){spawnT=(3+Math.random()*4)*(st.tod==='night'?1.6:1)*(wx.ty==='storm'?2.2:wx.ty==='rain'?1.4:1);if(birds.length<maxB)spawn(false)}
  birds=birds.filter(b=>updateBird(b,dt,moving));updFeathers(dt);
  mamT-=dt;if(mamT<=0){mamT=35+Math.random()*50;if(mams.length<2)spawnMammal()}
  mams=mams.filter(o=>updMammal(o,dt,walkingNow));clockTick(dt);
- updListener();ambTick(dt);updParts(dt);windU.value=T;if(Z&&Z.waterTex)Z.waterTex.offset.set(T*.006,T*.004);
+ updListener();ambTick(dt);updParts(dt);updRain(dt);windU.value=T;if(Z&&Z.waterTex)Z.waterTex.offset.set(T*.006,T*.004);
  if(Z&&Z.foam){Z.foam.position.z=-11.2+Math.sin(T*.6)*1.1;Z.foam.material.opacity=.35+.25*Math.sin(T*.6+1)}
  sky.position.copy(camera.position);stars.position.copy(camera.position);
  const sd=skyU.sunDir.value;sun.position.set(player.x+sd.x*90,gy+Math.max(sd.y,.25)*90,player.z+sd.z*90);sun.target.position.set(player.x,gy,player.z);
@@ -1575,6 +1664,8 @@ const AMB={
    for(let k=0;k<n;k++){const tk=t+dur*k/n,bp=biq('bp',fc*(1+.08*k/n),3),n0=Math.round(tk*ASR),N=Math.round(.008*ASR);for(let i=0;i<N&&n0+i<a.length;i++)a[n0+i]+=bp(r()*2-1)*Math.sin(Math.PI*i/N)*amp*4}
    t+=.9+q()*1.6}}},
  traffic:{L:14,rms:.15,gen(ch,a,r,L){const g=plfo(arnd(17),L,3),lp=biq('lp',160,.7),bp=biq('bp',900,.4);for(let i=0;i<a.length;i++){const t=i/ASR,x=r()*2-1;a[i]=lp(x)*1.4*(.8+.2*g(t))+bp(x)*.12*(.6+.4*g(t+3))}}},
+ rain:{L:12,rms:.2,gen(ch,a,r,L){const g=plfo(arnd(23),L,4),hs=biq('bp',5200,.45),bd=biq('lp',900,.6);for(let i=0;i<a.length;i++){const t=i/ASR,x=r()*2-1;a[i]=(hs(x)+bd(x)*.6)*(.8+.2*g(t))}
+  const q=arnd(29+ch);let t=0;while(t<L){const n0=Math.round(t*ASR),N=Math.round(.012*ASR),bp=biq('bp',1500+q()*3500,2),amp=.3+q()*1.2;for(let i=0;i<N&&n0+i<a.length;i++)a[n0+i]+=bp(r()*2-1)*amp*Math.exp(-i/N*5);t+=.004+q()*.02}}},
  hoppers:{L:12,rms:.1,gen(ch,a,r,L){const q=arnd(19);for(let h=0;h<4;h++){const pan=q(),amp=(.3+q()*.7)*(ch?pan:1-pan),fc=6500+q()*1500;let t=q()*3;
    while(t<L){const nt=6+(q()*10|0);for(let k=0;k<nt;k++){const bp=biq('bp',fc,3),n0=Math.round((t+k*.06)*ASR),N=Math.round(.006*ASR);for(let i=0;i<N&&n0+i<a.length;i++)a[n0+i]+=bp(r()*2-1)*amp*3}
     const bt=t+nt*.06,bp=biq('bp',fc,4),n0=Math.round(bt*ASR),N=Math.round((.6+q()*.8)*ASR);for(let i=0;i<N&&n0+i<a.length;i++){const u=i/N;a[n0+i]+=bp(r()*2-1)*amp*1.6*Math.sin(Math.PI*u)*(.5+.5*Math.sin(6.283*i/ASR*380))}
@@ -1598,7 +1689,7 @@ function ambApply(){
 // which sounds belong to this place, season and time of day
 function ambPlan(){
  const h=st.hab,s=st.season,td=st.tod,w=s==='w',nt=td==='night',T={},E=[];
- const night=nt?1:td==='dusk'?.6:td==='dawn'?.25:0;
+ const night=nt?1:td==='dusk'?.6:td==='dawn'?.25:0,wt=wx.ty,wm=wxK().wind,wet=wt==='rain'||wt==='storm';
  const windV={Y:.1,F:.12,B:.13,P:.26,M:.16,C:.17,D:0}[h]*(w?1.4:1)*(nt?.75:1);if(windV)T.wind=windV;
  if(h==='D')T.dry=.26*(w?1.2:1)*(nt?.7:1);
  if(!w&&(h==='Y'||h==='F'))T.leaves=(h==='F'?.2:.13)*(nt?.6:1);
@@ -1614,12 +1705,18 @@ function ambPlan(){
  if(s==='s'&&night){const c={M:.4,F:.12,Y:.06,B:.1,P:.05}[h];if(c)T.peepers=c*night}
  if(s==='s'&&night&&(h==='M'||h==='P'))T.chorus=(h==='M'?.2:.12)*Math.max(.5,night);
  if(h==='Y')T.traffic=nt?.05:.08;
+ for(const k of['wind','dry','leaves','pines'])if(T[k])T[k]*=wm;
+ if(wet){T.rain=wt==='storm'?.6:.35;for(const k of['cicada','hoppers'])delete T[k];for(const k of['crickets','katydid'])if(T[k])T[k]*=.3;for(const k of['peepers','chorus'])if(T[k])T[k]*=wt==='storm'?.6:1.4}
+ if(wt==='windy')for(const k of['cicada','hoppers','crickets','katydid'])if(T[k])T[k]*=.6;
+ if(wt==='snow')for(const k in T)if(k!=='wind'&&k!=='pines')T[k]*=.7;
  const ev=(id,rate)=>E.push({id,rate});
  if(h==='Y'){if(!nt)ev('dog',.5);if(!w)ev('chime',.8);if(!nt)ev('car',.8)}
  if((h==='F'||h==='B')&&(w||Math.random()<.5))ev('creak',.5);
  if(h==='B'&&s==='s'&&night)ev('woodfrog',2);
  if(h==='M'){if(s==='u'&&night)ev('bullfrog',3);if((s==='s'||s==='u')&&!nt)ev('greenfrog',2);if(!w)ev('splash',.8)}
- if(h==='C'&&td!=='day')ev('foghorn',.6);
+ if(h==='C'&&(td!=='day'||wx.ty==='fog'))ev('foghorn',wx.ty==='fog'?1.5:.6);
+ if(wx.ty==='storm')ev('thunder',2.5);
+ for(const e of E)if(e.id==='chime'&&(wx.ty==='windy'||wx.ty==='storm'))e.rate*=2.5;
  return{T,E}}
 function ambUpdate(full){if(!actx)return;const p=ambPlan();ambTargets=p.T;
  if(full){const old={};for(const e of ambEvents)old[e.id]=e.t;ambEvents=p.E.map(e=>({...e,t:old[e.id]!=null?old[e.id]:(5+Math.random()*60/e.rate)}))}ambApply()}
@@ -1633,6 +1730,7 @@ const EVT=(()=>{const {W,R,Nz,seq}=SONG;return{
  car:{vol:.25,f:()=>[Nz(0,4.5,[450,900,500],{q:.5,at:2,rl:2.2}),Nz(0,4.5,[140],{q:.7,at:2,rl:2.2,a:.8})]},
  foghorn:{vol:.5,f:()=>[R(0,1.7,[165],{F:[[330,200,1],[700,300,.5]],at:.3,rl:.3}),R(1.7,1.8,[124],{F:[[250,200,1],[600,300,.5]],at:.1,rl:.9})]},
  creak:{vol:.35,f:()=>[R(0,.9,[90,140,110],{F:[[800,600,1],[2000,800,.5]],n:.8,am:[25,.7],a:.6})]},
+ thunder:{vol:.9,f:()=>{const near=Math.random()<.4;return[...(near?[Nz(0,.18,[1800,900],{q:.4,at:.002,rl:.12,a:.7})]:[]),Nz(.08,4.5,[110,70,45],{q:.5,at:.35,rl:2.6,am:[2.4,.45]}),Nz(.05,3.2,[320,140],{q:.6,at:.2,rl:2,a:.6,am:[3.1,.4]})]}},
  splash:{vol:.5,f:()=>[Nz(0,.3,[1200,700],{q:.6,at:.003,rl:.25}),W(.02,.09,[750,300],{a:.5,at:.003,rl:.06})]}};})();
 const evtBufs={};
 function playEvt(id){const E=EVT[id];if(!E||!actx||actx.state!=='running'||!soundOn)return;
@@ -1673,7 +1771,7 @@ function updListener(){if(!actx||!soundOn)return;const L=actx.listener,p=camera.
 function songGap(sp){const V=SONG.VOC[sp.id];if(!V)return 1e9;let g=V.g*(.6+Math.random()*.9);
  if(st.tod==='dawn')g*=.6;else if(st.tod==='dusk')g*=.85;
  if(sp.act==='d'&&st.tod==='night')g*=5;if(sp.act==='n'&&st.tod==='day')g*=5;
- if((sp.beh==='song'||sp.beh==='finch'||sp.beh==='wren')&&(st.season==='f'||st.season==='w'))g*=1.7;return g}
+ if((sp.beh==='song'||sp.beh==='finch'||sp.beh==='wren')&&(st.season==='f'||st.season==='w'))g*=1.7;g*={rain:2.5,storm:5,windy:1.6,snow:1.5,fog:.9}[wx.ty]||1;return g}
 function singTick(b,dt,pos){if(b.singT==null)b.singT=.5+Math.random()*songGap(b.sp)*.6;b.singT-=dt;if(b.singT<=0){b.singT=songGap(b.sp);if(soundOn)playVoice(b.sp.id,pos)}}
 // render the songs for this habitat in the background so the first song doesn't stutter
 let warmQ=[];function warmSongs(){warmQ=[...SPEC.filter(inScene),...MAM.filter(m=>m.h.includes(st.hab))].filter(x=>SONG.VOC[x.id]).map(x=>x.id);(function next(){const id=warmQ.shift();if(!id)return;const V=SONG.VOC[id];for(let i=0;i<V.v.length;i++)songPCM(id,i);setTimeout(next,90)})()}
@@ -1694,7 +1792,7 @@ function openModal(sp,isNew,isM){
  lastFocus=document.activeElement;const f=isM?st.mammals[sp.id]:st.found[sp.id];
  $('mnew').hidden=!isNew;$('mnew').textContent=isM?'New mammal!':'New species!';$('mname').textContent=sp.n;$('msci').textContent=sp.sci;$('mplay').hidden=!SONG.VOC[sp.id];$('mplay').dataset.id=sp.id;
  const mr=$('mrar');mr.className='rar r'+sp.r;mr.textContent=RAR[sp.r];$('mfact').textContent=sp.fact;
- const rows=[['Habitats',sp.h.split('').map(k=>HABS[k].n).join(', ')],['Seasons',sp.se.length===4?'All year':sp.se.split('').map(k=>SEAS[k]).join(', ')],['Active',ACT[sp.act]],['Times seen',String(f?f.n:0)]];
+ const rows=[['Habitats',sp.h.split('').map(k=>HABS[k].n).join(', ')],['Seasons',sp.se.length===4?'All year':sp.se.split('').map(k=>SEAS[k]).join(', ')],['Active',ACT[sp.act]],['Weather',wxNote(sp,isM)],['Times seen',String(f?f.n:0)]];
  if(!isM)rows.push(['Feathers',String(st.feathers[sp.id]||0)+(sp.r===5?` (${NEED} unlock this bird)`:'')]);
  if(f)rows.push(['First seen',`${HABS[f.where].n}, ${SEAS[f.season].toLowerCase()} ${TODS[f.tod].toLowerCase()}`]);
  $('mmeta').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
@@ -1973,7 +2071,7 @@ function buildMarine(m,A,sil,M,pose,add,vm,col){
 }
 
 let mams=[],mamT=12,closeWarned=false;
-function mWeight(m){if(!m.h.includes(st.hab)||!m.se.includes(st.season)||!around(m))return 0;let w=RW[m.r]*ACTF[m.act][st.tod];if(m.r>=3)w*=1+2*pat;if(mams.some(o=>o.m===m))w*=.3;return w}
+function mWeight(m){if(!m.h.includes(st.hab)||!m.se.includes(st.season)||!around(m))return 0;let w=RW[m.r]*ACTF[m.act][st.tod]*wxMam(m);if(m.r>=3)w*=1+2*pat;if(mams.some(o=>o.m===m))w*=.3;return w}
 function seaPoint(view,dmin,dmax){for(let i=0;i<60;i++){const a=aimPoint(view),d=dmin+Math.random()*(dmax-dmin),x=player.x-Math.sin(a)*d,z=player.z-Math.cos(a)*d;if(hAt(x,z)<-2)return new V3(x,0,z)}return null}
 function mZone(o,view,dmin,dmax){return mZone1(o,view,dmin,dmax)||mZone1(o,!view,dmin,dmax)}
 function mZone1(o,view,dmin,dmax){
@@ -2151,7 +2249,7 @@ function updFeathers(dt){
 let forceId=null;
 
 // ---------- scene changes ----------
-function newScene(announce){sitting=null;setTimeout(warmSongs,400);setTimeout(()=>ambUpdate(true),60);
+function newScene(announce){sitting=null;wx=wxAt(new Date());setTimeout(warmSongs,400);setTimeout(()=>ambUpdate(true),60);
  for(const b of birds){release(b);if(world)world.remove(b.M.root)}birds=[];feathers=[];featherT=5;forceId=null;
  for(const o of mams)if(o.tr)o.tr.occ=null;mams=[];mamT=25+Math.random()*35;closeWarned=false;
  build();
@@ -2199,12 +2297,12 @@ $('mgrid').onclick=e=>{const b=e.target.closest('button.card');if(b)openModal(MA
 $('grid').onclick=e=>{const b=e.target.closest('button.card');if(b)openModal(SPEC.find(s=>s.id===b.dataset.id),false)};
 // ---------- gear upgrades + sitting ----------
 const GEAR=[
- {id:'boots',n:'Quiet boots',need:5,d:'Sneak faster while crouching, and birds let you walk a little closer.',ic:'<path d="M7 3h6v9l6 3c1.5.8 2 2 2 3.5V20H4V3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 16h17" stroke="currentColor" stroke-width="2"/>'},
- {id:'bino8',n:'8×42 binoculars',need:12,d:'Zoom in further, and identify animals faster through your binoculars.',ic:'<circle cx="7" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11l2-7h3l1 7M19 11l-2-7h-3l-1 7M11 13h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
- {id:'camo',n:'Camouflage jacket',need:20,d:'Birds and mammals let you get closer before they leave, and shy birds flush less often.',ic:'<path d="M8 3l4 2 4-2 5 4-2 4-2-1v11H7V10l-2 1-2-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="12" r="1.4" fill="currentColor"/><circle cx="14" cy="16" r="1.4" fill="currentColor"/>'},
- {id:'stool',n:'Folding stool',need:30,d:'Sit down anywhere, not just on benches. Sitting builds patience twice as fast.',ic:'<path d="M4 8h16M6 8l12 13M18 8L6 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
- {id:'bino10',n:'10×50 binoculars',need:45,d:'Your strongest binoculars: the closest zoom and the fastest identification.',ic:'<circle cx="7" cy="15" r="5" fill="currentColor" opacity=".25"/><circle cx="17" cy="15" r="5" fill="currentColor" opacity=".25"/><circle cx="7" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 10.5 6 3h4l1.5 8M19.5 10.5 18 3h-4l-1.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
- {id:'ghillie',n:'Ghillie suit',need:60,d:'Leafy camouflage that makes you nearly invisible. Animals let you get very close, and patience builds faster.',ic:'<path d="M12 2c-3 3-7 4-7 10 0 4 3 8 7 10 4-2 7-6 7-10 0-6-4-7-7-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v14M12 11l-4-3M12 15l4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}];
+ {id:'boots',e:'You sneak about 40% faster while crouching, and birds let you walk about 1.5 meters closer before flying off.',n:'Quiet boots',need:5,d:'Sneak faster while crouching, and birds let you walk a little closer.',ic:'<path d="M7 3h6v9l6 3c1.5.8 2 2 2 3.5V20H4V3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 16h17" stroke="currentColor" stroke-width="2"/>'},
+ {id:'bino8',e:'Zooms in a third closer than your starter binoculars, and you identify animals 20% faster while looking through them.',n:'Super Binoculars',need:12,d:'Zoom in further, and identify animals faster through your binoculars.',ic:'<circle cx="7" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11l2-7h3l1 7M19 11l-2-7h-3l-1 7M11 13h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
+ {id:'camo',e:'Birds and mammals let you get 30% closer before they flee, and shy rare birds flush half as often when you move.',n:'Camouflage jacket',need:20,d:'Birds and mammals let you get closer before they leave, and shy birds flush less often.',ic:'<path d="M8 3l4 2 4-2 5 4-2 4-2-1v11H7V10l-2 1-2-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="12" r="1.4" fill="currentColor"/><circle cx="14" cy="16" r="1.4" fill="currentColor"/>'},
+ {id:'stool',e:'Tap Sit (or press E) anywhere to sit down, and sitting builds patience twice as fast as standing.',n:'Folding stool',need:30,d:'Sit down anywhere, not just on benches. Sitting builds patience twice as fast.',ic:'<path d="M4 8h16M6 8l12 13M18 8L6 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
+ {id:'bino10',e:'Zooms in almost twice as close as your starter binoculars, and you identify animals about 50% faster while looking through them.',n:'Ultimate Binoculars',need:45,d:'Your strongest binoculars: the closest zoom and the fastest identification.',ic:'<circle cx="7" cy="15" r="5" fill="currentColor" opacity=".25"/><circle cx="17" cy="15" r="5" fill="currentColor" opacity=".25"/><circle cx="7" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 10.5 6 3h4l1.5 8M19.5 10.5 18 3h-4l-1.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
+ {id:'ghillie',e:'Animals let you get twice as close before they flee, shy rare birds rarely flush, and patience builds 40% faster.',n:'Ghillie suit',need:60,d:'Leafy camouflage that makes you nearly invisible. Animals let you get very close, and patience builds faster.',ic:'<path d="M12 2c-3 3-7 4-7 10 0 4 3 8 7 10 4-2 7-6 7-10 0-6-4-7-7-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v14M12 11l-4-3M12 15l4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}];
 const gear={};
 const logged=()=>Object.keys(st.found).length+Object.keys(st.mammals).length;
 const scareK=()=>gear.ghillie?.5:gear.camo?.7:1;
@@ -2220,7 +2318,7 @@ function refreshGear(){
  if(got>st.gseen){const g=GEAR[got-1];chime();toast(`New gear: ${g.n}! ${g.d}`,true);st.gseen=got;save()}else if(got<st.gseen)st.gseen=got;
  const nx=GEAR.find(g=>!gear[g.id]),prev=nx?[...GEAR].reverse().find(g=>gear[g.id]):null,lo=prev?prev.need:0;
  $('gearNext').innerHTML=nx?`You've logged <b>${n}</b> species. <b>${nx.need-n}</b> more to earn your ${nx.n.toLowerCase()}.<div class="prog"><i style="width:${Math.min(100,(n-lo)/(nx.need-lo)*100).toFixed(1)}%"></i></div>`:`You've logged <b>${n}</b> species and earned every piece of gear.`;
- $('gearList').innerHTML=GEAR.map(g=>`<li class="${gear[g.id]?'got':''}"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">${g.ic}</svg><div><b>${g.n}</b><span>${gear[g.id]?g.d:`Log ${g.need} species to earn this.`}</span></div>${gear[g.id]?'<em>Earned</em>':''}</li>`).join('');
+ $('gearList').innerHTML=GEAR.map(g=>`<li class="${gear[g.id]?'got':''}"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">${g.ic}</svg><div><b>${g.n}</b>${gear[g.id]?'':`<span>Log ${g.need} species to earn this.</span>`}<span class="eff"><b>Effect:</b> ${g.e}</span></div>${gear[g.id]?'<em>Earned</em>':''}</li>`).join('');
  sitUI(true);
 }
 function nearBench(){if(!Z||!Z.benches)return null;let b=null,bd=2.3;for(const s of Z.benches){const d=Math.hypot(s.x-player.x,s.z-player.z);if(d<bd){bd=d;b=s}}return b}
@@ -2281,18 +2379,31 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase(),map={arrowup:'f',w:'f',
 addEventListener('blur',()=>{keys.f=keys.b=keys.l=keys.r=0;walk=0});
 
 // ---------- sizing ----------
+// Phones sometimes report the wrong screen height for a moment (just after launch, when coming back from the
+// background, or while the address bar slides). So besides measuring, the game watches whether its bottom
+// buttons are really on screen, and shrinks itself until they are.
+let fitT=0,fitShrink=0,lastW=0,hudVis=1,toolVis=1,safeProbe=null;
+function safeBottom(){if(!safeProbe){safeProbe=document.createElement('div');safeProbe.style.cssText='position:fixed;bottom:0;left:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(safeProbe)}return parseFloat(getComputedStyle(safeProbe).paddingBottom)||0}
+function refit(){vw=0;fitShrink=0;resize();setTimeout(()=>{vw=0;resize()},350);setTimeout(()=>{vw=0;resize()},1200)}
+function fitCheck(){if(document.visibilityState!=='visible'||stage.clientWidth>=640)return;
+ if(hudVis>=.9&&toolVis<.97&&vh-40>=320){fitShrink+=40;vw=0;resize();clearTimeout(fitT);fitT=setTimeout(fitCheck,250)}}
 function resize(){
  const w=stage.clientWidth;if(!w)return;
  // On phones, fill the visible screen. Inside another page (like a preview frame) the reported window
  // height can be far taller than the phone, so cap it by the real screen height there.
  let emb=false;try{emb=window.self!==window.top}catch(e){emb=true}
  const vv=window.visualViewport,avail=Math.min(innerHeight,vv&&vv.height||innerHeight,emb?screen.height*.75:1e9);
- const h=w<640?Math.round(Math.min(Math.max(360,avail-stage.getBoundingClientRect().top-window.scrollY-14),emb?w*1.6:w*2.3)):Math.round(Math.max(380,Math.min(680,w*.58)));
+ const sb=safeBottom();if(w!==lastW){lastW=w;fitShrink=0}
+ const h=w<640?Math.round(Math.max(320,Math.min(Math.max(360,avail-stage.getBoundingClientRect().top-window.scrollY-14-sb),emb?w*1.6:w*2.3)-fitShrink)):Math.round(Math.max(380,Math.min(680,w*.58)));
  if(w===vw&&h===vh)return;vw=w;vh=h;
  R3.setSize(vw,vh,false);glc.style.height=vh+'px';camera.aspect=vw/vh;camera.updateProjectionMatrix();
  const dpr=Math.min(2,window.devicePixelRatio||1);ovc.width=Math.round(vw*dpr);ovc.height=Math.round(vh*dpr);ovc.style.height=vh+'px';oc.setTransform(dpr,0,0,dpr,0,0);
 }
-const ro=new ResizeObserver(resize);ro.observe(stage);addEventListener('resize',()=>{vw=0;resize()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{vw=0;resize()});
+const ro=new ResizeObserver(resize);ro.observe(stage);addEventListener('resize',refit);if(window.visualViewport)visualViewport.addEventListener('resize',()=>{vw=0;resize()});
+addEventListener('orientationchange',refit);addEventListener('pageshow',refit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refit()});
+if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.id==='where')hudVis=e.intersectionRatio;else toolVis=e.intersectionRatio}fitCheck()},{threshold:[0,.25,.5,.75,.9,.97,1]});
+ io.observe($('where'));io.observe(document.querySelector('.tools'))}
+setTimeout(refit,300);setTimeout(refit,1500);
 
 // ---------- persistence ----------
 function snap(){return{found:st.found,feathers:st.feathers,mammals:st.mammals,hab:st.hab,gf:st.gf,fday:st.fday,gseen:st.gseen}}
