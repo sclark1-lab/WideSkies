@@ -200,7 +200,7 @@ h3{font-size:30px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 16px;font-size:15px}
 dt{color:var(--mute)}dd{margin:0}
 .go{font:700 16px "Atkinson Hyperlegible",Verdana,sans-serif;background:var(--band);color:#fff;border:0;border-radius:10px;padding:12px 20px;min-height:44px;cursor:pointer}
-@media (display-mode:standalone){.top{display:none}.band .wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.band .stage{margin:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}}
+@media (display-mode:standalone){.top{display:none}.band .wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}html,body{background:var(--band);overscroll-behavior:none}.band .stage{margin:calc(env(safe-area-inset-top) + 18px) 0 calc(env(safe-area-inset-bottom) + 12px)}}
 </style>
 </head>
 <body>
@@ -2871,8 +2871,11 @@ function resize(){
  // On phones, fill the visible screen. Inside another page (like a preview frame) the reported window
  // height can be far taller than the phone, so cap it by the real screen height there.
  let emb=false;try{emb=window.self!==window.top}catch(e){emb=true}
- const vv=window.visualViewport,avail=Math.min(innerHeight,vv&&vv.height||innerHeight,emb?screen.height*.75:1e9);
- const sb=safeBottom();if(w!==lastW){lastW=w;fitShrink=0}
+ const vv=window.visualViewport;let avail=Math.min(innerHeight,vv&&vv.height||innerHeight,emb?screen.height*.75:1e9);
+ // Installed on the home screen: the page owns the whole screen, and the CSS margins already hold the safe areas.
+ const app=!emb&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
+ if(app){avail=Math.max(innerHeight,document.documentElement.clientHeight);if(navigator.standalone===true&&matchMedia('(orientation: portrait)').matches)avail=Math.max(avail,screen.height)}
+ const sb=app?0:safeBottom();if(w!==lastW){lastW=w;fitShrink=0}
  const h=w<640?Math.round(Math.max(320,Math.min(Math.max(360,avail-Math.max(stage.getBoundingClientRect().top+window.scrollY,safeTop())-(parseFloat(getComputedStyle(stage).marginBottom)||14)-2-sb),emb?w*1.6:w*2.3)-fitShrink)):Math.round(Math.max(380,Math.min(680,w*.58)));
  if(w===vw&&h===vh)return;vw=w;vh=h;
  R3.setSize(vw,vh,false);glc.style.height=vh+'px';camera.aspect=vw/vh;camera.updateProjectionMatrix();
