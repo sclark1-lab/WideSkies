@@ -42,6 +42,13 @@ h1{font-size:clamp(34px,6vw,50px)}
 #ov{position:absolute;left:0;top:0;width:100%;pointer-events:none}
 .lens{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(circle closest-side at 50% 50%,transparent 0 88%,rgba(0,0,0,.94) 97%)}
 .zoomed .lens{opacity:1}
+.zdial{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;border-radius:14px;background:rgba(8,18,14,.6);color:#fff;z-index:3}
+.zdial[hidden]{display:none}
+.zdial button{width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font:700 22px/1 "Atkinson Hyperlegible",Verdana,sans-serif;cursor:pointer;touch-action:manipulation}
+.zdial b{font:700 14px "Atkinson Hyperlegible",Verdana,sans-serif}
+.ztrack{width:40px;height:130px;position:relative}
+.ztrack input{position:absolute;left:50%;top:50%;width:130px;height:40px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:#f4b400;cursor:pointer;touch-action:none}
+@media(max-height:430px){.ztrack{height:84px}.ztrack input{width:84px}.zdial button{width:34px;height:34px}}
 .walk{position:absolute;left:12px;bottom:76px;display:flex;flex-direction:column;gap:8px}
 @media (hover:hover) and (pointer:fine){.walk{display:none}}
 .tools{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
@@ -233,6 +240,7 @@ dt{color:var(--mute)}dd{margin:0}
         <button id="openHelp" aria-haspopup="dialog" aria-label="How to play" title="How to play (I)"><span style="font-size:20px">?</span></button>
       </div>
       <button class="bino" id="bino" aria-pressed="false">Binoculars</button>
+      <div class="zdial" id="zdial" hidden><button id="zin" aria-label="Zoom in">+</button><div class="ztrack"><input type="range" id="zr" min="0" max="100" step="1" value="100" aria-label="Binocular zoom"></div><button id="zout" aria-label="Zoom out">−</button><b id="zmag">4×</b></div>
       <button class="bino crouch" id="crouch" aria-pressed="false">Crouch</button>
       <button class="bino sit" id="sit" aria-pressed="false" hidden>Sit</button>
       <button class="gobtn" id="goBtn" hidden>Follow the path</button>
@@ -342,7 +350,7 @@ dt{color:var(--mute)}dd{margin:0}
 <li><b>Look around:</b> drag across the scene.</li>
 <li><b>Walk:</b> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys. On a phone or tablet, use the ▲ ▼ buttons.</li>
 <li><b>Identify:</b> press and hold on a bird or mammal until the ring fills.</li>
-<li><b>Binoculars</b> (<kbd>B</kbd>) zoom in. <b>Crouch</b> (<kbd>C</kbd>) lets you sneak up slowly, because walking right up to animals scares them off.</li>
+<li><b>Binoculars</b> (<kbd>B</kbd>) zoom in. While they're up, use the zoom dial on the left (or the mouse wheel, or <kbd>+</kbd> and <kbd>−</kbd>) to zoom anywhere from a wide 2× view up to the full power of your binoculars. <b>Crouch</b> (<kbd>C</kbd>) lets you sneak up slowly, because walking right up to animals scares them off.</li>
 <li><b>Listen:</b> every bird has its own song, and you will often hear one before you see it. Sounds come from the bird's direction, so headphones help. Each habitat also has its own sounds, like wind, waves, crickets and frogs, which change with the season and time of day. In the field guide, tap Hear its call to learn each song. Tap the speaker button (or press <kbd>M</kbd>) to turn sound off.</li>
 <li><b>Weather</b> changes every 2 to 4 hours of real time. Rain and storms send most songbirds and hawks into cover, but ducks, herons and gulls carry on. Windy days bring out soaring hawks, snow keeps winter finches feeding, and fog hides distant birds, so listen for them. The clock panel shows what is coming next.</li>
 <li><b>Challenges:</b> new daily and weekly challenges earn coins (tap Challenges or press <kbd>T</kbd>). Each individual bird only counts once. Spend coins in <b>Gear &amp; shop</b> on feeder food, which draws birds to you for 10 minutes, and on handy tools.</li>
@@ -583,6 +591,7 @@ def('clapperrail','Clapper Rail','Rallus crepitans','C','sufw',2,'wade','song',1
 def('hoodedoriole','Hooded Oriole','Icterus cucullatus','D','su',2,'perch','song',8,'#f0a020,#1a1a1a,#f0a020,#f0a828,#555555','th:#1a1a1a,wb','d','Sews its hanging nest to the underside of a palm frond, poking holes through the leaf and stitching with plant fibers.');
 def('canyonwren','Canyon Wren','Catherpes mexicanus','D','sufw',2,'perch','wren',6,'#9a5a30,#7a4a2a,#8a7060,#9a4a28,#555555','th:#f4f0e8','d','Its song is a cascade of clear notes that tumble down the scale and echo off the rock walls. A flattened skull lets it poke its bill deep into cracks.');
 def('bellbird','Three-wattled Bellbird','Procnias tricarunculatus','R','sufw',3,'perch','song',12,'#8a4a26,#7a4024,#f2f2f2,#8a4a26,#151515','','d','Its "BONK!" is one of the loudest bird calls on Earth and can be heard half a mile away. Three long, worm-like wattles dangle from the male\'s bill.');
+def('piha','Screaming Piha','Lipaugus vociferans','R','sufw',2,'perch','song',10.5,'#7e7e76,#727168,#83837a,#a2a298,#2a2a28','','d','Its ringing "pee-pee-YO!" is one of the loudest bird calls on Earth, measured at up to 116 decibels. Yet this plain gray bird of the forest middle story is surprisingly hard to spot. Males gather in loose groups and call back and forth all day.');
 def('sunbittern','Sunbittern','Eurypyga helias','R','sufw',3,'wade','heron',13,'#6a5a40,#7a6448,#1a1a1a,#d8ccb0,#e09030','','d','Hunts along forest streams. When it spreads its wings, two huge orange-and-black "eye" spots flash out to startle predators.');
 def('kingvulture','King Vulture','Sarcoramphus papa','R','sufw',3,'soar','eagle',28,'#ece6dc,#151515,#e8603a,#ece6dc,#e8603a','ring:#7a7a7a','d','Has a stronger bill than other vultures, so it often tears open carcasses that smaller vultures then share. It finds food partly by watching them.');
 def('harpy','Harpy Eagle','Harpia harpyja','R','sufw',5,'perch','eagle',34,'#3a3a3a,#2a2a2a,#9a9a9a,#f2f2f0,#2a2a2a','c:#7a7a7a,ring:#2a2a2a','d',"One of the most powerful eagles on Earth, with talons about as long as a grizzly bear's claws. It snatches sloths and monkeys from the canopy.");
@@ -947,7 +956,7 @@ function tierGeo(seed){const R=rng(seed),g=own(new THREE.ConeGeometry(1,1,15,3).
 function rockGeo(seed){const g=own(new THREE.IcosahedronGeometry(1,1)),p=g.attributes.position;
  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.78+.22*(Math.sin(x*3.1+seed)*Math.cos(z*2.7+seed*1.3)*.5+.5)+.08*Math.sin(y*5+seed);p.setXYZ(i,x*k,y*k*(y<0?.4:.85),z*k)}
  g.computeVertexNormals();return g}
-function gableGeo(){const g=own(new THREE.BufferGeometry()),P=[],U=[];for(const s of[-1,1]){const x=s*.5;const tri=s<0?[[x,0,.5],[x,0,-.5],[x,1,0]]:[[x,0,-.5],[x,0,.5],[x,1,0]];tri.forEach(t=>P.push(...t));U.push(0,0,1,0,.5,.5)}
+function gableGeo(){const g=own(new THREE.BufferGeometry()),P=[],U=[];for(const s of[-1,1]){const x=s*.5;const tri=s<0?[[x,0,-.5],[x,0,.5],[x,1,0]]:[[x,0,.5],[x,0,-.5],[x,1,0]];tri.forEach(t=>P.push(...t));U.push(0,0,1,0,.5,.5)}
  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();return g}
 function roofGeo(){const g=own(new THREE.BufferGeometry()),P=[],U=[];
  for(const s of[1,-1]){const a=[-.5,0,.5*s],b=[.5,0,.5*s],c=[.5,1,0],d=[-.5,1,0];const q=s>0?[a,b,c,a,c,d]:[b,a,d,b,d,c];q.forEach(t=>P.push(...t));U.push(...(s>0?[0,0,1,0,1,1,0,0,1,1,0,1]:[1,0,0,0,0,1,1,0,0,1,1,1]))}
@@ -1018,7 +1027,7 @@ function build(){
  const h=st.hab,s=st.season,w=s==='w'&&h!=='R',night=st.tod==='night'||st.tod==='dusk';
  const A=curArea();hAt=(A&&areaH(h,A))||hFn(h);rnd=rng(HK.indexOf(h)*977+13+(A?A.length*131:0));
  const water=A?!!AREA_WATER[A]:h==='M'||h==='B'||h==='C';
- Z={perch:[],trunk:[],fl:[],water,benches:[],decks:[],exits:[],side:[],snags:[],area:A,soarUp:0};
+ Z={perch:[],trunk:[],fl:[],water,benches:[],decks:[],exits:[],side:[],snags:[],area:A,soarUp:0,keep:[],solid:[]};
  // faint side paths from the habitat's main scene lead to its hidden places
  if(!A&&AREAS[h])for(const ar of AREAS[h]){const sd=ar.side();Z.side.push({a:sd.a,b:sd.b,w:1.2,to:ar.id,mark:sd.mark});Z.exits.push({x:sd.b[0],z:sd.b[1],to:ar.id})}
  if(A){Z.exits.push({x:0,z:11.5,to:''});if(AREA_INIT[A])AREA_INIT[A]()}
@@ -1054,7 +1063,7 @@ function build(){
   if(h==='C'&&!A){const fm=new THREE.Mesh(own(new THREE.PlaneGeometry(400,2.2).rotateX(-Math.PI/2)),own(new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55,depthWrite:false})));fm.position.set(0,.03,-11.5);world.add(fm);Z.foam=fm}
  }
  // placement helpers
- const spots=(n,rmin,rmax,ok,near)=>{const out=[];let g=0;while(out.length<n&&g++<n*30){const a=rnd()*6.283,d=rmin+Math.sqrt(rnd())*(rmax-rmin),x=Math.cos(a)*d,z=Math.sin(a)*d;if(!near&&Math.hypot(x,z-5)<4)continue;if(onTrail(x,z,.9)||Z.decks.some(d=>segD(x,z,d)<d.w/2+.8)||Z.side.some(d=>segD(x,z,d)<d.w/2+.9)||Z.exits.some(e=>Math.hypot(e.x-x,e.z-z)<2.2))continue;const y=hAt(x,z);if(ok&&!ok(y,x,z))continue;out.push([x,y,z])}return out};
+ const spots=(n,rmin,rmax,ok,near)=>{const out=[];let g=0;while(out.length<n&&g++<n*30){const a=rnd()*6.283,d=rmin+Math.sqrt(rnd())*(rmax-rmin),x=Math.cos(a)*d,z=Math.sin(a)*d;if(!near&&Math.hypot(x,z-5)<4)continue;if(onTrail(x,z,.9)||Z.decks.some(d=>segD(x,z,d)<d.w/2+.8)||Z.side.some(d=>segD(x,z,d)<d.w/2+.9)||Z.exits.some(e=>Math.hypot(e.x-x,e.z-z)<2.2)||Z.keep.length&&inKeep(x,z,1.6))continue;const y=hAt(x,z);if(ok&&!ok(y,x,z))continue;out.push([x,y,z])}return out};
  const land=y=>!water||y>.2;
  const TG=[tierGeo(1),tierGeo(2),tierGeo(3)],RG=[rockGeo(1),rockGeo(2),rockGeo(3)];
  // grass
@@ -1145,9 +1154,22 @@ function build(){
     if(!w)for(let k=0;k<3;k++){const t=.35+k*.3,bx=x+d.x*len*t,bz=z+d.z*len*t,br=hh*.09;L.blob.push({p:[bx,by+d.y*len*t+br*.2,bz],s:[br*1.6,br*.4,br*1.6],r:[0,rnd()*3,0],c:vary(col,.07)})}}
    if(!w){const br=hh*.14;L.blob.push({p:[x,y+hh*1.02,z],s:[br*1.8,br*.45,br*1.8],r:[0,rnd()*3,0],c:vary(col,.06)})}
    Z.perch.push({p:new V3(x,y+hh*1.06,z),occ:null});Z.trunk.push({x,z,r:tr*.8,y0:Math.max(y,0)+1,y1:y+hh*.55});Z.cyp=(Z.cyp||[]);Z.cyp.push(new V3(x,y+hh*1.06,z));Z.cypBase=(Z.cypBase||[]);Z.cypBase.push({x,z})};
-  const fanPalm=(x,z,hh)=>{const y=hAt(x,z);L.trunk.push({p:[x,y-.2,z],s:[.22,hh,.22],c:vary('#8a7458',.05)});L.shrub.push({p:[x,y+hh-1.1,z],s:[.75,1.5,.75],c:'#8a6e48'});
-   for(let k=0;k<11;k++){const a=k/11*6.283+rnd()*.3,dr=-.1+rnd()*.4,len=1.9,cd=Math.cos(dr);L.blob.push({p:[x+Math.cos(a)*cd*len/2,y+hh+.1-Math.sin(dr)*len/2,z+Math.sin(a)*cd*len/2],s:[len/2,.06,len*.28],r:[0,-a,-dr],c:vary('#5a8a4a',.06)})}
-   Z.perch.push({p:new V3(x,y+hh+.45,z),occ:null});Z.palms=(Z.palms||[]);Z.palms.push(new V3(x,y+hh,z))};
+  const fanPalm=(x,z,hh)=>{const y=hAt(x,z),top=y+hh;
+   // flared base and a slightly rough trunk
+   L.trunk.push({p:[x,y-.2,z],s:[.36,1.2,.36],c:vary('#7e6a50',.05)});L.trunk.push({p:[x,y-.2,z],s:[.23,hh,.23],c:vary('#8a7458',.05)});
+   // shaggy skirt of dead, hanging fronds
+   L.shrub.push({p:[x,top-2.1,z],s:[.5,2.1,.5],c:'#8a6c44'});
+   const skirt=['#9c7e52','#b0915e','#86683f','#a3865a','#93774c'],rings=hh>9?3:2;
+   for(let r=0;r<rings;r++)for(let k=0;k<13;k++){const a=k/13*6.283+r*.24+rnd()*.2,dr=1.22+rnd()*.25,len=1.4+rnd()*.5,cd=Math.cos(dr),sx=x+Math.cos(a)*.3,sy=top-.15-r*.85,sz=z+Math.sin(a)*.3;
+    L.blob.push({p:[sx+Math.cos(a)*cd*len/2,sy-Math.sin(dr)*len/2,sz+Math.sin(a)*cd*len/2],s:[len/2,.05,.2],r:[0,-a,-dr],c:vary(pick(skirt),.05)})}
+   // crown of green fan leaves on long stalks
+   for(let k=0;k<17;k++){const a=k/17*6.283+rnd()*.3,dr=-.75+(k%3)*.45+rnd()*.2,cd=Math.cos(dr),dx=Math.cos(a)*cd,dy=-Math.sin(dr),dz=Math.sin(a)*cd,pl=1.05+rnd()*.25,fr=.62+rnd()*.12,y0=top+.05;
+    L.blob.push({p:[x+dx*pl/2,y0+dy*pl/2,z+dz*pl/2],s:[pl/2,.03,.045],r:[0,-a,-dr],c:'#7a8448'});
+    // each fan is a spray of narrow, pleated blades
+    const cx=x+dx*pl,cy=y0+dy*pl,cz=z+dz*pl,fc=vary(pick(['#6f9a48','#7aa451','#86a85a','#6a9244']),.06);
+    for(let j=-3;j<=3;j++){const aj=a+j*.17,drj=dr+Math.abs(j)*.06+(j%2?.05:0),cj=Math.cos(drj),fl=fr*1.7*(1-Math.abs(j)*.06);
+     L.blob.push({p:[cx+Math.cos(aj)*cj*fl/2,cy-Math.sin(drj)*fl/2,cz+Math.sin(aj)*cj*fl/2],s:[fl/2,.022,.075],r:[0,-aj,-drj],c:j%2?fc:vary(fc,.05)})}}
+   Z.perch.push({p:new V3(x,top+.55,z),occ:null});Z.palms=(Z.palms||[]);Z.palms.push(new V3(x,top,z))};
   const AREA_SCN={
    school(){
     for(const [x,,z] of spots(9,10,45,(y,x,z)=>ring(x,z,-4,-24)>14&&Math.abs(x+22)>2.5&&ring(x,z,16,-8)>9))decid(x,z,11+rnd()*4,s==='s'&&rnd()<.3);
@@ -1244,7 +1266,7 @@ function build(){
     for(let i=0;i<40;i++){const z=12-rnd()*80,side=rnd()<.5?-1:1,x=canyonC(z)+side*(canyonW(z)+.25),y=hAt(x,z);if(y>2&&y<9)Z.perch.push({p:new V3(x,y,z),occ:null})}
     grassF(L.gShort,N(300),0,40,.15,.35,'#a89a6a',(y,x,z)=>inC(x,z,.6));
     for(let i=0;i<14;i++){const z=10-rnd()*70,x=canyonC(z)+(rnd()-.5)*2*(canyonW(z)-1),y=hAt(x,z);if(!inC(x,z,.8))continue;const sc=.3+rnd()*.3;L.shrub.push({p:[x,y+sc*.3,z],s:[sc,sc*.6,sc],r:[0,rnd()*3,0],c:vary('#7b8a4b',.08)})}
-    for(const [x,,z] of spots(30,8,80,(y,x,z)=>y>12))sag(x,z,3+rnd()*3)},
+    for(const [x,,z] of spots(30,8,80,(y,x,z)=>y>12&&Math.abs(x-canyonC(z))>canyonW(z)+6.5))sag(x,z,3+rnd()*3)},
    canopy(){
     const near=(x,z,m)=>Z.decks.some(d=>segD(x,z,d)<m);
     for(const [cx,cz] of [[4.2,-1],[-16,-13],[-7.8,-29.5],[16,-22.5],[3,15.5]])emergent(cx,cz,Z.deckY-hAt(cx,cz)+9+rnd()*4);
@@ -1489,6 +1511,7 @@ function build(){
    // the tall chimney the swifts roost in
    const cx=wd*.42,cz=-dp*.18,ch=hh+rh+4.2;P(L.brick,cx,-.3,cz,1.5,ch+.3,1.5,'#9a4e3a');P(L.dark,cx,ch-.05,cz,1.6,.18,1.6,'#3a3030');P(L.dark,cx,ch+.02,cz,1.05,.2,1.05,'#0a0808');
    Z.chimney=new V3(hx+cx*cs+cz*sn,y0+ch,hz-cx*sn+cz*cs);perch(Z.chimney.clone().add(new V3(.7,.1,0)));
+   Z.solid.push({x:hx,z:hz,cs,sn,hw:wd/2+.6,hd:dp/2+.9,top:y0+hh+rh+.9},{x:Z.chimney.x,z:Z.chimney.z,cs,sn,hw:1.1,hd:1.1,top:y0+ch+.7},{x:hx,z:hz,cs,sn,hw:1.3,hd:1.3,top:y0+hh+rh+3.1});
    // ball field backstop
    {const bx=16,bz=-8,by=meshH(bx,bz),yaw=Math.atan2(-bx,-bz+5)+Math.PI;for(let i=-3;i<=3;i++){const a=yaw+i*.2,px=bx+Math.sin(a)*4,pz=bz+Math.cos(a)*4,py=meshH(px,pz);put(L.dbox,px,py-.2,pz,a,0,0,0,.08,3.6,.08,'#6a6e72');
      if(i<3){const a2=yaw+(i+1)*.2,qx=bx+Math.sin(a2)*4,qz=bz+Math.cos(a2)*4,mx=(px+qx)/2,mz=(pz+qz)/2,ya=Math.atan2(-(qz-pz),qx-px),ln=Math.hypot(qx-px,qz-pz);for(let k=0;k<7;k++)put(L.dbox,mx,meshH(mx,mz)+.3+k*.48,mz,ya,0,0,0,ln,.025,.025,'#8a8e92');perch(new V3(px,py+3.42,pz))}}
@@ -1497,7 +1520,7 @@ function build(){
    // split-rail fence with bluebird boxes along the meadow edge
    for(let z=14;z>-44;z-=3){const x=-22+Math.sin(z*.08),y=meshH(x,z);put(L.dbox,x,y-.15,z,0,0,0,0,.14,1.2,.14,'#7a6248');
     const z2=z-3,x2=-22+Math.sin(z2*.08);if(z2>-44)for(const ly of[.45,.9])put(L.dbox,(x+x2)/2,(y+meshH(x2,z2))/2+ly,(z+z2)/2,Math.atan2(-(z2-z),x2-x),0,0,0,3.1,.09,.09,'#8a7058');
-    if(((z+44)/3|0)%3===1)nestBox(x+.35,z,-Math.PI/2,'#b89a70');else perch(new V3(x,y+1.08,z))}
+    if(z===5||z===-25){put(L.dbox,x,y+1.03,z,-Math.PI/2,0,0,0,.3,.36,.28,'#b89a70');put(L.dbox,x,y+1.38,z,-Math.PI/2,0,0,0,.38,.05,.36,'#6b5038');put(L.dark,x+.15,y+1.24,z,-Math.PI/2,0,0,0,.08,.08,.02,'#1a1410');perch(new V3(x,y+1.45,z))}else perch(new V3(x,y+1.08,z))}
    bench(3,-8,Math.atan2(-7,-16));sign(-3.4,2.6,.7);
    for(const [x,,z] of spots(3,6,30,(y,x,z)=>ring(x,z,-4,-24)>14&&x>-20))log(x,z,2.4+rnd()*2,.2,'#6e5a48',w)},
   creek(){
@@ -1554,7 +1577,29 @@ function build(){
    for(const [x,,z] of spots(4,4,30,(y,x,z)=>y>.4))log(x,z,2+rnd()*2,.14,'#a89a88',false)},
   canyon(){
    for(let i=0;i<5;i++){const z=4-i*13-rnd()*5,x=canyonC(z)+(rnd()-.5)*(canyonW(z)-1.2);if(Math.abs(x-canyonC(z))>canyonW(z)-1)continue;log(x,z,1.6+rnd()*1.6,.11+rnd()*.06,'#c8b8a0',false)}
-   Z.beam=new V3(canyonC(-24),hAt(canyonC(-24),-24),-24)},
+   Z.beam=new V3(canyonC(-24),hAt(canyonC(-24),-24),-24);
+   // overhanging rock ledges along both rims, so only a narrow crack of sky shows
+   {const P=[],C=[],col=new THREE.Color(),cs=['#b4643c','#9a4e30','#c47a4a','#a85a36'];
+    const ring=(z,sd)=>{const c=canyonC(z),W=canyonW(z),g=canyonGap(z),n1=nz(z*.7,sd*9)*.5,n2=nz(z*.4,sd*5)*.6,X=u=>c+sd*u,
+      x4=W+2.4,x5=W+5.5,t4=Math.max(hAt(X(x4),z),18.6)+.35+n2*.3,t5=hAt(X(x5),z);
+      return [[X(W+1.75),10.4],[X(W*.55+g*.45+.35),15.3+n1],[X(g),17.5+n1],[X(g+.3),18.8+n2*.5],[X(x4),t4],[X(x5),t5-.35],[X(x5),t5-3.5]]};
+    const shade=(y,i)=>{col.set(cs[(Math.floor(y*1.7+i*.3)%4+4)%4]);if(i<3)col.multiplyScalar(.78);return [col.r,col.g,col.b]};
+    for(const sd of[-1,1]){let prev=null,pz=0;for(let z=-80;z<=-1.4;z+=.7){const cur=ring(z,sd);
+      if(prev)for(let i=0;i<cur.length-1;i++){const a=[prev[i][0],prev[i][1],pz],b=[cur[i][0],cur[i][1],z],c2=[cur[i+1][0],cur[i+1][1],z],d=[prev[i+1][0],prev[i+1][1],pz];
+       const tri=sd>0?[a,b,c2,a,c2,d]:[a,c2,b,a,d,c2];for(const v of tri){P.push(...v);C.push(...shade(v[1],i))}}
+      prev=cur;pz=z}}
+    const g=own(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeVertexNormals();
+    const m=new THREE.Mesh(g,own(new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,side:THREE.DoubleSide})));m.castShadow=true;m.receiveShadow=true;world.add(m)}
+   // rock shelves sticking out of the walls, where birds can land
+   for(let i=0;i<30;i++){const z=-4-rnd()*64,sd=rnd()<.5?-1:1,c=canyonC(z),W=canyonW(z),y=3+rnd()*9.5,cp=(canyonC(z+.5)-canyonC(z-.5)),yaw=Math.atan(cp);
+    let u=W;while(u<W+4&&meshH(c+sd*u,z)<y)u+=.05;if(u>=W+4)continue;
+    const len=1.6+rnd()*1.6,dep=1.3+rnd()*.3,th=.3+rnd()*.14,col=vary(pick(['#d2703e','#c86434','#dc7e48','#be5a30']),.05),tx=Math.sin(yaw),tz=Math.cos(yaw),n=3+(len>2.4?1:0);
+    // a cluster of flattened, lumpy rocks with an uneven outline
+    for(let k=0;k<n;k++){const t=(n>1?k/(n-1)-.5:0)*len*.75+(rnd()-.5)*.2,ha=dep*.5*(.8+rnd()*.3),hb=len/n*(.75+rnd()*.3),sy=th*(1.1+rnd()*.4),uc=u+ha-.75+(rnd()-.5)*.15;
+     L.rocks[rnd()*3|0].push({p:[c+sd*uc+tx*t,y-sy*.78,z+tz*t],s:[ha,sy,hb],r:[0,yaw+(rnd()-.5)*.5,0],c:vary(col,.05)})}
+    // a rougher, deeper lump underneath holds it into the wall
+    {const ha=dep*.38,sy=th*1.5;L.rocks[rnd()*3|0].push({p:[c+sd*(u+ha-.45),y-th*1.25-sy*.5,z+(rnd()-.5)*.3],s:[ha,sy,len*.32],r:[0,yaw+(rnd()-.5)*.4,0],c:vary(col,.07)})}
+    Z.perch.push({p:new V3(c+sd*(u-.4),y+.02,z-len*.2),occ:null});if(len>2)Z.perch.push({p:new V3(c+sd*(u-.4),y+.02,z+len*.25),occ:null})}},
   canopy(){
    {const tx=3,tz=15.5,top=Z.deckY,gy=meshH(tx,tz);const n=Math.ceil((top-gy)/.32);for(let i=0;i<n;i++){const a=i*.42,y=top-.2-i*.32;if(y<gy)break;put(L.dbox,tx+Math.cos(a)*1.9,y,tz+Math.sin(a)*1.9,-a,0,0,0,1.1,.06,.42,'#8a6a48');if(i%3===0)put(L.dbox,tx+Math.cos(a)*2.45,y+.5,tz+Math.sin(a)*2.45,-a,0,0,0,.06,1,.06,'#6a5038')}}
    bench(-4,-30,0,Z.deckY);
@@ -1728,7 +1773,7 @@ function build(){
   const tm=own(new THREE.MeshLambertMaterial({vertexColors:true,map:groundTex(w&&h!=='C'&&h!=='D'?'snow':TR.tex,1),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
   const tmesh=new THREE.Mesh(g,tm);tmesh.receiveShadow=true;world.add(tmesh)}
  inst(G.flat,L.farTree,{cast:false,recv:false,shin:1,map:leaf});inst(G.tier,L.farPine,{flat:true,cast:false,recv:false});
- if(L.mtn[0].length){const cfg=h==='R'?{low:'#2e5a36',rock:'#4a5e50',snow:0}:h==='B'?{low:'#3d5a45',rock:'#6d7a88',snow:s==='u'?.16:w?.62:.36}:{low:'#9a7f8c',rock:'#a48aa0',snow:w?.12:0};L.mtn.forEach((l,i)=>inst(mtnGeo(i*3+1,cfg),l,{vc:true,flat:true,cast:false,recv:false}))}
+ if(L.mtn[0].length){const cfg=h==='R'?{low:'#2e5a36',rock:'#4a5e50',snow:0}:h==='B'?{low:'#3d5a45',rock:'#6d7a88',snow:s==='u'?.16:w?.62:.36}:{low:'#9a7f8c',rock:'#a48aa0',snow:h==='D'?0:w?.12:0};L.mtn.forEach((l,i)=>inst(mtnGeo(i*3+1,cfg),l,{vc:true,flat:true,cast:false,recv:false}))}
  L.mesa.forEach((l,i)=>inst(mesaGeo(i*5+2),l,{vc:true,flat:true,cast:false,recv:false}));
  {const cm=own(new THREE.MeshLambertMaterial({color:0xffffff,fog:false}));Z.cloudMat=cm;Z.cloudMesh=inst(G.blob,L.cloud,{mat:cm,cast:false,recv:false});cloudTint()}
  Z.ground=A==='canopy'?(()=>false):water?(y=>y>.25):(()=>true);
@@ -1891,9 +1936,9 @@ const AREAS={
    side:()=>{const f=TRAIL.F.f;return{a:[f(-60)+1,-60],b:[f(-60)+14,-66],mark:'cairn'}},spec:{id:'spec_bats',n:'Bat emergence',d:'Watch bats pour out of the cave below Sandstone Bluff at dusk.'},
    spec2:{id:'spec_kettle',n:'Hawk kettle',d:'In fall, watch migrating hawks circle on a rising thermal below Sandstone Bluff.'}}],
  Y:[
-  {id:'school',n:'Old Schoolhouse',clue:'There is a gap in the back fence on the left. A worn path leads toward an old brick chimney. Listen for soft, warbling songs.',borrow:['robin','kestrel','meadowlark','goldfinch','cottontail'],call:'bluebird',
+  {id:'school',n:'Old Schoolhouse',clue:'Face the back fence behind where you start. There is a gap on the right, and a worn path leads toward an old brick chimney. Listen for soft, warbling songs.',borrow:['robin','kestrel','meadowlark','goldfinch','cottontail'],call:'bluebird',
    side:()=>({a:[-10.5,18.5],b:[-24,40],mark:'gap'}),spec:{id:'spec_swifts',n:'Swift night out',d:'At dusk from spring to fall, watch chimney swifts swirl down into the old schoolhouse chimney.'}},
-  {id:'creek',n:'Sycamore Creek',clue:'There is a gap in the back fence on the right. Follow it toward the sound of rattling calls and running water.',borrow:['kingfisher','woodduck','gbheron','carwren','raccoon','mink'],call:'kingfisher',
+  {id:'creek',n:'Sycamore Creek',clue:'Face the back fence behind where you start. There is a gap on the left. Follow it toward the sound of rattling calls and running water.',borrow:['kingfisher','woodduck','gbheron','carwren','raccoon','mink'],call:'kingfisher',
    side:()=>({a:[10.5,18.5],b:[25,40],mark:'gap'}),spec:{id:'spec_fireflies',n:'Firefly night',d:'See fireflies glowing along Sycamore Creek on a summer evening.'}}],
  B:[
   {id:'bog',n:'Tamarack Bog',clue:'Just past the start of the lake trail, a mossy path sinks off to the left between the spruces. Listen for jays.',borrow:['canjay','sprgrouse','borchick','moose','hare'],call:'canjay',
@@ -1904,11 +1949,11 @@ const AREAS={
   {id:'lek',n:'Booming Grounds',clue:'Partway along the prairie trail, a mown strip heads left toward a low, bare knoll. Listen for a deep, hollow booming.',borrow:['prairiechicken','upsand','meadowlark','harrier','bobolink'],call:'prairiechicken',
    side:()=>{const f=TRAIL.P.f;return{a:[f(-34)-1.2,-34],b:[f(-34)-15,-42],mark:'post'}},spec:{id:'spec_lek',n:'Booming dawn',d:'On a spring morning, watch prairie-chickens dance and boom on their booming grounds.'}},
   {id:'dogtown',n:'Prairie Dog Town',clue:'Far along the prairie trail, a path leads right toward a field dotted with little dirt mounds. Listen for sharp, barking chirps.',borrow:['kestrel','meadowlark','badger','coyote','bison'],call:'kestrel',
-   side:()=>{const f=TRAIL.P.f;return{a:[f(-64)+1.2,-64],b:[f(-64)+15,-70],mark:'cairn'}},spec:{id:'spec_bison',n:'Thundering herd',d:'Watch a herd of bison graze past Prairie Dog Town.'}}],
+   side:()=>{const f=TRAIL.P.f;return{a:[f(-55)+1.2,-55],b:[f(-55)+14,-61],mark:'cairn'}},spec:{id:'spec_bison',n:'Thundering herd',d:'Watch a herd of bison graze past Prairie Dog Town.'}}],
  M:[
-  {id:'cranes',n:'Crane Fields',clue:'On the meadow side, a trampled path heads left toward open fields beside the marsh. Listen for rolling, bugling calls.',borrow:['sandhill','whooping','cangoose','harrier','rwbb'],call:'sandhill',
+  {id:'cranes',n:'Crane Fields',clue:'Turn around to face the meadow behind where you start. A trampled path heads right toward open fields beside the marsh. Listen for rolling, bugling calls.',borrow:['sandhill','whooping','cangoose','harrier','rwbb'],call:'sandhill',
    side:()=>({a:[-6,11],b:[-24,22],mark:'post'}),spec:{id:'spec_cranes',n:'Crane gathering',d:'At dusk in spring or fall, watch sandhill cranes glide in by the dozen to spend the night in the shallows.'}},
-  {id:'cypress',n:'Cypress Slough',clue:'On the meadow side, a path heads right toward tall, strange trees standing in dark water. Listen for barking owls.',borrow:['barredowl','prothonotary','gregret','woodduck','otter'],call:'barredowl',
+  {id:'cypress',n:'Cypress Slough',clue:'Turn around to face the meadow behind where you start. A path heads left toward tall, strange trees standing in dark water. Listen for barking owls.',borrow:['barredowl','prothonotary','gregret','woodduck','otter'],call:'barredowl',
    side:()=>({a:[7,12],b:[24,25],mark:'log'}),spec:{id:'spec_egrets',n:'Egret roost',d:'At dusk in the warm months, watch great egrets fly in to roost in the cypress trees.'}}],
  C:[
   {id:'cliffs',n:'Seabird Cliffs',clue:'Walk far down the beach to the left, where a rough path climbs onto the rocky headland. Listen for gulls and growling calls.',borrow:['puffin','herring','cormorant','seal'],call:'herring',
@@ -1919,7 +1964,7 @@ const AREAS={
   {id:'oasis',n:'Desert Spring',clue:'Partway along the desert trail, a path leads left toward a line of tall palms. Listen for doves cooing.',borrow:['dove','vermilion','phainopepla','gquail','javelina','coyote'],call:'dove',
    side:()=>{const f=TRAIL.D.f;return{a:[f(-34)-1.5,-34],b:[f(-34)-15,-41],mark:'cairn'}},spec:{id:'spec_doves',n:'Morning drink',d:'At dawn in the warm months, watch doves fly in to drink at the Desert Spring.'}},
   {id:'canyon',n:'Slot Canyon',clue:'Far along the desert trail, a dry wash heads off to the right toward a crack in the red rock. Listen for falling, ringing notes.',borrow:['cactuswren','roadrunner','bobcat'],call:'canyonwren',
-   side:()=>{const f=TRAIL.D.f;return{a:[f(-66)+1.5,-66],b:[f(-66)+15,-73],mark:'post'}},spec:{id:'spec_beam',n:'Light beam',d:'Around midday, see a beam of sunlight shine down into the Slot Canyon.'}}],
+   side:()=>{const f=TRAIL.D.f;return{a:[f(-56)+1.5,-56],b:[f(-56)+14,-62],mark:'post'}},spec:{id:'spec_beam',n:'Light beam',d:'Around midday, see a beam of sunlight shine down into the Slot Canyon.'}}],
  R:[
   {id:'canopy',n:'Canopy Walkway',clue:'Partway along the rainforest trail, a path to the right leads to a wooden stairway spiraling up a giant tree. Listen for a loud "BONK!"',borrow:['ytoucan','keeltoucan','scarmacaw','honeycreeper','capuchin','harpy'],call:'bellbird',
    side:()=>{const f=TRAIL.R.f;return{a:[f(-28)+1,-28],b:[f(-28)+14,-33],mark:'post'}},spec:{id:'spec_mist',n:'Misty dawn',d:'At dawn, stand on the Canopy Walkway above the morning mist while howler monkeys roar.'}},
@@ -1947,6 +1992,7 @@ const cliffE=x=>-9+2.5*Math.sin(x*.06)+1.2*Math.sin(x*.17+2);
 const STACKS=[[-16,-32,3.2,11],[19,-41,4.2,14],[3,-58,3,9],[-34,-55,5,12]];
 const tidal=[[x=>-18+6*Math.sin(x*.06)],[x=>-44+5*Math.sin(x*.05+2)]];
 const tidalX=z=>14+5*Math.sin(z*.07);
+const canyonGap=z=>{const e=Math.min(1,Math.max(0,(-2-z)/6),Math.max(0,(z+80)/6));return .5+.32*(.5+.5*Math.sin(z*.37+2))+.18*Math.sin(z*1.3)+.95*Math.exp(-(((z+24)/2.6)**2))+(1-e)*(canyonW(z)+3)};
 const canyonC=z=>z<0?(4*Math.sin(z*.08)+2*Math.sin(z*.21))*Math.min(1,-z/10):0,canyonW=z=>2.6+1.2*Math.sin(z*.13+1)+(z>2?2.5*Math.min(1,(z-2)/6):0);
 const fallsE=x=>-27+2*Math.sin(x*.09),FALLZ=-19;
 function areaH(h,a){
@@ -1976,9 +2022,10 @@ function areaH(h,a){
  return null}
 // walking limits and other per-place setup, run when a hidden place is built
 const AREA_INIT={
+ school(){const f=Math.atan2(4,24);Z.keep.push({x:-4,z:-24,cs:Math.cos(f),sn:Math.sin(f),hw:7.7,hd:6.5});Z.walk=(x,z)=>!inKeep(x,z,1.3)},
  bluff(){Z.walk=(x,z)=>z>bluffE1(x)+2.1;Z.soarUp=24},
  cliffs(){Z.walk=(x,z)=>z>cliffE(x)+3;Z.soarUp=18},
- canyon(){Z.walk=(x,z)=>Math.abs(x-canyonC(z))<canyonW(z)-.5;Z.soarUp=22},
+ canyon(){Z.walk=(x,z)=>Math.abs(x-canyonC(z))<canyonW(z)-.5;Z.soarUp=22;Z.canyonIn=p=>p.z<-1&&p.z>-80&&p.y<15&&Math.abs(p.x-canyonC(p.z))<canyonW(p.z)+2.6},
  canopy(){const y=hAt(0,5)+21;Z.deckY=y;Z.soarUp=26;
   Z.decks.push({a:[0,13],b:[0,-2],w:2,y,rail:1,hang:1},{a:[0,-2],b:[-12,-12],w:1.6,y,rail:1,hang:1},{a:[-12,-12],b:[-4,-26],w:1.6,y,rail:1,hang:1},{a:[-4,-26],b:[12,-20],w:1.6,y,rail:1,hang:1},{a:[12,-20],b:[0,-2],w:1.6,y,rail:1,hang:1},{a:[-4,-26],b:[-4,-31],w:4,y,rail:1,end:1,hang:1});
   Z.walk=(x,z)=>Z.decks.some(d=>segD(x,z,d)<d.w/2-.2)},
@@ -2005,7 +2052,7 @@ const mainLeft=()=>SPEC.filter(x=>!isBonus(x)&&!st.found[x.id]).length+MAM.filte
 const mainTotal=()=>SPEC.filter(x=>!isBonus(x)).length+MAM.filter(x=>!isBonus(x)).length;
 const bonusOn=()=>mainLeft()===0;
 const vis=x=>!isBonus(x)||bonusOn();
-function weightOf(sp){if(locked(sp)||!around(sp))return 0;let w=RW[sp.r]*ACTF[sp.act][st.tod]*wxBird(sp)*feedK(sp);if(sp.r===5&&!st.found[sp.id])w*=10;if(sp.r>=3)w*=1+3*pat;if(birds.some(b=>b.sp===sp))w*=.35;return w}
+function weightOf(sp){if(locked(sp)||!around(sp)||sp.id==='piha')return 0;let w=RW[sp.r]*ACTF[sp.act][st.tod]*wxBird(sp)*feedK(sp);if(sp.r===5&&!st.found[sp.id])w*=10;if(sp.r>=3)w*=1+3*pat;if(birds.some(b=>b.sp===sp))w*=.35;return w}
 const ZONES={perch:['perch','ground'],trunk:['trunk','perch'],ground:['ground'],swim:['swim','wade','ground'],wade:['wade','shore','ground'],shore:['shore','wade','ground'],soar:['soar'],hover:['hover','perch'],owl:['perch','ground']};
 function zoneFor(beh){for(const z of ZONES[beh]){if(z==='perch'&&Z.perch.length||z==='trunk'&&Z.trunk.length||z==='swim'&&Z.swim||z==='wade'&&Z.wade||z==='shore'&&Z.shore||z==='hover'&&Z.fl.length||z==='ground'||z==='soar')return z}return 'ground'}
 function aimPoint(inView){const d=inView?(Math.random()-.5)*1.3:(Math.random()<.5?1:-1)*(1.1+Math.random()*1.9);return player.yaw+d}
@@ -2031,6 +2078,19 @@ function spawn(inView){
 }
 function dirWord(p){const dx=p.x-player.x,dz=p.z-player.z,fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw);const dot=dx*fx+dz*fz,crs=fx*dz-fz*dx,a=Math.atan2(crs,dot);
  return Math.abs(a)<.6?'ahead of you':Math.abs(a)>2.3?'behind you':a>0?'to your right':'to your left'}
+// Two screaming pihas live along the rainforest trail: one perched in view not far from where you start,
+// one farther off. They call in turn about every 10 seconds, and if scared they just move to another perch.
+const PIHA_BAND=[[8,15],[28,45]],pihaRay=new THREE.Raycaster();
+// a free perch at the right distance, in front of where you start, with a clear line of sight from there
+function pihaPerch(band,anyView){const [a,b]=PIHA_BAND[band],eye=new V3(0,hAt(0,5)+1.6,5);
+ const ok=p=>{const dx=p.p.x,dz=p.p.z-5,d=Math.hypot(dx,dz);return !p.occ&&d>=a&&d<=b&&p.p.y>1.5&&p.p.y<(band?12:8)&&(anyView||dz<0&&Math.abs(dx)<-dz*.55)};
+ const list=Z.perch.filter(ok).sort(()=>Math.random()-.5).slice(0,40);
+ for(const p of list){const to=p.p.clone().add(new V3(0,.15,0)),dir=to.clone().sub(eye),L=dir.length();pihaRay.set(eye,dir.normalize());pihaRay.far=L-.6;
+  const hit=pihaRay.intersectObjects(world.children.filter(o=>o.isMesh||o.isInstancedMesh),false);if(!hit.length)return p}
+ return list[0]||(anyView?null:pihaPerch(band,true))}
+function spawnPihas(){const sp=SPEC.find(s=>s.id==='piha');if(!sp||locked(sp))return;
+ for(let k=0;k<2;k++){const p=pihaPerch(k);if(!p)continue;const b=makeBird(sp,true);if(!b)continue;release(b);
+  p.occ=b;b.anchor=p;b.z='perch';b.tgt.copy(p.p);b.pos.copy(p.p);land(b);b.resident=k+1;b.life=1e9;b.singT=1.5+k*10;b.M.root.position.copy(b.pos);birds.push(b)}}
 function makeBird(sp,view){
  const zone=sp.beh==='owl'?'owl':zoneFor(sp.beh),z=zone==='owl'?zoneFor('owl'):zone;
  const b={sp,zone,z,st:'in',ph:Math.random()*9,it:0,ht:2+Math.random()*4,obs:0,walk:false,dir:new V3(1,0,0),pos:new V3(),tgt:new V3(),pose:'fly'};
@@ -2042,7 +2102,7 @@ function makeBird(sp,view){
  else{const cond=z==='swim'?Z.swim:z==='wade'?Z.wade:z==='shore'?Z.shore:Z.ground;const pt=sample(cond,view,z==='ground'?5:6,z==='ground'?22:35);if(!pt)return null;b.tgt.copy(pt);if(z==='swim')b.tgt.y=0}
  b.M=buildBird(sp);world.add(b.M.root);
  if(zone==='owl'){b.st='idle';b.pos.copy(b.tgt);land(b)}
- else if(b.st==='in'){const a=Math.random()*6.283;b.pos.set(b.tgt.x+Math.cos(a)*45,b.tgt.y+18+Math.random()*10,b.tgt.z+Math.sin(a)*45)}
+ else if(b.st==='in'){const a=Math.random()*6.283;b.pos.set(b.tgt.x+Math.cos(a)*45,b.tgt.y+18+Math.random()*10,b.tgt.z+Math.sin(a)*45);if(Z.canyonIn&&Z.canyonIn(b.tgt)){const zs=b.tgt.z+(Math.random()<.5?-3:3);b.pos.set(canyonC(zs),b.tgt.y+34,zs);b.via=new V3(canyonC(b.tgt.z),Math.min(13,b.tgt.y+5),b.tgt.z)}}
  b.life=(z==='soar'?16:14)+Math.random()*16;if(sp.r>=3)b.life*=.8;
  return b;
 }
@@ -2058,12 +2118,17 @@ function land(b){
  if(z!=='swim'&&z!=='hover'){if(b.M.owl){const dx=camera.position.x-b.pos.x,dz=camera.position.z-b.pos.z,a=Math.atan2(dz,dx)+(Math.random()-.5)*.5;faceDir(b,Math.cos(a),Math.sin(a))}else faceProfile(b)}
 }
 function release(b){if(b.anchor){b.anchor.occ=null;b.anchor=null}if(b.tr){b.tr.occ=null}}
-function leave(b){if(b.act)actEnd(b);if(soundOn&&Math.random()<.35)playVoice(b.sp.id,b.pos.clone());dropFeather(b);release(b);b.st='out';const a=Math.random()*6.283;b.vel=new V3(Math.cos(a)*7,3,Math.sin(a)*7);b.pose='fly';setPose(b.M,'fly');b.M.root.quaternion.identity();faceDir(b,b.vel.x,b.vel.z)}
+function leave(b){if(b.resident){if(b.act)actEnd(b);const p=pihaPerch(b.resident-1);b.life=1e9;if(p&&p!==b.anchor){if(soundOn&&Math.random()<.35)playVoice(b.sp.id,b.pos.clone(),{alarm:true});release(b);p.occ=b;b.anchor=p;b.tgt.copy(p.p);b.st='in'}return}
+ if(b.act)actEnd(b);if(soundOn&&Math.random()<.35)playVoice(b.sp.id,b.pos.clone(),{alarm:true});dropFeather(b);release(b);b.st='out';const a=Math.random()*6.283;b.vel=new V3(Math.cos(a)*7,3,Math.sin(a)*7);b.slot=!!(Z.canyonIn&&Z.canyonIn(b.pos));if(b.slot)b.vel.set(0,9,(Math.random()-.5)*3);b.pose='fly';setPose(b.M,'fly');b.M.root.quaternion.identity();faceDir(b,b.vel.x,b.vel.z)}
+function inKeep(x,z,m){for(const k of Z.keep){const dx=x-k.x,dz=z-k.z,lx=dx*k.cs-dz*k.sn,lz=dx*k.sn+dz*k.cs;if(Math.abs(lx)<k.hw+m&&Math.abs(lz)<k.hd+m)return true}return false}
+// flying birds rise up and over buildings instead of passing through them
+function solidLift(b){const p=b.pos;if(b.st==='in'&&Math.hypot(b.tgt.x-p.x,b.tgt.z-p.z)<3)return;
+ for(const k of Z.solid){const dx=p.x-k.x,dz=p.z-k.z,lx=dx*k.cs-dz*k.sn,lz=dx*k.sn+dz*k.cs,e=Math.max(Math.abs(lx)-k.hw,Math.abs(lz)-k.hd);if(e>2.5)continue;const mn=k.top-Math.max(0,e)*5;if(p.y<mn)p.y=mn}}
 function updateBird(b,dt,moving){
  const sp=b.sp,M=b.M;b.it+=dt;
- if(b.st==='in'){const d=b.tgt.clone().sub(b.pos),l=d.length(),v=b.z==='hover'?6:8.5;
-  if(l<v*dt+.03){b.pos.copy(b.tgt);land(b)}else{d.multiplyScalar(1/l);b.pos.addScaledVector(d,v*dt);b.M.root.quaternion.identity();faceDir(b,d.x,d.z);b.pose=b.z==='hover'?'hover':'fly';setPose(M,b.pose)}}
- else if(b.st==='out'){b.vel.y+=dt*1.2;b.pos.addScaledVector(b.vel,dt);if(b.pos.y>80||b.pos.distanceTo(camera.position)>120){world.remove(M.root);return false}}
+ if(b.st==='in'){const d=(b.via||b.tgt).clone().sub(b.pos),l=d.length(),v=b.z==='hover'?6:8.5;
+  if(l<v*dt+.03){if(b.via)b.via=null;else{b.pos.copy(b.tgt);land(b)}}else{d.multiplyScalar(1/l);b.pos.addScaledVector(d,v*dt);b.M.root.quaternion.identity();faceDir(b,d.x,d.z);b.pose=b.z==='hover'?'hover':'fly';setPose(M,b.pose)}}
+ else if(b.st==='out'){b.vel.y+=dt*1.2;if(Z.canyonIn&&b.pos.z<-1&&b.pos.z>-80&&b.pos.y<21&&Math.abs(b.pos.x-canyonC(b.pos.z))<canyonW(b.pos.z)+2.5){b.slot=true;b.vel.x=0;b.vel.z*=.9;b.vel.y=Math.max(b.vel.y,8);b.pos.x+=(canyonC(b.pos.z)-b.pos.x)*Math.min(1,dt*(b.pos.y>13?12:5))}else b.slot=false;b.pos.addScaledVector(b.vel,dt);if(b.pos.y>80||b.pos.distanceTo(camera.position)>120){world.remove(M.root);return false}}
  else{
   if(ptr.b!==b||ptr.mode!=='obs')b.life-=dt;
   if(singTick(b,dt,b.pos)&&!b.act&&!b.M.owl&&(b.z==='perch'||b.z==='ground'||b.z==='shore')&&SINGERS.has(sp.look))actStart(b,'sing');
@@ -2075,7 +2140,7 @@ function updateBird(b,dt,moving){
   else if(b.act)actTick(b,dt);
   else{b.ht-=dt;actMaybe(b,dt);if(b.act){M.root.position.copy(b.pos);return true}
    switch(b.z){
-   case 'perch':if(b.zone!=='owl'&&b.ht<=0){b.ht=3+Math.random()*5;if(Math.random()<.5){const p=nearFree(Z.perch,b.pos,14);if(p&&p!==b.anchor){release(b);p.occ=b;b.anchor=p;b.tgt.copy(p.p);b.st='in'}}else faceProfile(b)}
+   case 'perch':if(b.zone!=='owl'&&b.ht<=0){b.ht=3+Math.random()*5;if(!b.resident&&Math.random()<.5){const p=nearFree(Z.perch,b.pos,14);if(p&&p!==b.anchor&&!(Z.canyonIn&&!!Z.canyonIn(p.p)!==!!Z.canyonIn(b.pos))){release(b);p.occ=b;b.anchor=p;b.tgt.copy(p.p);b.st='in'}}else faceProfile(b)}
     if(b.zone==='owl')owlHead(b,dt);else M.head.rotation.y=Math.sin(b.it*.8+b.ph)*.5;break;
    case 'trunk':if(b.ht<=0){b.ht=.6+Math.random()*1.2;b.pos.y+=(sp.f.dn?-1:1)*(.12+Math.random()*.15);if(b.pos.y>b.tr.y1||b.pos.y<b.tr.y0)b.pos.y=b.tr.y0+Math.random()*(b.tr.y1-b.tr.y0)}break;
    case 'ground':case 'wade':case 'shore':{
@@ -2091,6 +2156,10 @@ function updateBird(b,dt,moving){
     b.pos.set(b.cx+b.R*Math.cos(b.ang),b.cy+Math.sin(b.ang*2)*.6,b.cz+b.R*Math.sin(b.ang));if(Z.area)b.pos.y=Math.max(b.pos.y,hAt(b.pos.x,b.pos.z)+9);faceDir(b,-Math.sin(b.ang)*b.sd,Math.cos(b.ang)*b.sd);b.pose='fly';setPose(M,'fly');break}
    }}
  }
+ if(Z.solid.length&&(b.pose==='fly'||b.pose==='hover'||b.st==='out'))solidLift(b);
+ // arriving and leaving birds rise over hills and cliffs instead of flying through them
+ if((b.st==='in'&&!b.via||b.st==='out'&&!b.slot)&&!(b.st==='in'&&Math.hypot(b.tgt.x-b.pos.x,b.tgt.z-b.pos.z)<2.5)){const gy=hAt(b.pos.x,b.pos.z)+.8;if(b.pos.y<gy)b.pos.y=gy;
+  if(Z.canyonIn&&b.pos.z<-1.2&&b.pos.z>-80&&b.pos.y>14&&b.pos.y<21.2){const dx=Math.abs(b.pos.x-canyonC(b.pos.z));if(dx>canyonGap(b.pos.z)-.1&&dx<canyonW(b.pos.z)+5.8)b.pos.y=21.2}}
  M.root.position.copy(b.pos);
  if(!b.act)flap(M,T+b.ph,sp.beh==='soar'&&b.st==='idle',b.pose==='hover');
  return true;
@@ -2128,10 +2197,10 @@ function frame(ts){
  const moving=angV>(stealth()?2.2:1.2)||linV>.5&&!stealth();walkingNow=linV>.4;
  pat=moving?Math.max(0,pat-dt*.8):Math.min(1,pat+dt/35*patK());
  $('pat').style.width=(pat*100).toFixed(1)+'%';
- spawnT-=dt;const maxB=st.tod==='night'?5:9;
- if(spawnT<=0){spawnT=(3+Math.random()*4)*(st.tod==='night'?1.6:1)*(wx.ty==='storm'?2.2:wx.ty==='rain'?1.4:1)*(feeder?.65:1);if(birds.length<maxB)spawn(false)}
+ spawnT-=dt;const maxB=st.tod==='night'?3:feeder?7:5;
+ if(spawnT<=0){spawnT=(6+Math.random()*6)*(st.tod==='night'?1.6:1)*(wx.ty==='storm'?2.2:wx.ty==='rain'?1.4:1)*(feeder?.65:1);if(birds.filter(b=>!b.resident).length<maxB)spawn(false)}
  birds=birds.filter(b=>updateBird(b,dt,moving));updFeathers(dt);
- mamT-=dt;if(mamT<=0){mamT=35+Math.random()*50;if(mams.filter(o=>o.m.beh!=='air').length<2)spawnMammal()}
+ mamT-=dt;if(mamT<=0){mamT=35+Math.random()*50;if(mams.filter(o=>o.m.beh!=='air'&&!o.herd).length<2)spawnMammal()}
  santaTick();specTick(dt);
  batT-=dt;if(batT<=0){batT=15+Math.random()*30;if(!mams.some(o=>o.m.beh==='air'))spawnBat()}
  mams=mams.filter(o=>updMammal(o,dt,walkingNow));clockTick(dt);
@@ -2190,77 +2259,77 @@ const warble=(seed,n,lo,hi,o)=>{const r=srnd(seed),out=[];let t=0;for(let i=0;i<
 const drum=(n,gap,fc,a)=>seq(0,n,gap,(i,t)=>Nz(t,.014,[fc],{q:1.4,a:(a||1)*(1-i/n*.4)}));
 // Song table. v: list of variants; g: typical seconds between songs; vol: how far it carries.
 const VOC={
- robin:{g:6,vol:1.2,v:[()=>carol([[[2500,3100],[3000,2500]],[[2300,2900],[2800,2300],[2500,2700]],[[3000,2600],[2700,3200]],[[2600,3000,2700],[2900,2400]],[[2400,2900],[2800,2500]]])]},
+ robin:{g:6,vol:1.2,v:[()=>carol([[[2500,3100],[3000,2500]],[[2300,2900],[2800,2300],[2500,2700]],[[3000,2600],[2700,3200]],[[2600,3000,2700],[2900,2400]],[[2400,2900],[2800,2500]]]),()=>seq(0,4,.2,(i,t)=>W(t,.06,[2500,1900],{h:[.25]})),()=>[W(0,.55,[7600,7900,7500],{at:.08,rl:.15,a:.5})]],c:[1,2]},
  cardinal:{g:6,vol:1.4,v:[()=>[...seq(0,3,.42,(i,t)=>W(t,.3,[4200,3500,2000],{h:[.08]})),...seq(1.35,6,.15,(i,t)=>W(t,.12,[1900,3600,2300],{h:[.08]}))],
-  ()=>[W(0,.22,[1700,3900],{h:[.08]}),...seq(.35,4,.34,(i,t)=>W(t,.24,[4000,3400,2100],{h:[.08]}))]]},
+  ()=>[W(0,.22,[1700,3900],{h:[.08]}),...seq(.35,4,.34,(i,t)=>W(t,.24,[4000,3400,2100],{h:[.08]}))],()=>seq(0,3,.55,(i,t)=>W(t,.035,[7200,3800],{h:[.1]}))],c:[2]},
  bluejay:{g:8,vol:1.5,v:[()=>seq(0,3,.45,(i,t)=>R(t,.32,[1500,1250,1050],{F:VQ.jay,n:.55})),()=>seq(0,2,.55,(i,t)=>W(t,.32,[1400,2300,1600],{h:[.5,.3,.1]}))]},
  chickadee:{g:7,vol:1,v:[()=>[W(0,.38,[4050,4000],{at:.04}),W(.5,.42,[3650,3420,3380],{at:.03})],
-  ()=>[W(0,.05,[7400,6000]),W(.08,.05,[6600,5400]),...seq(.22,4,.2,(i,t)=>R(t,.15,[450,430],{F:VQ.dee,n:.35}))]]},
- housefinch:{g:7,vol:1,v:[()=>{const a=warble(5,14,2600,5600);const t=a[a.length-1].t+a[a.length-1].d+.05;return[...a,W(t,.35,[4300,2900],{v:[110,.12],n:.3})]}]},
+  ()=>[W(0,.05,[7400,6000]),W(.08,.05,[6600,5400]),...seq(.22,4,.2,(i,t)=>R(t,.15,[450,430],{F:VQ.dee,n:.35}))]],c:[1]},
+ housefinch:{g:7,vol:1,v:[()=>{const a=warble(5,14,2600,5600);const t=a[a.length-1].t+a[a.length-1].d+.05;return[...a,W(t,.35,[4300,2900],{v:[110,.12],n:.3})]},()=>seq(0,2,.45,(i,t)=>W(t,.09,[3500,4300,3100],{h:[.15]}))],c:[1]},
  goldfinch:{g:7,vol:.9,v:[()=>[...seq(0,4,.1,(i,t)=>W(t,.065,[[3200,4600],[3600,4200],[3400,4500],[3800,4900]][i],{h:[.2]})),...seq(.9,4,.1,(i,t)=>W(t,.065,[[3200,4600],[3600,4200],[3400,4500],[3800,4900]][i],{h:[.2]}))],
   ()=>[...warble(11,12,3200,6000,{g:.01}),W(1.3,.4,[3500,4800],{h:[.15]})]]},
  dove:{g:9,vol:1.1,v:[()=>[W(0,.25,[520,650],{h:[.15],at:.08}),W(.25,.5,[650,620,520],{h:[.15],rl:.15}),...seq(1.25,3,.62,(i,t)=>W(t,.45,[500,470],{h:[.12],at:.1,rl:.15}))]]},
- junco:{g:6,vol:1,v:[()=>seq(0,24,.065,(i,t)=>W(t,.045,[5200,3800],{h:[.15]})),()=>seq(0,20,.075,(i,t)=>W(t,.05,[4600,3500],{h:[.15]}))]},
+ junco:{g:6,vol:1,v:[()=>seq(0,24,.065,(i,t)=>W(t,.045,[5200,3800],{h:[.15]})),()=>seq(0,20,.075,(i,t)=>W(t,.05,[4600,3500],{h:[.15]})),()=>seq(0,2,.4,(i,t)=>W(t,.03,[6800,4800],{h:[.1]}))],c:[2]},
  downy:{g:10,vol:1,v:[()=>seq(0,14,i=>.1-i*.003,(i,t)=>R(t,.035,[1500-i*25],{F:[[4200,1500,1],[2500,800,.5]],n:.2})),()=>drum(15,.062,1400),()=>[R(0,.04,[1500],{F:[[4200,1500,1]],n:.2})]]},
  rbwood:{g:10,vol:1.3,v:[()=>seq(0,3,.9,(i,t)=>R(t,.35,[850,800],{F:[[1700,700,1],[3000,800,.5]],am:[38,.8],n:.3})),()=>seq(0,4,.2,(i,t)=>R(t,.1,[1300,1150],{F:VQ.wood,n:.3}))]},
  carwren:{g:7,vol:1.6,v:[()=>seq(0,5,.46,(i,t)=>[W(t,.11,[2600,4600,3600],{h:[.2]}),W(t+.14,.09,[4200,2600],{h:[.2]}),W(t+.26,.13,[3300,2700,3000],{h:[.2]})]),
-  ()=>seq(0,6,.36,(i,t)=>[W(t,.12,[2400,4200],{h:[.2]}),W(t+.15,.14,[4000,2500],{h:[.2]})])]},
- rthumm:{g:9,vol:.6,v:[()=>[R(0,1.1,[190,185],{F:[[400,300,1]],am:[14,.5],a:.5}),...seq(.2,5,.13,(i,t)=>W(t,.035,[6500,5800],{a:.6}))]]},
- oriole:{g:7,vol:1.2,v:[()=>[[0,.18,[2000,2200]],[.28,.16,[2600,2300]],[.55,.25,[1900,2000]],[.9,.15,[2300,2900]],[1.15,.3,[2500,2100,1800]],[1.6,.2,[2200,2400]]].map(([t,d,f])=>W(t,d,f,{h:[.25,.08]}))]},
- evegros:{g:9,vol:1.1,v:[()=>[0,.6,1.05].map(t=>W(t,.25,[3100,2500],{h:[.3,.1],n:.35,v:[60,.03]}))]},
+  ()=>seq(0,6,.36,(i,t)=>[W(t,.12,[2400,4200],{h:[.2]}),W(t+.15,.14,[4000,2500],{h:[.2]})]),()=>[R(0,.9,[2200,2100],{F:VQ.hoarse,am:[38,.8],n:.6})]],c:[2]},
+ rthumm:{g:9,vol:.6,v:[()=>[R(0,1.1,[190,185],{F:[[400,300,1]],am:[14,.5],a:.5}),...seq(.2,5,.13,(i,t)=>W(t,.035,[6500,5800],{a:.6}))],()=>warble(31,12,5400,8200,{d0:.02,d1:.03,h:.05})]},
+ oriole:{g:7,vol:1.2,v:[()=>[[0,.18,[2000,2200]],[.28,.16,[2600,2300]],[.55,.25,[1900,2000]],[.9,.15,[2300,2900]],[1.15,.3,[2500,2100,1800]],[1.6,.2,[2200,2400]]].map(([t,d,f])=>W(t,d,f,{h:[.25,.08]})),()=>seq(0,11,.05,(i,t)=>R(t,.035,[3000,2700],{F:VQ.hoarse,n:.55}))],c:[1]},
+ evegros:{g:9,vol:1.1,v:[()=>[0,.6,1.05].map(t=>W(t,.25,[3100,2500],{h:[.3,.1],n:.35,v:[60,.03]})),()=>[W(0,.32,[3600,3000],{h:[.25],n:.25})]]},
  screech:{g:9,vol:1,v:[()=>[R(0,1.1,[950,850,650],{F:[[900,500,1]],am:[14,.9],n:.15})],()=>[R(0,2.2,[720,700],{F:[[700,400,1]],am:[16,.85]})]]},
- ghowl:{g:10,vol:2.2,v:[()=>[[0,.4,310],[.6,.12,300],[.76,.14,300],[1.0,.55,325],[1.75,.35,300],[2.25,.35,295]].map(([t,d,f])=>W(t,d,[f,f-12],{h:[.3,.1],at:.06,rl:.1,n:.08}))]},
- revireo:{g:4,vol:1,v:[()=>{const r=srnd(21),out=[];let t=0;for(let p=0;p<6;p++){const n=2+(r()*2|0),up=r()<.5;for(let j=0;j<n;j++){const a=2600+r()*2200,b=up===(j%2===0)?a+800:a-900;out.push(W(t,.09,[a,b],{h:[.15]}));t+=.11}t+=.42}return out}]},
+ ghowl:{g:10,vol:2.2,v:[()=>[[0,.4,310],[.6,.12,300],[.76,.14,300],[1.0,.55,325],[1.75,.35,300],[2.25,.35,295]].map(([t,d,f])=>W(t,d,[f,f-12],{h:[.3,.1],at:.06,rl:.1,n:.08})),()=>[[0,.35,420],[.5,.1,405],[.64,.12,405],[.85,.45,430],[1.45,.3,405]].map(([t,d,f])=>W(t,d,[f,f-14],{h:[.3,.1],at:.06,rl:.1,n:.08}))]},
+ revireo:{g:4,vol:1,v:[()=>{const r=srnd(21),out=[];let t=0;for(let p=0;p<6;p++){const n=2+(r()*2|0),up=r()<.5;for(let j=0;j<n;j++){const a=2600+r()*2200,b=up===(j%2===0)?a+800:a-900;out.push(W(t,.09,[a,b],{h:[.15]}));t+=.11}t+=.42}return out},()=>[R(0,.3,[2900,2350],{F:VQ.nasal,n:.3})]],c:[1]},
  woodthrush:{g:6,vol:1.3,v:[()=>[W(0,.07,[2000],{h:[.1]}),W(.12,.08,[2400],{h:[.1]}),W(.25,.15,[3100,2900],{h:[.1]}),...seq(.45,10,.03,(i,t)=>[W(t,.025,[4600+(i%2)*1400],{a:.6}),W(t,.025,[6200-(i%3)*500],{a:.4})])],
-  ()=>[W(0,.07,[1800],{h:[.1]}),W(.12,.09,[2700],{h:[.1]}),W(.26,.15,[2400,2600],{h:[.1]}),...seq(.46,11,.028,(i,t)=>[W(t,.022,[5200-(i%2)*900],{a:.6}),W(t,.022,[3900+(i%3)*400],{a:.4})])]]},
- tanager:{g:6,vol:1.2,v:[()=>carol([[[2600,3200],[3100,2600]],[[2400,3000],[2900,2500]],[[2800,3300],[3200,2700]],[[2500,3100],[3000,2600]]],{v:[90,.06],n:.5,h:[.3]})]},
+  ()=>[W(0,.07,[1800],{h:[.1]}),W(.12,.09,[2700],{h:[.1]}),W(.26,.15,[2400,2600],{h:[.1]}),...seq(.46,11,.028,(i,t)=>[W(t,.022,[5200-(i%2)*900],{a:.6}),W(t,.022,[3900+(i%3)*400],{a:.4})])],()=>seq(0,5,.12,(i,t)=>W(t,.035,[4400,3300],{h:[.2]}))],c:[2]},
+ tanager:{g:6,vol:1.2,v:[()=>carol([[[2600,3200],[3100,2600]],[[2400,3000],[2900,2500]],[[2800,3300],[3200,2700]],[[2500,3100],[3000,2600]]],{v:[90,.06],n:.5,h:[.3]}),()=>[W(0,.05,[4600,3000],{h:[.15]}),R(.09,.24,[2300,2500,2200],{F:VQ.hoarse,n:.5})]],c:[1]},
  pileated:{g:12,vol:1.8,v:[()=>seq(0,12,.13,(i,t)=>R(t,.08,[1150+150*Math.sin(i/11*Math.PI)],{F:[[2400,1000,1],[3600,1000,.5]],n:.15})),()=>drum(22,i=>.055+i*.002,900)]},
  nuthatch:{g:7,vol:1,v:[()=>seq(0,4,.22,(i,t)=>R(t,.1,[650,620],{F:VQ.nasal,n:.15})),()=>seq(0,9,.11,(i,t)=>W(t,.07,[1500,1700],{h:[.4,.2]}))]},
- titmouse:{g:6,vol:1.2,v:[()=>seq(0,4,.38,(i,t)=>[W(t,.07,[3700,3500],{h:[.1]}),W(t+.1,.17,[3000,2500],{h:[.1]})])]},
+ titmouse:{g:6,vol:1.2,v:[()=>seq(0,4,.38,(i,t)=>[W(t,.07,[3700,3500],{h:[.1]}),W(t+.1,.17,[3000,2500],{h:[.1]})]),()=>[W(0,.1,[7200,6600]),...seq(.16,4,.12,(i,t)=>R(t,.09,[2300,2000],{F:VQ.dee,n:.4}))]],c:[1]},
  pewee:{g:7,vol:1,v:[()=>[W(0,.75,[3400,3700,3200,3100,3600,4300],{h:[.08],at:.05})],()=>[W(0,.65,[3900,3400,2900],{h:[.08]})]]},
- barredowl:{g:10,vol:2.2,v:[()=>{const o={h:[.4,.15],n:.12,at:.04};return[W(0,.22,[380,420],o),W(.32,.2,[420,400],o),W(.58,.14,[400,380],o),W(.78,.4,[420,380,340],o),W(1.5,.22,[380,420],o),W(1.82,.2,[420,400],o),W(2.08,.14,[400,380],o),W(2.28,.22,[410,390],o),W(2.6,.9,[460,520,420,300],Object.assign({v:[7,.04],rl:.25},o))]}]},
- turkey:{g:12,vol:2,v:[()=>[R(0,.9,[700,600,450],{F:[[1300,700,1],[2600,900,.5]],am:[24,.85],n:.45})]]},
+ barredowl:{g:10,vol:2.2,v:[()=>{const o={h:[.4,.15],n:.12,at:.04};return[W(0,.22,[380,420],o),W(.32,.2,[420,400],o),W(.58,.14,[400,380],o),W(.78,.4,[420,380,340],o),W(1.5,.22,[380,420],o),W(1.82,.2,[420,400],o),W(2.08,.14,[400,380],o),W(2.28,.22,[410,390],o),W(2.6,.9,[460,520,420,300],Object.assign({v:[7,.04],rl:.25},o))]},()=>[W(0,.35,[400,440],{h:[.4,.15],n:.12,at:.04}),W(.45,1.1,[460,500,400,300],{h:[.4,.15],n:.12,v:[6,.04],rl:.3})]]},
+ turkey:{g:12,vol:2,v:[()=>[R(0,.9,[700,600,450],{F:[[1300,700,1],[2600,900,.5]],am:[24,.85],n:.45})],()=>seq(0,6,.24,(i,t)=>R(t,.13,[1150,850],{F:VQ.nasal,n:.25}))]},
  cerulean:{g:6,vol:1,v:[()=>[...seq(0,4,.17,(i,t)=>W(t,.11,[4600+i*300,5200+i*300],{v:[180,.08],n:.2})),W(.72,.45,[6800,7200],{v:[220,.06],n:.3})]]},
  canjay:{g:10,vol:1.2,v:[()=>[W(0,.45,[2900,2700,2100],{h:[.2]}),W(.7,.35,[2000,2900],{h:[.2]})],()=>seq(0,5,.12,(i,t)=>R(t,.07,[1200,1000],{F:VQ.jay,n:.4}))]},
  borchick:{g:8,vol:1,v:[()=>[W(0,.05,[6800,5600]),W(.08,.05,[6200,5000]),...seq(.22,3,.3,(i,t)=>R(t,.25,[380,360],{F:[[2800,1000,1],[4300,900,.7]],n:.55}))]]},
  sprgrouse:{g:40,vol:1,v:[()=>[...seq(0,4,.25,(i,t)=>R(t,.08,[320],{F:[[600,300,1]],n:.3,a:.6})),Nz(1.3,.9,[300],{q:.7,am:[22,.9],a:.7})]]},
- wwcross:{g:7,vol:1,v:[()=>seq(0,3,.75,(i,t)=>seq(t,12,.05,(j,tt)=>W(tt,.035,[3600+i*500,4400+i*500-(j%2)*600],{h:[.15]})))]},
- yrwarbler:{g:6,vol:.9,v:[()=>seq(0,14,i=>.075+i*.002,(i,t)=>W(t,.05,[4200+(i<7?0:-600)+(i%2)*500,3800+(i<7?0:-600)],{h:[.1]}))]},
+ wwcross:{g:7,vol:1,v:[()=>seq(0,3,.75,(i,t)=>seq(t,12,.05,(j,tt)=>W(tt,.035,[3600+i*500,4400+i*500-(j%2)*600],{h:[.15]}))),()=>seq(0,3,.16,(i,t)=>W(t,.05,[5000,3300],{h:[.2]}))],c:[1]},
+ yrwarbler:{g:6,vol:.9,v:[()=>seq(0,14,i=>.075+i*.002,(i,t)=>W(t,.05,[4200+(i<7?0:-600)+(i%2)*500,3800+(i<7?0:-600)],{h:[.1]})),()=>[W(0,.05,[4600,2600],{h:[.2]})]],c:[1]},
  bbwood:{g:11,vol:1.2,v:[()=>[R(0,.045,[1000],{F:[[3000,1300,1],[1800,600,.5]],n:.25})],()=>drum(24,.064,1100)]},
  greatgray:{g:12,vol:2,v:[()=>seq(0,10,.52,(i,t)=>W(t,.3,[180-i*3,170-i*3],{h:[.4,.2],at:.08,rl:.12}))]},
  loon:{g:14,vol:3,v:[()=>[W(0,2.4,[620,640,1000,1020,980,900],{h:[.35,.15,.05],v:[5,.01],at:.2,rl:.4})],()=>[W(0,1.6,[1000,1050,980],{h:[.3,.1],am:[9,.9],at:.05})]]},
  pinegros:{g:8,vol:1.1,v:[()=>[W(0,.15,[2900,3300],{h:[.15]}),W(.22,.15,[2900,3300],{h:[.15]}),W(.45,.25,[3300,2600],{h:[.15]})],()=>warble(31,14,2400,4200,{d0:.07,h:.2})]},
- sawwhet:{g:9,vol:1.4,v:[()=>seq(0,10,.45,(i,t)=>W(t,.13,[1150,1120],{h:[.1],at:.02}))]},
- rwbb:{g:6,vol:1.4,v:[()=>[W(0,.08,[1800,2800],{h:[.4,.2]}),W(.12,.1,[3000,2200],{h:[.3]}),R(.28,.75,[1800,1850,1700],{F:[[3600,900,1],[5400,1200,.6],[2200,600,.4]],am:[55,.75],n:.45})]]},
+ sawwhet:{g:9,vol:1.4,v:[()=>seq(0,10,.45,(i,t)=>W(t,.13,[1150,1120],{h:[.1],at:.02})),()=>[R(0,.35,[2100,1750],{F:VQ.hoarse,n:.65})]]},
+ rwbb:{g:6,vol:1.4,v:[()=>[W(0,.08,[1800,2800],{h:[.4,.2]}),W(.12,.1,[3000,2200],{h:[.3]}),R(.28,.75,[1800,1850,1700],{F:[[3600,900,1],[5400,1200,.6],[2200,600,.4]],am:[55,.75],n:.45})],()=>seq(0,2,.5,(i,t)=>R(t,.06,[3400,2000],{F:VQ.hoarse,n:.45}))],c:[1]},
  meadowlark:{g:6,vol:1.5,v:[()=>[W(0,.32,[5800,6200],{h:[.05]}),W(.38,.28,[5200,4700]),W(.72,.3,[4700,4000]),W(1.08,.45,[4200,3600,2700])],
   ()=>[W(0,.3,[6000,5600]),W(.36,.25,[4800,5400]),W(.7,.42,[4500,3200])]]},
- dickcissel:{g:5,vol:1.2,v:[()=>[W(0,.06,[5600,3000],{h:[.2]}),W(.14,.06,[5600,3000],{h:[.2]}),...seq(.35,3,.17,(i,t)=>Nz(t,.12,[6200,5800],{q:3,am:[90,.6]})),W(.9,.1,[5000,3500],{h:[.2]})]]},
- bobolink:{g:6,vol:1.2,v:[()=>warble(7,34,1200,4600,{d0:.03,d1:.05,g:.005,h:.25})]},
+ dickcissel:{g:5,vol:1.2,v:[()=>[W(0,.06,[5600,3000],{h:[.2]}),W(.14,.06,[5600,3000],{h:[.2]}),...seq(.35,3,.17,(i,t)=>Nz(t,.12,[6200,5800],{q:3,am:[90,.6]})),W(.9,.1,[5000,3500],{h:[.2]})],()=>[Nz(0,.22,[6400,6000],{q:3,am:[70,.7]})]],c:[1]},
+ bobolink:{g:6,vol:1.2,v:[()=>warble(7,34,1200,4600,{d0:.03,d1:.05,g:.005,h:.25}),()=>seq(0,2,.6,(i,t)=>W(t,.06,[3900,3400],{h:[.15]}))],c:[1]},
  prairiechicken:{g:8,vol:2.5,v:[()=>[W(0,.6,[270,290],{h:[.3,.1],at:.15,rl:.1}),W(.55,.6,[300,330],{h:[.3,.1],at:.08,rl:.1}),W(1.1,.8,[330,300,280],{h:[.3,.1],at:.08,rl:.3})]]},
  harrier:{g:20,vol:1.4,v:[()=>seq(0,9,.11,(i,t)=>R(t,.06,[1900,1700],{F:[[3500,1500,1]],n:.3}))]},
  upsand:{g:12,vol:1.8,v:[()=>[W(0,1.0,[1700,3500],{am:[32,.75],h:[.15]}),W(1.05,1.5,[3600,6000,6200,5600,3200],{h:[.05],at:.05,rl:.2})]]},
- redtail:{g:18,vol:3,v:[()=>[R(0,1.7,[2100,2500,2300,1800],{F:VQ.hoarse,n:.85,at:.06,rl:.35})]]},
+ redtail:{g:18,vol:3,v:[()=>[R(0,1.7,[2100,2500,2300,1800],{F:VQ.hoarse,n:.85,at:.06,rl:.35})],()=>seq(0,3,.2,(i,t)=>R(t,.12,[2600,2100],{F:VQ.hoarse,n:.5}))]},
  kestrel:{g:14,vol:1.6,v:[()=>seq(0,10,.105,(i,t)=>R(t,.07,[2900,3300,3000],{F:[[3500,1500,1]],n:.2}))]},
  sheowl:{g:16,vol:1.6,v:[()=>seq(0,2,.8,(i,t)=>R(t,.5,[1000,1050,800],{F:[[1500,800,1],[3000,1000,.5]],n:.75}))]},
  snowyowl:{g:16,vol:2,v:[()=>[W(0,.5,[240,230],{h:[.4,.2],n:.35,at:.06}),W(.8,.6,[250,235],{h:[.4,.2],n:.35,at:.06})]]},
- nighthawk:{g:5,vol:1.8,v:[()=>[R(0,.24,[420,400],{F:[[3000,900,1],[4500,900,.6],[1800,700,.4]],n:.5})]]},
- mallard:{g:12,vol:1.8,v:[()=>seq(0,5,i=>.32-i*.02,(i,t)=>R(t,.19,[340-i*12,300-i*12],{F:VQ.duck,n:.45,a:1-i*.1}))]},
+ nighthawk:{g:5,vol:1.8,v:[()=>[R(0,.24,[420,400],{F:[[3000,900,1],[4500,900,.6],[1800,700,.4]],n:.5})],()=>[Nz(0,.7,[160,140],{q:1.5}),R(.05,.5,[110,100],{F:VQ.low,n:.6,a:.6})]]},
+ mallard:{g:12,vol:1.8,v:[()=>seq(0,5,i=>.32-i*.02,(i,t)=>R(t,.19,[340-i*12,300-i*12],{F:VQ.duck,n:.45,a:1-i*.1})),()=>seq(0,2,.35,(i,t)=>R(t,.22,[620,560],{F:VQ.duck,n:.45,a:.7}))]},
  cangoose:{g:10,vol:2.6,v:[()=>seq(0,3,.5,(i,t)=>[R(t,.08,[300],{F:[[800,400,1]],a:.5}),R(t+.09,.25,[700,640,520],{F:VQ.goose,n:.3})])]},
  gbheron:{g:22,vol:2.2,v:[()=>[R(0,.6,[190,170,130],{F:VQ.croak,n:.9,at:.02}),R(.9,.5,[170,120],{F:VQ.croak,n:.9,at:.02})]]},
- woodduck:{g:12,vol:1.6,v:[()=>seq(0,2,.7,(i,t)=>W(t,.45,[1200,1800,2700],{h:[.45,.25],n:.25}))]},
+ woodduck:{g:12,vol:1.6,v:[()=>seq(0,2,.7,(i,t)=>W(t,.45,[1200,1800,2700],{h:[.45,.25],n:.25})),()=>[W(0,.65,[2400,3300,3100],{h:[.15],n:.2})]]},
  sandhill:{g:12,vol:3,v:[()=>[R(0,1.2,[780,820,760],{F:VQ.crane,am:[24,.75],n:.25}),R(1.5,1.0,[820,860,800],{F:VQ.crane,am:[24,.75],n:.25})]]},
  gregret:{g:24,vol:1.8,v:[()=>seq(0,3,.32,(i,t)=>R(t,.18,[170,150],{F:[[500,300,1],[1100,500,.5]],n:.9}))]},
  bittern:{g:14,vol:2.6,v:[()=>seq(0,2,1.6,(i,t)=>[R(t,.14,[200],{F:[[400,200,1]],n:.4,a:.6}),W(t+.2,.35,[175,165],{h:[.6,.3],at:.05}),R(t+.6,.12,[220],{n:.6,F:[[500,300,1]]}),W(t+.78,.45,[160,150],{h:[.6,.3]})])]},
  sora:{g:9,vol:1.4,v:[()=>seq(0,16,i=>.065+i*.004,(i,t)=>W(t,.05,[2700-i*60,2300-i*60],{h:[.25]})),()=>[W(0,.35,[1500,2600],{h:[.3]})]]},
- marshwren:{g:5,vol:1.1,v:[()=>[W(0,.1,[4000,3000],{h:[.2]}),...seq(.2,26,.035,(i,t)=>W(t,.025,[i%2?3000:5200,i%2?3600:4400],{n:.3,h:[.2]}))]]},
+ marshwren:{g:5,vol:1.1,v:[()=>[W(0,.1,[4000,3000],{h:[.2]}),...seq(.2,26,.035,(i,t)=>W(t,.025,[i%2?3000:5200,i%2?3600:4400],{n:.3,h:[.2]}))],()=>seq(0,2,.12,(i,t)=>W(t,.03,[5200,3000],{h:[.2]}))],c:[1]},
  kingfisher:{g:12,vol:2,v:[()=>seq(0,28,.05,(i,t)=>R(t,.035,[1900+(i%3)*120,1700],{F:[[3500,1500,1]],n:.6}))]},
  baldeagle:{g:16,vol:2,v:[()=>[W(0,.2,[2800,3000],{h:[.2]}),...seq(.3,8,.075,(i,t)=>W(t,.05,[3300-i*60,2900-i*60],{h:[.2],n:.15})),W(1,.1,[2600,2400],{h:[.2]})]]},
  trumpeter:{g:12,vol:3,v:[()=>[R(0,.35,[330,350],{F:[[700,400,1],[1400,600,.6]],n:.2}),R(.45,.45,[380,400,370],{F:[[700,400,1],[1400,600,.6]],n:.2})]]},
  whooping:{g:12,vol:3,v:[()=>[R(0,.5,[1050,1150,1100],{F:[[1600,800,1],[3000,900,.5]],am:[20,.3],n:.15}),R(.65,.7,[1150,1200,1050],{F:[[1600,800,1],[3000,900,.5]],am:[20,.3],n:.15})]]},
  hoodedmerg:{g:30,vol:1.2,v:[()=>[R(0,.9,[220,260,240],{F:VQ.low,am:[28,.8],n:.5,a:.7})]]},
  bcnh:{g:14,vol:1.8,v:[()=>[R(0,.16,[420,380],{F:[[900,400,1],[1800,600,.5]],n:.65})]]},
- herring:{g:10,vol:2.4,v:[()=>[R(0,.45,[700,1000,900],{F:VQ.gull,n:.2}),...seq(.6,6,.24,(i,t)=>R(t,.16,[950,1050,850],{F:VQ.gull,n:.2}))]]},
- laughing:{g:10,vol:2.2,v:[()=>[...seq(0,6,.2,(i,t)=>R(t,.13,[700,780,650],{F:[[1600,700,1],[2800,900,.5]],n:.25})),...seq(1.3,3,.38,(i,t)=>R(t,.3,[750,820,600],{F:[[1600,700,1],[2800,900,.5]],n:.25}))]]},
+ herring:{g:10,vol:2.4,v:[()=>[R(0,.45,[700,1000,900],{F:VQ.gull,n:.2}),...seq(.6,6,.24,(i,t)=>R(t,.16,[950,1050,850],{F:VQ.gull,n:.2}))],()=>seq(0,4,.17,(i,t)=>R(t,.08,[1350,1250],{F:VQ.gull,n:.25}))]},
+ laughing:{g:10,vol:2.2,v:[()=>[...seq(0,6,.2,(i,t)=>R(t,.13,[700,780,650],{F:[[1600,700,1],[2800,900,.5]],n:.25})),...seq(1.3,3,.38,(i,t)=>R(t,.3,[750,820,600],{F:[[1600,700,1],[2800,900,.5]],n:.25}))],()=>[R(0,.2,[1450,1250],{F:VQ.gull,n:.25})]]},
  sanderling:{g:9,vol:1,v:[()=>seq(0,3,.16,(i,t)=>W(t,.05,[4600,3800],{h:[.3]}))]},
  pelican:{g:60,vol:1,v:[()=>[R(0,.3,[110,100],{F:[[400,300,1]],n:.8,a:.5})]]},
  cormorant:{g:40,vol:1.2,v:[()=>seq(0,3,.35,(i,t)=>R(t,.18,[140,130],{F:VQ.low,n:.7,a:.6}))]},
@@ -2273,17 +2342,17 @@ const VOC={
  puffin:{g:30,vol:1,v:[()=>[R(0,.9,[190,210,170],{F:VQ.low,am:[30,.8],n:.6,a:.7})]]},
  ivorygull:{g:12,vol:1.8,v:[()=>seq(0,2,.6,(i,t)=>R(t,.4,[1500,1600,1200],{F:[[2500,900,1],[4000,1000,.5]],n:.5}))]},
  cactuswren:{g:7,vol:1.6,v:[()=>seq(0,16,.1,(i,t)=>R(t,.065,[600,560],{F:[[1600,700,1],[3000,900,.6]],n:.7}))]},
- roadrunner:{g:14,vol:1.6,v:[()=>seq(0,6,.42,(i,t)=>W(t,.28,[640-i*35,600-i*35],{h:[.25],at:.06,rl:.1}))]},
+ roadrunner:{g:14,vol:1.6,v:[()=>seq(0,6,.42,(i,t)=>W(t,.28,[640-i*35,600-i*35],{h:[.25],at:.06,rl:.1})),()=>seq(0,14,.035,(i,t)=>Nz(t,.012,[2800],{q:2}))]},
  gila:{g:9,vol:1.4,v:[()=>[R(0,.45,[950,900],{F:VQ.wood,am:[34,.8],n:.3})],()=>seq(0,6,.14,(i,t)=>R(t,.07,[1600,1500],{F:[[3000,1200,1]],n:.25}))]},
- verdin:{g:7,vol:1,v:[()=>seq(0,3,.3,(i,t)=>W(t,.16,[3700,3650],{h:[.05]}))]},
+ verdin:{g:7,vol:1,v:[()=>seq(0,3,.3,(i,t)=>W(t,.16,[3700,3650],{h:[.05]})),()=>seq(0,4,.09,(i,t)=>W(t,.03,[6200,4200],{h:[.1]}))],c:[1]},
  phainopepla:{g:9,vol:1,v:[()=>seq(0,3,.8,(i,t)=>W(t,.16,[1500,2700],{h:[.3,.1]}))]},
  elfowl:{g:8,vol:1.3,v:[()=>seq(0,7,.13,(i,t)=>R(t,.09,[1300+160*Math.sin(i/6*Math.PI)],{F:[[1500,600,1],[3000,800,.4]],n:.2}))]},
- vermilion:{g:7,vol:1,v:[()=>[...seq(0,3,.12,(i,t)=>W(t,.04,[5000,4400],{h:[.1]})),W(.45,.25,[4200,6200],{v:[60,.05],h:[.1]}),W(.75,.08,[5200,4500],{h:[.1]})]]},
+ vermilion:{g:7,vol:1,v:[()=>[...seq(0,3,.12,(i,t)=>W(t,.04,[5000,4400],{h:[.1]})),W(.45,.25,[4200,6200],{v:[60,.05],h:[.1]}),W(.75,.08,[5200,4500],{h:[.1]})],()=>[W(0,.09,[4300,3800],{h:[.1]})]],c:[1]},
  condor:{g:90,vol:.8,v:[()=>[Nz(0,.7,[2500],{q:.6,a:.4})]]},
  coopers:{g:16,vol:1.8,v:[()=>seq(0,10,.14,(i,t)=>R(t,.08,[1100,1000],{F:[[2200,900,1],[3600,1000,.5]],n:.45}))]},
  kirtland:{g:6,vol:1.5,v:[()=>[...seq(0,3,.14,(i,t)=>W(t,.06,[3000,4200,3200],{h:[.25]})),...seq(.45,3,.16,(i,t)=>W(t,.13,[3200+i*200,4600+i*200,3400+i*100],{h:[.3]})),W(.95,.18,[4800,3500],{h:[.3]})]]},
  henslow:{g:4,vol:.7,v:[()=>[W(0,.07,[6400,4600],{h:[.1]}),W(.1,.1,[5000,7400],{n:.3})]]},
- gquail:{g:8,vol:1.6,v:[()=>[W(0,.08,[1700,1900],{h:[.3]}),W(.14,.22,[2000,2700,2200],{h:[.35,.15]}),W(.42,.1,[1900,1700],{h:[.3]}),W(.58,.1,[1850,1650],{h:[.3]})]]},
+ gquail:{g:8,vol:1.6,v:[()=>[W(0,.08,[1700,1900],{h:[.3]}),W(.14,.22,[2000,2700,2200],{h:[.35,.15]}),W(.42,.1,[1900,1700],{h:[.3]}),W(.58,.1,[1850,1650],{h:[.3]})],()=>seq(0,3,.14,(i,t)=>W(t,.05,[2500,3200],{h:[.3]}))]},
  harris:{g:18,vol:2,v:[()=>[R(0,1.0,[700,800,650],{F:[[1800,1200,1],[3200,1200,.6]],n:.9,rl:.3})]]},
  costas:{g:9,vol:.7,v:[()=>[W(0,.9,[7200,8800,8400,7000],{at:.05,rl:.15,a:.8})]]},
  // rainforest
@@ -2318,7 +2387,16 @@ const VOC={
  gannet:{g:12,vol:.7,v:[()=>seq(0,3,.3,(i,t)=>R(t,.22,[600,520],{F:[[1400,600,1],[2600,800,.5]],n:.5}))]},
  clapperrail:{g:9,vol:1,v:[()=>seq(0,10,i=>.1+i*.01,(i,t)=>R(t,.07,[1100],{F:[[2600,800,1]],n:.5}))]},
  hoodedoriole:{g:8,vol:.8,v:[()=>seq(0,6,.14,(i,t)=>W(t,.1,[2600+((i*37)%5)*200,2400+((i*53)%4)*250],{n:.15}))]},
- canyonwren:{g:9,vol:1,v:[()=>seq(0,12,.11,(i,t)=>W(t,.09,[5200-i*260,5000-i*260],{v:[30,.02],n:.05}))]},
+ canyonwren:{g:9,vol:1,v:[()=>seq(0,12,.11,(i,t)=>W(t,.09,[5200-i*260,5000-i*260],{v:[30,.02],n:.05})),()=>[W(0,.09,[5000,6200,4600],{h:[.3]})]],c:[1]},
+ piha:{g:9,vol:6,loud:2.2,v:[
+  // two soft low notes, then the loud pair measured from a real recording (xeno-canto XC896841):
+  // a whistle that shoots up and keeps climbing, then one that leaps up, slides down, and breaks to a low trailing tone
+  ()=>[W(0,.16,[1000,990],{h:[.25],a:.45,at:.02}),W(.62,.16,[1125,1115],{h:[.25],a:.45,at:.02}),
+   W(.95,.52,[1450,4300,4700,5000,5200,5350],{h:[.12],a:.85,at:.02,rl:.04}),
+   W(1.5,.46,[1500,3600,4500,4750,4800,4700,4500,4300,4000,3300,1700],{h:[.12],at:.015,rl:.015}),W(1.96,.62,[1600,1580],{h:[.15],a:.55,at:.008,rl:.4})],
+  ()=>[W(0,.15,[1060,1050],{h:[.25],a:.45,at:.02}),W(.6,.15,[1190,1180],{h:[.25],a:.45,at:.02}),
+   W(.9,.5,[1500,4200,4650,4950,5150,5300],{h:[.12],a:.85,at:.02,rl:.04}),
+   W(1.43,.44,[1550,3700,4450,4700,4750,4650,4450,4250,3950,3250,1700],{h:[.12],at:.015,rl:.015}),W(1.87,.55,[1580,1560],{h:[.15],a:.55,at:.008,rl:.4})]]},
  bellbird:{g:10,vol:1.2,v:[()=>[R(0,.22,[520],{F:[[1500,450,1],[3100,700,.4]],n:.08})],()=>[R(0,.2,[540],{F:[[1500,450,1]],n:.08}),W(.4,.6,[4800],{n:.05})]]},
  sunbittern:{g:12,vol:.8,v:[()=>[W(0,1.3,[2900,2880],{v:[8,.02],n:.05})]]},
  prothonotary:{g:6,vol:1,v:[()=>seq(0,6,.16,(i,t)=>W(t,.11,[3500,4300],{v:[150,.05],n:.15})),()=>seq(0,5,.17,(i,t)=>W(t,.12,[3700,4500],{v:[150,.05],n:.15}))]},
@@ -2529,11 +2607,17 @@ function ensureAudio(){try{try{if(navigator.audioSession&&navigator.audioSession
  if(!actx._unlocked&&actx.state!=='running'){try{const b=actx.createBuffer(1,1,22050),n=actx.createBufferSource();n.buffer=b;n.connect(actx.destination);n.start(0)}catch(e){}}if(actx.state==='running')actx._unlocked=1;if(actx.state==='suspended')actx.resume().then(()=>ambUpdate(true));else if(fresh)setTimeout(()=>ambUpdate(true),50)}catch(e){}}
 function audioOut(){if(!master){const c=actx.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;master=actx.createGain();master.gain.value=soundOn?1:0;master.connect(c);c.connect(actx.destination)}return master}
 function setPannerPos(pn,p){if(pn.positionX){pn.positionX.value=p.x;pn.positionY.value=p.y;pn.positionZ.value=p.z}else pn.setPosition(p.x,p.y,p.z)}
+// Songbirds use songs mostly in the breeding season and at dawn, and short calls all year (and when alarmed).
+function pickVariant(id,V,alarm){const n=V.v.length;if(n<2)return 0;
+ if(!V.c)return Math.random()*n|0;
+ if(alarm)return V.c[Math.random()*V.c.length|0];
+ let sw=st.hab==='R'?1:(WINTERSING.has(id)?{s:1,u:.8,f:.45,w:.5}:{s:1,u:.7,f:.12,w:.1})[st.season];if(st.tod==='dawn')sw*=1.6;
+ const nc=V.c.length,ns=n-nc,w=[];let tot=0;for(let i=0;i<n;i++){const x=V.c.includes(i)?.55/nc:sw*1.4/Math.max(1,ns);w.push(x);tot+=x}let r=Math.random()*tot;for(let i=0;i<n;i++){r-=w[i];if(r<=0)return i}return n-1}
 function playVoice(id,pos,o){
  o=o||{};const V=SONG.VOC[id];if(!V||!actx||actx.state!=='running'||(!soundOn&&!o.force))return false;
  if(pos&&voices>=4)return false;
- const vi=o.vi!=null?o.vi:(Math.random()*V.v.length|0),src=actx.createBufferSource();src.buffer=songBuf(id,vi);
- const g=actx.createGain();g.gain.value=o.gain||.8;
+ const vi=o.vi!=null?o.vi:pickVariant(id,V,o.alarm),src=actx.createBufferSource();src.buffer=songBuf(id,vi);
+ const g=actx.createGain();g.gain.value=(o.gain||.8)*(V.loud||1);
  if(pos){src.playbackRate.value=1+(Math.random()-.5)*.05;
   const d=pos.distanceTo(camera.position),lp=actx.createBiquadFilter(),pn=actx.createPanner();lp.type='lowpass';lp.frequency.value=Math.max(2500,18000-d*140);
   pn.panningModel='equalpower';pn.distanceModel='inverse';pn.refDistance=3*V.vol;pn.rolloffFactor=1.1;pn.maxDistance=500;setPannerPos(pn,pos);
@@ -2545,10 +2629,40 @@ function updListener(){if(!actx||!soundOn)return;const L=actx.listener,p=camera.
  try{if(L.positionX){L.positionX.value=p.x;L.positionY.value=p.y;L.positionZ.value=p.z;L.forwardX.value=_fw.x;L.forwardY.value=_fw.y;L.forwardZ.value=_fw.z;L.upX.value=0;L.upY.value=1;L.upZ.value=0}
  else{L.setPosition(p.x,p.y,p.z);L.setOrientation(_fw.x,_fw.y,_fw.z,0,1,0)}}catch(e){}}
 // how long until a bird sings again: songbirds sing most at dawn and in spring and summer
-function songGap(sp){const V=SONG.VOC[sp.id];if(!V)return 1e9;let g=V.g*(.6+Math.random()*.9);
- if(st.tod==='dawn')g*=.6;else if(st.tod==='dusk')g*=.85;
+// Average seconds between calls for one bird, scaled from real singing rates so the ranking holds
+// (a red-eyed vireo sings up to 85 songs a minute; pelicans, cormorants and vultures are nearly silent).
+const CALLG={revireo:2.5,henslow:3,marshwren:3.5,dickcissel:4,chimneyswift:4,pewee:5,cerulean:5,kirtland:5,yrwarbler:5,prothonotary:5,grasssparrow:5,bobolink:5,rwbb:5,
+ robin:5,cardinal:6,carwren:6,meadowlark:6,cactuswren:6,claythrush:6,woodthrush:7,tanager:7,titmouse:7,kiskadee:7,bellbird:7,piha:3,orangechin:7,redlored:7,laughing:7,leasttern:7,
+ oriole:8,chickadee:8,housefinch:8,bluebird:8,vermilion:8,herring:8,nighthawk:8,sawwhet:8,prairiechicken:8,
+ goldfinch:9,junco:9,wwcross:9,verdin:9,hoodedoriole:9,gquail:9,oyster:9,scarmacaw:9,glmacaw:9,
+ nuthatch:10,pinegros:10,borchick:10,canyonwren:10,oropendola:10,honeycreeper:10,rbwood:10,gila:10,clapperrail:10,cangoose:10,plover:10,skimmer:10,elfowl:10,sltrogon:10,
+ rthumm:10,costas:10,rtahum:10,sabrewing:10,keeltoucan:10,ytoucan:10,aracari:10,
+ bluejay:12,evegros:12,phainopepla:12,downy:12,redheaded:12,dove:12,sora:12,sanderling:12,sandhill:12,quetzal:12,
+ kingrail:14,upsand:14,redknot:14,motmot:14,tinamou:14,canjay:15,kingfisher:15,mallard:15,trumpeter:15,whooping:15,screech:15,ivorygull:15,
+ bbwood:16,pileated:18,woodduck:18,ghowl:18,osprey:18,roadrunner:18,turkey:20,barredowl:20,burrowowl:20,
+ kestrel:25,bittern:25,greatgray:30,loon:30,bcnh:30,sunbittern:30,baldeagle:30,harris:35,greenheron:35,
+ redtail:40,mskite:40,harpy:40,goldeneye:40,sheowl:40,coopers:45,
+ sprgrouse:60,harrier:60,snowyowl:60,hoodedmerg:60,gannet:60,puffin:60,razorbill:60,gbheron:70,gregret:80,
+ cormorant:300,pelican:600,condor:600,kingvulture:600,blackvulture:600};
+const WINTERSING=new Set(['cardinal','carwren','chickadee','titmouse','housefinch','junco']);
+// how much each kind of bird calls by season (1 = its normal rate, bigger = quieter)
+function callSeason(sp){const s=st.season,id=sp.id,L=sp.look;
+ if(st.hab==='R')return 1;                                   // tropical birds call all year
+ if(L==='song'||L==='finch'||L==='wren'){                     // songbirds: peak in spring, fade after breeding, mostly calls in fall and winter
+  if(WINTERSING.has(id))return {s:1,u:1.2,f:1.6,w:1.3}[s];
+  return {s:1,u:1.4,f:3,w:2.5}[s]}
+ if(L==='owl'){if(id==='ghowl')return {s:1,u:1.8,f:.8,w:.6}[s];if(id==='snowyowl'||id==='sheowl')return {s:1,u:1,f:2,w:2}[s];return {s:.8,u:1.5,f:1.2,w:.9}[s]}
+ if(L==='raptor'||L==='eagle')return {s:.7,u:1,f:2,w:2}[s];   // hawks are mostly silent away from the nest
+ if(L==='loon')return {s:1,u:1,f:3,w:5}[s];
+ if(id==='prairiechicken'||id==='sprgrouse')return {s:1,u:3,f:4,w:5}[s];
+ if(id==='turkey')return {s:.6,u:1.5,f:2,w:2}[s];
+ if(L==='woodp')return {s:.8,u:1.2,f:1.5,w:1.4}[s];
+ return 1}
+function songGap(sp){const V=SONG.VOC[sp.id];if(!V)return 1e9;if(sp.id==='piha')return st.tod==='night'?1e9:19.6+Math.random()*.8;let g=(CALLG[sp.id]||V.g)*(.6+Math.random()*.9);
+ if(sp.look!==undefined)g*=callSeason(sp);
+ if(st.tod==='dawn')g*=.45;else if(st.tod==='dusk')g*=.8;   // the dawn chorus: most birds sing far more at first light
  if(sp.act==='d'&&st.tod==='night')g*=5;if(sp.act==='n'&&st.tod==='day')g*=5;
- if((sp.beh==='song'||sp.beh==='finch'||sp.beh==='wren')&&(st.season==='f'||st.season==='w'))g*=1.7;g*={rain:2.5,storm:5,windy:1.6,snow:1.5,fog:.9}[wx.ty]||1;return g}
+ g*={rain:2.5,storm:5,windy:1.6,snow:1.5,fog:.9}[wx.ty]||1;return Math.max(1.5,g)}
 function singTick(b,dt,pos){if(b.singT==null)b.singT=.5+Math.random()*songGap(b.sp)*.6;b.singT-=dt;if(b.singT<=0){b.singT=songGap(b.sp);if(soundOn)playVoice(b.sp.id,pos);return true}return false}
 // render the songs for this habitat in the background so the first song doesn't stutter
 let warmQ=[];function warmSongs(){warmQ=[...SPEC.filter(inScene),...MAM.filter(m=>m.h.includes(st.hab))].filter(x=>SONG.VOC[x.id]).map(x=>x.id);(function next(){const id=warmQ.shift();if(!id)return;const V=SONG.VOC[id];for(let i=0;i<V.v.length;i++)songPCM(id,i);setTimeout(next,90)})()}
@@ -2567,7 +2681,7 @@ function identify(b){
 let lastFocus=null;
 function openModal(sp,isNew,isM){
  lastFocus=document.activeElement;const f=isM?st.mammals[sp.id]:st.found[sp.id];
- $('mnew').hidden=!isNew;$('mnew').textContent=isM?'New mammal!':'New species!';$('mname').textContent=sp.n;$('msci').textContent=sp.sci;$('mplay').hidden=!SONG.VOC[sp.id];$('mplay').dataset.id=sp.id;
+ $('mnew').hidden=!isNew;$('mnew').textContent=isM?'New mammal!':'New species!';$('mname').textContent=sp.n;$('msci').textContent=sp.sci;$('mplay').hidden=!SONG.VOC[sp.id];$('mplay').dataset.id=sp.id;$('mplay').dataset.i=0;mplayLabel();
  const mr=$('mrar');mr.className='rar r'+sp.r;mr.textContent=RAR[sp.r];$('mfact').textContent=sp.fact;
  const ar=sp.area&&areaDef(sp.h[0],sp.area),hab=ar?(st.disc&&st.disc[sp.area]?`${HABS[sp.h[0]].n}, only at ${ar.n}`:`${HABS[sp.h[0]].n}, only at a hidden place off the trail`):sp.h.split('').map(k=>HABS[k].n).join(', ');
  const rows=[['Habitats',hab],['Seasons',sp.se.length===4?'All year':sp.se.split('').map(k=>SEAS[k]).join(', ')],['Active',ACT[sp.act]],['Weather',wxNote(sp,isM)],['Times seen',String(f?f.n:0)]];
@@ -2579,7 +2693,9 @@ function openModal(sp,isNew,isM){
 }
 function closeModal(){$('modal').hidden=true;(lastFocus&&lastFocus.focus)?lastFocus.focus({preventScroll:true}):glc.focus({preventScroll:true})}
 $('mclose').onclick=closeModal;
-$('mplay').onclick=()=>{ensureAudio();const go=()=>playVoice($('mplay').dataset.id,null,{gain:1,force:true});if(actx&&actx.state!=='running')actx.resume().then(go);else go()};
+function mplayLabel(){const b=$('mplay'),V=SONG.VOC[b.dataset.id];if(!V)return;const n=V.v.length,i=+(b.dataset.i||0)%n,kind=V.c?(V.c.includes(i)?'call':'song'):'call';
+ b.lastChild.textContent=n>1?`Hear its ${kind} (${i+1} of ${n})`:'Hear its call'}
+$('mplay').onclick=()=>{ensureAudio();const b=$('mplay'),V=SONG.VOC[b.dataset.id],i=+(b.dataset.i||0)%(V?V.v.length:1);const go=()=>playVoice(b.dataset.id,null,{gain:1,force:true,vi:i});if(actx&&actx.state!=='running')actx.resume().then(go);else go();b.dataset.i=i+1;mplayLabel()};
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 let openPanel=null,panelFocus=null;
 function showPanel(id){if(openPanel)hidePanel(true);
@@ -2980,8 +3096,22 @@ function mFace(o,dx,dz){const l=Math.hypot(dx,dz);if(l<1e-4)return;o.dir.set(dx/
 function mFlee(o){if(o.st==='flee'||o.st==='sea'||o.m.beh==='air')return;if(o.tr){o.tr.occ=null;o.tr=null;o.M.root.quaternion.identity();o.M.pose.position.y=0;o.pos.y=hAt(o.pos.x,o.pos.z)}
  const dx=o.pos.x-player.x,dz=o.pos.z-player.z,l=Math.hypot(dx,dz)||1;o.tgt=new V3(o.pos.x+dx/l*40,0,o.pos.z+dz/l*40);o.st='flee'}
 function mCenter(o,out){out.copy(o.pos);if(o.st==='climb')return out;out.y+=o.swimming?o.M.Hh*.3:o.M.cy;return out}
+function updHerd(o,dt,walking){
+ const M=o.M,H=o.herd,dist=Math.hypot(o.pos.x-player.x,o.pos.z-player.z);o.it+=dt;
+ if(o.st==='herd'){
+  // rushing the herd, or getting very close, sets off a stampede
+  if(ptr.b!==o&&((walking&&!stealth()&&dist<18*scareK())||dist<(stealth()?4:7)*scareK())){let cx=0,cz=0;for(const h of H){cx+=h.pos.x;cz+=h.pos.z}cx/=H.length;cz/=H.length;
+   const dx=cx-player.x,dz=cz-player.z,l=Math.hypot(dx,dz)||1;for(const h of H)if(h.st==='herd'){h.st='flee';h.fx=dx/l;h.fz=dz/l;h.sp=8.5+Math.random()*2;if(ptr.b===h){ptr.b=null;ptr.mode=null}}
+   if(soundOn&&typeof playEvt==='function')playEvt('thunder',o.pos.clone());toast('The bison herd stampedes away!',true)}
+  else{const graze=Math.sin(T*.2+o.ph)>.3;if(!graze)o.pos.x+=o.v*dt;if(o.pos.x>75)o.pos.x=-75;mFace(o,1,0);
+   const g=graze?0:Math.sin(T*3+o.ph);if(M.legs)M.legs.forEach((L,j)=>{L.p.rotation.z=L.rel[0]+((j%2)?g:-g)*.35;L.k.rotation.z=L.rel[1]+Math.max(0,(j%2)?-g:g)*.4})}}
+ if(o.st==='flee'){o.pos.x+=o.fx*o.sp*dt;o.pos.z+=o.fz*o.sp*dt;mFace(o,o.fx,o.fz);const g=Math.sin(o.it*11+o.ph);
+  if(M.legs)M.legs.forEach((L,j)=>{L.p.rotation.z=L.rel[0]+((j<2)?g:-g)*.6;L.k.rotation.z=L.rel[1]+Math.max(0,(j<2)?-g:g)*.6});
+  if(dist>70||Math.abs(o.pos.x)>110||Math.abs(o.pos.z)>110){world.remove(M.root);return false}}
+ o.pos.y=hAt(o.pos.x,o.pos.z);M.root.position.copy(o.pos);return true}
 function updMammal(o,dt,walking){
  if(o.santa)return updSanta(o,dt);
+ if(o.herd)return updHerd(o,dt,walking);
  if(o.m.beh==='air')return updBat(o,dt);
  const m=o.m,M=o.M;o.it+=dt;let speed=0;
  if(o.st!=='flee'&&SONG.VOC[m.id])singTick(o,dt,o.pos);
@@ -3001,13 +3131,19 @@ function updMammal(o,dt,walking){
   M.root.position.copy(o.pos);return true}
  if(o.st==='roam'||o.st==='flee'){
   const d=o.tgt.clone().sub(o.pos);d.y=0;const l=d.length();
-  if(o.st==='flee'){speed=m.len>1.2?9:6;if(dist>45){world.remove(M.root);return false}}
+  if(o.st==='flee'){speed=m.len>1.2?9:6;o.ft=(o.ft||0)+dt;if(dist>45||o.ft>7&&!toScreen(o.pos.clone().setY(o.pos.y+.3)).vis||o.ft>16){if(o.tr)o.tr.occ=null;world.remove(M.root);return false}}
   else if(o.idle>0){o.idle-=dt;speed=0}
   else if(l<.3){o.idle=2+Math.random()*5;const p=mZone(o,true,4,26);if(p&&p.distanceTo(o.pos)<16)o.tgt=p;else{const a=Math.random()*6.283;o.tgt=new V3(o.pos.x+Math.cos(a)*4,0,o.pos.z+Math.sin(a)*4)}}
   else speed=m.beh==='water'?.7:m.len>1.2?1.1:m.len<.3?1.2:.9;
   if(speed>0){const nx=o.pos.x+d.x/l*speed*dt,nz2=o.pos.z+d.z/l*speed*dt,y=hAt(nx,nz2);
-   const ok=(o.st==='flee'?(m.beh==='water'||m.beh==='shore'?true:Z.ground(y)||!Z.water):m.beh==='water'?Z.swim(y):m.beh==='shore'?Z.shore(y):Z.ground(y))&&(!Z.walk||y<=-.05||Z.walk(nx,nz2));
-   if(ok){o.pos.x=nx;o.pos.z=nz2}else if(o.st==='flee'){o.tgt=new V3(o.pos.x-d.z,0,o.pos.z+d.x)}else{o.tgt=o.pos.clone();}
+   const can=(y,x,z)=>(o.st==='flee'?(m.beh==='water'||m.beh==='shore'||m.beh==='bank'?true:Z.ground(y)||!Z.water):m.beh==='water'?Z.swim(y):m.beh==='shore'?Z.shore(y):m.beh==='bank'?y>-.9:Z.ground(y))&&(!Z.walk||y<=-.05||Z.walk(x,z));
+   if(can(y,nx,nz2)){o.pos.x=nx;o.pos.z=nz2;o.stuck=0}
+   else{o.stuck=(o.stuck||0)+dt;
+    // blocked: look around for any direction it can go
+    let found=false;for(let k=0;k<8&&!found;k++){const a=Math.random()*6.283,tx=o.pos.x+Math.cos(a)*.6,tz=o.pos.z+Math.sin(a)*.6;if(can(hAt(tx,tz),tx,tz)){found=true;o.tgt=new V3(o.pos.x+Math.cos(a)*(o.st==='flee'?30:4),0,o.pos.z+Math.sin(a)*(o.st==='flee'?30:4))}}
+    if(!found&&o.st!=='flee')o.tgt=o.pos.clone();
+    // still stuck after a moment: it slips away out of sight
+    if(o.stuck>(o.st==='flee'?1.2:4)){if(o.tr)o.tr.occ=null;world.remove(M.root);if(ptr.b===o){ptr.b=null;ptr.mode=null}return false}}
    mFace(o,d.x,d.z)}
   else if(m.beh!=='water'&&Math.random()<dt*.3)mFace(o,player.x-o.pos.x+(Math.random()-.5)*8,player.z-o.pos.z+(Math.random()-.5)*8);
  }
@@ -3090,7 +3226,7 @@ function featherModel(sp,big,ty){
 }
 function placeFeather(sp,pos,ty){
  const big=sp.r===5,M=featherModel(sp,big,ty);M.position.copy(pos);M.rotation.y=Math.random()*6.28;world.add(M);
- const f={sp,ty,pos:pos.clone(),M,big,ph:Math.random()*9};feathers.push(f);
+ const f={sp,ty,pos:pos.clone(),M,big,ph:Math.random()*9,armed:Math.hypot(pos.x-player.x,pos.z-player.z)>2.5};feathers.push(f);
  while(feathers.length>5){const o=feathers.shift();world.remove(o.M)}
  return f;
 }
@@ -3113,7 +3249,7 @@ function spawnFeather(){
 }
 function dropFeather(b){
  if(Math.random()>.18||b.sp.r===5||b.z==='soar'||b.z==='swim')return;const miss=fMissing(b.sp);if(!miss.length)return;
- const x=b.pos.x+(Math.random()-.5)*.6,z=b.pos.z+(Math.random()-.5)*.6,y=hAt(x,z);if(!Z.ground(y))return;
+ const x=b.pos.x+(Math.random()-.5)*.6,z=b.pos.z+(Math.random()-.5)*.6,y=hAt(x,z);if(!Z.ground(y)||Math.hypot(x-player.x,z-player.z)<4)return;
  placeFeather(b.sp,new V3(x,y+.08,z),pick(miss));
 }
 function pickFeather(sx,sy){let best=null,bd=1e9;
@@ -3135,10 +3271,12 @@ function collect(f){
  else toast(`A mystery ${nm}! It's in your display case. Spot its bird to learn whose it is.`);
  save();renderGuide();if(openPanel&&openPanel.id==='pCase')renderCase();
 }
+let fLast={x:0,z:0};
 function updFeathers(dt){
+ const playerMoved=Math.hypot(player.x-fLast.x,player.z-fLast.z)>.0005;fLast={x:player.x,z:player.z};
  if(Z&&Z.ground){featherT-=dt;if(featherT<=0){featherT=(100+Math.random()*80)*(hasTool('finder')?.5:1);spawnFeather()}}
  for(const f of feathers){f.M.position.y=f.pos.y+Math.sin(T*2+f.ph)*.03;f.M.rotation.y+=dt*.3;const s=f.M.userData.spr;s.material.opacity=.7+.3*Math.sin(T*3+f.ph);
-  if(Math.hypot(f.pos.x-player.x,f.pos.z-player.z)<1.3){collect(f);break}}
+  const fd=Math.hypot(f.pos.x-player.x,f.pos.z-player.z);if(fd>2.5)f.armed=true;if(f.armed&&fd<1.3&&playerMoved){collect(f);break}}
 }
 // ---- display case drawing ----
 function drawFeather2D(c,ty,P,x,y,len,ang,ghost){
@@ -3317,7 +3455,8 @@ function newScene(announce){sitting=null;feeder=null;wx=wxAt(new Date());setTime
  build();
  player.x=0;player.z=5;player.yaw=0;player.pitch=.02;
  pat=.2;spawnT=.6;quietShown=false;
- for(let i=0;i<4;i++)spawn(true);
+ for(let i=0;i<2;i++)spawn(true);
+ if(st.hab==='R'&&!curArea())spawnPihas();
  whereUI();
  if(announce){const here=SPEC.filter(sp=>inScene(sp)&&ACTF[sp.act][st.tod]>=.2),got=here.filter(sp=>st.found[sp.id]).length;
   toast(here.length?`${here.length} species are active here now. You've logged ${got}.`:'Very few birds are active here right now.')}
@@ -3370,7 +3509,11 @@ const gear={};
 const logged=()=>Object.keys(st.found).length+Object.keys(st.mammals).length;
 const scareK=()=>(gear.ghillie?.5:gear.camo?.7:1)*(sitting&&hasTool('blind')?.6:1);
 const flushK=()=>gear.ghillie?.25:gear.camo?.5:1;
-const zoomFov=()=>gear.bino10?9:gear.bino8?12:16;
+const zoomMaxFov=()=>gear.bino10?9:gear.bino8?12:16;
+// the dial goes from a wide 2x view up to the full power of your binoculars
+const ZWIDE=31,zoomFov=()=>{const t=zoomMaxFov(),k=st.zl==null?1:st.zl;return ZWIDE*Math.pow(t/ZWIDE,k)};
+function zoomUI(){const k=st.zl==null?1:st.zl;$('zr').value=Math.round(k*100);const m=62/zoomFov();$('zmag').textContent=(m<3?m.toFixed(1):Math.round(m*2)/2).toString().replace(/\.0$/,'')+'×'}
+function setZl(k){st.zl=Math.max(0,Math.min(1,k));zoomUI();if(typeof save==='function')save()}
 const zoomID=()=>gear.bino10?2.2:gear.bino8?1.8:1.5;
 let sitting=null;
 const stealth=()=>crouch||!!sitting;
@@ -3430,7 +3573,14 @@ $('crouch').onclick=()=>setCrouch(!crouch);
 $('goBtn').onclick=()=>{const e=nearExit();if(e)goTo(st.hab,e.to)};
 $('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openTasks').onclick=()=>showPanel('pTasks');document.querySelector('.tr .cc').onclick=()=>showPanel('pGear');
 $('shopList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buy(b.dataset.buy);else if(b.dataset.put)putOut(b.dataset.put)};$('openCase').onclick=()=>showPanel('pCase');document.querySelector('.tr .fc').onclick=()=>showPanel('pCase');$('cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cf=b.dataset.k;renderCase();save()};$('openGuide').onclick=()=>showPanel('pGuide');$('openHab').onclick=()=>showPanel('pHab');$('openHelp').onclick=()=>showPanel('pHelp');
-const setZoom=v=>{zoom=v;$('bino').setAttribute('aria-pressed',zoom);stage.classList.toggle('zoomed',zoom)};
+let clkWas=null;
+const setZoom=v=>{zoom=v;$('bino').setAttribute('aria-pressed',zoom);stage.classList.toggle('zoomed',zoom);$('zdial').hidden=!zoom;
+ // the clock panel tucks away while you look through the binoculars
+ const w=$('where');if(zoom){clkWas=w.classList.contains('mini');w.classList.add('mini');w.setAttribute('aria-expanded',false);zoomUI()}else if(clkWas===false){w.classList.remove('mini');w.setAttribute('aria-expanded',true)}if(!zoom)clkWas=null;setTimeout(fitCheck,50)};
+$('zr').oninput=e=>setZl(e.target.value/100);$('zr').addEventListener('pointerup',e=>setTimeout(()=>e.target.blur(),0));
+$('zin').onclick=()=>setZl((st.zl==null?1:st.zl)+.1);$('zout').onclick=()=>setZl((st.zl==null?1:st.zl)-.1);
+for(const id of['zdial'])['pointerdown','touchstart','mousedown','wheel'].forEach(ev=>$(id).addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+$('gl').addEventListener('wheel',e=>{if(!zoom)return;e.preventDefault();setZl((st.zl==null?1:st.zl)-Math.sign(e.deltaY)*.06)},{passive:false});
 $('bino').onclick=()=>setZoom(!zoom);
 function setMini(v){const w=$('where');w.classList.toggle('mini',v);w.setAttribute('aria-expanded',!v);try{localStorage.setItem(KEY+'.clk',v?'1':'0')}catch(e){}setTimeout(fitCheck,50)}
 try{if(localStorage.getItem(KEY+'.clk')==='1')setMini(true)}catch(e){}
@@ -3450,6 +3600,7 @@ addEventListener('keydown',e=>{
  const map={arrowup:'f',w:'f',arrowdown:'b',s:'b',arrowleft:'l',a:'l',arrowright:'r',d:'r'};
  if(map[k]){keys[map[k]]=1;if(inGame)e.preventDefault()}
  if((k==='b'||k==='z')&&!e.repeat)setZoom(!zoom);
+ if(zoom&&(k==='+'||k==='='))setZl((st.zl==null?1:st.zl)+.1);if(zoom&&(k==='-'||k==='_'))setZl((st.zl==null?1:st.zl)-.1);
  if(k==='c'&&!e.repeat)setCrouch(!crouch);
  if(k==='e'&&!e.repeat)setSit(!sitting);
  if(k==='m'&&!e.repeat)setSound(!soundOn);
@@ -3864,10 +4015,10 @@ function makeAurora(){const out=[];for(let r=0;r<3;r++){const g=new THREE.PlaneG
   const M=new THREE.Mesh(g,m);M.position.set(r*30-30,78+r*9,-170-r*25);world.add(M);out.push({M,base:g.attributes.position.array.slice(),r})}return out}
 function tickAurora(A,dt){for(const a of A){const pos=a.M.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=a.base[i*3];pos.setZ(i,Math.sin(x*.03+T*.25+a.r)*14+Math.sin(x*.08-T*.4)*5);pos.setY(i,a.base[i*3+1]+Math.sin(x*.05+T*.3)*3)}pos.needsUpdate=true;
  a.M.material.opacity=Math.min(.75,a.M.material.opacity+dt*.05)*(.8+.2*Math.sin(T*.7+a.r))}}
-function makeBeam(){const B=Z.beam,top=B.y+22,g=new THREE.CylinderGeometry(.7,1.5,top-B.y,16,1,true);g.translate(0,(top-B.y)/2,0);
- const m=new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});const M=new THREE.Mesh(g,m);M.position.copy(B);M.rotation.z=.12;world.add(M);
+function makeBeam(){const B=Z.beam,top=B.y+20,g=new THREE.CylinderGeometry(.9,1.3,top-B.y,16,1,true);g.translate(0,(top-B.y)/2,0);
+ const m=new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});const M=new THREE.Mesh(g,m);M.position.copy(B);world.add(M);
  const n=60,pg=new THREE.BufferGeometry(),pp=new Float32Array(n*3);for(let i=0;i<n;i++)pp.set([B.x+(Math.random()-.5)*2,B.y+Math.random()*10,B.z+(Math.random()-.5)*2],i*3);pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
- const P=new THREE.Points(pg,new THREE.PointsMaterial({size:.08,color:0xfff4d8,transparent:true,opacity:.0,depthWrite:false}));world.add(P);
+ const P=new THREE.Points(pg,new THREE.PointsMaterial({size:.12,map:getGlow(),color:0xfff4d8,transparent:true,opacity:.0,depthWrite:false,blending:THREE.AdditiveBlending}));world.add(P);
  const pool=new THREE.Mesh(new THREE.CircleGeometry(1.6,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));pool.position.set(B.x+1.2,B.y+.03,B.z);world.add(pool);return{M,P,pool}}
 function makeMist(){const out=[];const y0=Z.deckY-7;for(let i=0;i<26;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:getGlow(),color:0xeef4f2,transparent:true,opacity:0,depthWrite:false,fog:false}));const a=Math.random()*6.283,d=8+Math.random()*60;
  sp.position.set(Math.cos(a)*d,y0+Math.random()*4,Math.sin(a)*d-10);sp.scale.set(30+Math.random()*20,10+Math.random()*6,1);world.add(sp);out.push({sp,v:.3+Math.random()*.4,o:.35+Math.random()*.3})}return out}
@@ -3914,10 +4065,12 @@ function specTick(dt){
   if(S.lek){for(const c of S.lek){c.t+=dt;const k=(c.t%4)/4,inf=k<.5?Math.sin(k*2*Math.PI):0;for(const sc of c.sacs)sc.scale.setScalar(c.M.r*(.08+.16*Math.max(0,inf)));c.M.B.position.y=Math.abs(Math.sin(c.t*14))*c.M.r*.06*(k>.6?1:0);if(k>.85&&Math.random()<dt*2)c.M.root.rotateY((Math.random()-.5)*1.5)}
    S.boomT-=dt;if(S.boomT<=0){S.boomT=1.6+Math.random()*2;if(soundOn)playVoice('prairiechicken',S.lek[Math.random()*S.lek.length|0].M.root.position.clone())}}break;
  case 'dogtown':
-  if(!S.herd&&(tod==='day'||tod==='dawn')){const bd=MAM.find(m=>m.id==='bison');if(bd){S.herd=[];const z0=-42+Math.random()*8;for(let i=0;i<7;i++){const M=buildMammal(bd,false);world.add(M.root);S.herd.push({M,x:-70-i*5-Math.random()*3,z:z0+(Math.random()-.5)*8,v:.7+Math.random()*.15,ph:Math.random()*9})}
+  if(!S.herd&&(tod==='day'||tod==='dawn')){const bd=MAM.find(m=>m.id==='bison');if(bd){S.herd=[];const z0=-42+Math.random()*8;
+    // each bison is a real animal you can identify, and the herd stampedes if you rush it
+    for(let i=0;i<7;i++){const M=buildMammal(bd,false);world.add(M.root);const x=-70-i*5-Math.random()*3,z=z0+(Math.random()-.5)*8;
+     const o={kind:'m',m:bd,sp:bd,st:'herd',herd:S.herd,obs:0,ph:Math.random()*9,it:0,idle:0,life:1e9,dir:new V3(1,0,0),pos:new V3(x,hAt(x,z),z),tgt:null,M,v:.7+Math.random()*.15};
+     mFace(o,1,0);M.root.position.copy(o.pos);S.herd.push(o);mams.push(o)}
    setTimeout(()=>toast('A herd of bison is grazing its way past the prairie dog town!',true),1500);setTimeout(()=>award('spec_bison',10),9000)}}
-  if(S.herd)for(const b of S.herd){const graze=Math.sin(T*.2+b.ph)>.3;if(!graze)b.x+=b.v*dt;if(b.x>75)b.x=-75;const y=hAt(b.x,b.z);b.M.root.position.set(b.x,y,b.z);b.M.root.rotation.y=0;
-   const g=graze?0:Math.sin(T*3+b.ph);if(b.M.legs)b.M.legs.forEach((L,j)=>{L.p.rotation.z=L.rel[0]+((j%2)?g:-g)*.35;L.k.rotation.z=L.rel[1]+Math.max(0,(j%2)?-g:g)*.4})}
   break;
  case 'cranes':
   if(!S.cranes&&(s==='f'||s==='s')&&tod==='dusk'){S.cranes=flyIn('sandhill',22,()=>{for(let k=0;k<40;k++){const x=(Math.random()-.5)*70,z=-12-Math.random()*30,y=hAt(x,z);if(y<-.08&&y>-.45)return new V3(x,y,z)}return null},'stand',5);S.callT=1;
@@ -3982,7 +4135,7 @@ function renderAreas(){
  const d=st.disc||{},cur=curArea();
  el.innerHTML=`<h3>Places in the ${/^(Atlantic|Sonoran)/.test(HABS[h].n)?HABS[h].n:HABS[h].n.toLowerCase()}</h3><ul>`+
   `<li><button class="chip" data-a="" aria-pressed="${!cur}">${MAIN_N[h]}</button>${!cur?'<span class="here">You are here</span>':''}</li>`+
-  list.map(a=>d[a.id]?`<li><button class="chip" data-a="${a.id}" aria-pressed="${cur===a.id}">${a.n}</button>${cur===a.id?'<span class="here">You are here</span>':''}</li>`:`<li><b>Undiscovered place</b><p class="clue">${a.clue}</p></li>`).join('')+'</ul>';
+  list.map(a=>d[a.id]?`<li><button class="chip" data-a="${a.id}" aria-pressed="${cur===a.id}">${a.n}</button>${cur===a.id?'<span class="here">You are here</span>':''}<p class="clue">${a.clue}</p></li>`:`<li><b>Undiscovered place</b><p class="clue">${a.clue}</p></li>`).join('')+'</ul>';
  el.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;hidePanel();goTo(h,b.dataset.a)}}
 let clueT=20;
 function clueTick(dt){
@@ -3991,7 +4144,7 @@ function clueTick(dt){
  for(const sp of Z.side){if(st.disc&&st.disc[sp.to])continue;const d=Math.hypot(sp.a[0]-player.x,sp.a[1]-player.z);if(d>28)continue;const a=areaDef(st.hab,sp.to);
   const dx=sp.b[0]-sp.a[0],dz=sp.b[1]-sp.a[1],l=Math.hypot(dx,dz);playVoice(a.call,new V3(sp.b[0]+dx/l*25,4,sp.b[1]+dz/l*25));break}}
 // ---------- persistence ----------
-function snap(){return{found:st.found,fset:st.fset,mammals:st.mammals,hab:st.hab,gf:st.gf,fday:st.fday,gseen:st.gseen,coins:st.coins||0,inv:st.inv||{},tools:st.tools||{},ch:st.ch||null,area:curArea(),disc:st.disc||{},ach:st.ach||{},ph:st.ph||null,camTip:st.camTip||0}}
+function snap(){return{found:st.found,fset:st.fset,mammals:st.mammals,hab:st.hab,gf:st.gf,fday:st.fday,gseen:st.gseen,coins:st.coins||0,inv:st.inv||{},tools:st.tools||{},ch:st.ch||null,area:curArea(),disc:st.disc||{},ach:st.ach||{},ph:st.ph||null,camTip:st.camTip||0,zl:st.zl==null?1:st.zl}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(snap()))}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>snap());
 function start(d){
@@ -4004,7 +4157,7 @@ function start(d){
   if(saved.mammals&&typeof saved.mammals==='object')for(const [k,v] of Object.entries(saved.mammals))if(MAM.some(m=>m.id===k)&&v&&v.n)st.mammals[k]=v;
   if(saved.gf==='all'||HABS[saved.gf])st.gf=saved.gf;
   if(typeof saved.gseen==='number')st.gseen=saved.gseen;
-  if(saved.ach&&typeof saved.ach==='object')st.ach=saved.ach;if(saved.ph&&typeof saved.ph==='object'&&saved.ph.sp)st.ph=saved.ph;if(saved.camTip)st.camTip=1;
+  if(saved.ach&&typeof saved.ach==='object')st.ach=saved.ach;if(saved.ph&&typeof saved.ph==='object'&&saved.ph.sp)st.ph=saved.ph;if(saved.camTip)st.camTip=1;if(typeof saved.zl==='number')st.zl=Math.max(0,Math.min(1,saved.zl));
   if(typeof saved.coins==='number'&&saved.coins>=0)st.coins=Math.floor(saved.coins);if(saved.inv&&typeof saved.inv==='object')st.inv=saved.inv;if(saved.tools&&typeof saved.tools==='object')st.tools=saved.tools;if(saved.ch&&typeof saved.ch==='object')st.ch=saved.ch;
   if(saved.fday&&typeof saved.fday==='object')for(const [k,v] of Object.entries(saved.fday))if(Array.isArray(v)&&v.length===2)st.fday[k]=[+v[0],+v[1]];
   if(saved.fset&&typeof saved.fset==='object'){for(const [k,v] of Object.entries(saved.fset))if(SPEC.some(s=>s.id===k)&&v>0)st.fset[k]=v&15}
