@@ -1147,7 +1147,12 @@ function build(){
     L.branch.push({p:[x,by,z],q:Q.clone().setFromUnitVectors(UP,d),s:[tr*.4,len,tr*.4],c:rnd()<.5?'#efeadf':'#cfc6b2'});const tip=new V3(x,by,z).addScaledVector(d,len);Z.perch.push({p:tip.clone(),occ:null})}
    if(!w){const cy=y+hh*.78,cr=hh*.34,base=s==='f'?pick(['#c09a3a','#a87a30','#b8a048']):s==='s'?'#9ccc65':'#4a8a3f';for(let k=0;k<14;k++){const a=rnd()*6.283,d=Math.sqrt(rnd())*cr,br=cr*(.3+rnd()*.22);L.blob.push({p:[x+Math.cos(a)*d,cy+(rnd()-.4)*cr*.7,z+Math.sin(a)*d],s:[br,br*.8,br],r:[rnd()*3,rnd()*3,0],c:vary(base,.07)});if(k<3)Z.perch.push({p:new V3(x+Math.cos(a)*d,cy+br*.7,z+Math.sin(a)*d),occ:null})}}
    Z.trunk.push({x,z,r:tr*.8,y0:y+hh*.18,y1:y+hh*.5})};
-  const cypress=(x,z,hh)=>{const y=hAt(x,z),tr=hh*.032;L.col.push({p:[x,y-.3,z],s:[tr*3.2,1.6,tr*3.2],c:'#7a5e48'});L.trunk.push({p:[x,y-.2,z],s:[tr,hh,tr],c:'#8a6a52'});
+  const cypress=(x,z,hh)=>{const y=hAt(x,z),tr=hh*.032,wy=Math.max(y,0);L.trunk.push({p:[x,y-.2,z],s:[tr,hh,tr],c:'#8a6a52'});
+   // buttressed base: the trunk swells as it nears the water, with ridged root flares fanning out into it
+   L.trunk.push({p:[x,y-.3,z],s:[tr*1.45,wy-y+1.9,tr*1.45],c:'#7e604a'});L.trunk.push({p:[x,y-.3,z],s:[tr*1.9,wy-y+.95,tr*1.9],c:'#77593f'});
+   {const nf=7+(rnd()*3|0),a0=rnd()*6.283;for(let i=0;i<nf;i++){const a=a0+i/nf*6.283+(rnd()-.5)*.35,rr=tr*(3.2+rnd()*1.4),top=wy+1.1+rnd()*.9,
+     b=new V3(x+Math.cos(a)*rr,y-.35,z+Math.sin(a)*rr),t=new V3(x+Math.cos(a)*tr*.6,top,z+Math.sin(a)*tr*.6),d=t.clone().sub(b),len=d.length();
+     L.branch.push({p:[b.x,b.y,b.z],q:Q.clone().setFromUnitVectors(UP,d.normalize()),s:[tr*(.55+rnd()*.25),len,tr*(.55+rnd()*.25)],c:vary('#77593f',.06)})}}
    const col=s==='f'?'#b8662a':s==='s'?'#8ab85a':'#5a7a3a';
    for(let i=0;i<5;i++){const a=rnd()*6.283,by=y+hh*(.62+i*.07),len=hh*(.22+rnd()*.1),d=new V3(Math.cos(a),.12+rnd()*.15,Math.sin(a)).normalize();L.branch.push({p:[x,by,z],q:Q.clone().setFromUnitVectors(UP,d),s:[tr*.35,len,tr*.35],c:'#7a5e48'});
     const tip=new V3(x,by,z).addScaledVector(d,len);Z.perch.push({p:tip.clone().add(new V3(0,.1,0)),occ:null});
@@ -1464,16 +1469,52 @@ function build(){
   for(const [x,,z] of spots(N(n),3,55,land)){const c=pick(pal),k=2+(rnd()*4|0);for(let i=0;i<k;i++){const mx=x+(rnd()-.5)*.6,mz=z+(rnd()-.5)*.6,y=meshH(mx,mz),hh=.05+rnd()*.09,r=.04+rnd()*.06;
    L.dcol.push({p:[mx,y-.02,mz],s:[r*.32,hh+.02,r*.32],c:'#efe8da'});L.dcap.push({p:[mx,y+hh-.01,mz],s:[r,r*.65,r],c:vary(c,.06)})}}};
  const ferns=(n,col)=>{if(w)return;for(const [x,,z] of spots(N(n),2,60,land)){const wd=.9+rnd()*.6,hh=.45+rnd()*.4;L.gFern.push({p:[x,meshH(x,z)-.03,z],s:[wd,hh,wd],r:[0,rnd()*6.28,0],c:vary(col,.08)})}};
- const deckBuild=d=>{const dx=d.b[0]-d.a[0],dz=d.b[1]-d.a[1],len=Math.hypot(dx,dz),yaw=Math.atan2(-dx,-dz),n=Math.ceil(len/.27),pc='#6f5a44';
-  for(let i=0;i<n;i++){const t=(i+.5)/n;put(L.dbox,d.a[0]+dx*t,d.y-.05,d.a[1]+dz*t,yaw,0,0,0,d.w,.05,.24,vary(snowy?'#d8dde2':'#8f7a5e',.05))}
+ // where two boardwalk sections meet at an angle, railings are mitered: the inside rails stop where they meet,
+ // the outside rails run on until they meet, and the corner posts sit at those meeting points
+ const sideN=(d,sx)=>{const dx=d.b[0]-d.a[0],dz=d.b[1]-d.a[1],yaw=Math.atan2(-dx,-dz);return[sx*Math.cos(yaw)*d.w/2,-sx*Math.sin(yaw)*d.w/2]};
+ for(const d of Z.decks){d.ext={a:{'-1':0,'1':0},b:{'-1':0,'1':0}};d.trim={a:0,b:0}}
+ const deckFills=[];
+ const nAt=pt=>Z.decks.reduce((k,d)=>k+(Math.hypot(d.a[0]-pt[0],d.a[1]-pt[1])<.05)+(Math.hypot(d.b[0]-pt[0],d.b[1]-pt[1])<.05),0);
+ for(const d1 of Z.decks)for(const d2 of Z.decks){if(d1===d2||Math.hypot(d1.b[0]-d2.a[0],d1.b[1]-d2.a[1])>.05||Math.abs(d1.w-d2.w)>.05||!d1.rail||!d2.rail||nAt(d1.b)>2)continue;
+  const l1=Math.hypot(d1.b[0]-d1.a[0],d1.b[1]-d1.a[1]),l2=Math.hypot(d2.b[0]-d2.a[0],d2.b[1]-d2.a[1]),u1=[(d1.b[0]-d1.a[0])/l1,(d1.b[1]-d1.a[1])/l1],u2=[(d2.b[0]-d2.a[0])/l2,(d2.b[1]-d2.a[1])/l2];
+  const det=u1[0]*-u2[1]-(-u2[0])*u1[1];if(Math.abs(det)<.02)continue;
+  for(const sx of[-1,1]){const o1=sideN(d1,sx),o2=sideN(d2,sx),rx=o2[0]-o1[0],rz=o2[1]-o1[1];
+   const t=(rx*-u2[1]-(-u2[0])*rz)/det,sp=(u1[0]*rz-u1[1]*rx)/det,lim=d1.w*1.6;
+   d1.ext.b[sx]=Math.max(-lim,Math.min(lim,t));d2.ext.a[sx]=Math.max(-lim,Math.min(lim,-sp))}
+  {const c=Math.max(-.95,Math.min(1,u1[0]*u2[0]+u1[1]*u2[1])),m=d1.w/2*Math.sqrt((1-c)/(1+c)),J=d1.b,sin=d1.ext.b['1']<0?1:-1,sout=-sin;
+   const ni1=sideN(d1,sin),no1=sideN(d1,sout),no2=sideN(d2,sout);d1.trim.b=m;d2.trim.a=m;
+   const I=[J[0]+ni1[0]-u1[0]*m,J[1]+ni1[1]-u1[1]*m],O1=[J[0]+no1[0]-u1[0]*m,J[1]+no1[1]-u1[1]*m],M=[J[0]+no1[0]+u1[0]*m,J[1]+no1[1]+u1[1]*m],O2=[J[0]+no2[0]+u2[0]*m,J[1]+no2[1]+u2[1]*m];
+   deckFills.push({pts:[I,O1,M,O2],y:d1.y})}}
+ // a narrow walkway meeting a wider platform: its rails stop at the platform's edge, and short rails close the platform edge on each side
+ const edgeRails=[];
+ for(const d1 of Z.decks)for(const d2 of Z.decks){if(d1===d2||!d1.rail||!d2.rail||Math.abs(d1.w-d2.w)<=.05)continue;
+  const ends=[[d1,'b',d2,'a'],[d2,'b',d1,'a']];
+  for(const [n,ne,wd,we] of ends){if(n.w>=wd.w||Math.hypot(n[ne][0]-wd[we][0],n[ne][1]-wd[we][1])>.05||nAt(wd[we])>2)continue;
+   const J=wd[we],ln=Math.hypot(n.b[0]-n.a[0],n.b[1]-n.a[1]),u1=[(n.b[0]-n.a[0])/ln*(ne==='b'?1:-1),(n.b[1]-n.a[1])/ln*(ne==='b'?1:-1)],lw=Math.hypot(wd.b[0]-wd.a[0],wd.b[1]-wd.a[1]),u2=[(wd.b[0]-wd.a[0])/lw*(we==='a'?1:-1),(wd.b[1]-wd.a[1])/lw*(we==='a'?1:-1)];
+   const dot=u1[0]*u2[0]+u1[1]*u2[1];if(Math.abs(dot)<.15)continue;const hits=[];
+   for(const sx of[-1,1]){const o1=sideN(n,sx),t=-(o1[0]*u2[0]+o1[1]*u2[1])/dot;n.ext[ne][sx]=Math.min(0,t);hits.push([J[0]+o1[0]+u1[0]*Math.min(0,t),J[1]+o1[1]+u1[1]*Math.min(0,t)])}
+   {const m2=Math.max(-n.ext[ne]['-1'],-n.ext[ne]['1']);n.trim[ne]=m2;const oA=sideN(n,-1),oB=sideN(n,1),C1=[J[0]+oA[0]-u1[0]*m2,J[1]+oA[1]-u1[1]*m2],C2=[J[0]+oB[0]-u1[0]*m2,J[1]+oB[1]-u1[1]*m2];
+    deckFills.push({pts:[C1,hits[0],hits[1],C2],y:n.y})}
+   for(const sx of[-1,1]){const c=sideN(wd,sx),cx=J[0]+c[0],cz=J[1]+c[1];let best=hits[0];if(Math.hypot(hits[1][0]-cx,hits[1][1]-cz)<Math.hypot(best[0]-cx,best[1]-cz))best=hits[1];
+    if(Math.hypot(best[0]-cx,best[1]-cz)>.15)edgeRails.push({x0:cx,z0:cz,x1:best[0],z1:best[1],y:wd.y})}}}
+ const deckBuild=d=>{const dx=d.b[0]-d.a[0],dz=d.b[1]-d.a[1],len=Math.hypot(dx,dz),yaw=Math.atan2(-dx,-dz),n=Math.ceil(len/.27),pc='#6f5a44',ux=dx/len,uz=dz/len,E=d.ext||{a:{'-1':0,'1':0},b:{'-1':0,'1':0}};
+  {const T0=(d.trim?d.trim.a:0),T1=len-(d.trim?d.trim.b:0),nn=Math.max(1,Math.round((T1-T0)/.27));for(let i=0;i<nn;i++){const k=T0+(T1-T0)*(i+.5)/nn;put(L.dbox,d.a[0]+ux*k,d.y-.05,d.a[1]+uz*k,yaw,0,0,0,d.w,.05,(T1-T0)/nn-.03,vary(snowy?'#d8dde2':'#8f7a5e',.05))}}
   for(const sx of[-1,1])put(L.dbox,d.a[0]+dx/2,d.y-.2,d.a[1]+dz/2,yaw,sx*(d.w/2-.08),0,0,.08,.15,len,pc);
-  const np=Math.max(2,Math.round(len/2.2)+1);
-  for(let i=0;i<np;i++){const t=i/(np-1),px=d.a[0]+dx*t,pz=d.a[1]+dz*t;
-   for(const sx of[-1,1]){const v=wpt(px,0,pz,yaw,sx*d.w/2,0,0),gy=d.hang?d.y-.35:Math.min(hAt(v.x,v.z),d.y)-.6,top=d.y+(d.rail?1:.05);
-    put(L.dbox,v.x,gy,v.z,yaw,0,0,0,.1,top-gy,.1,pc);if(d.rail)perch(new V3(v.x,top+.02,v.z))}}
-  if(d.rail)for(const sx of[-1,1])for(const ry of(d.hang?[.45,.95,1.15]:[.5,.95]))put(L.dbox,d.a[0]+dx/2,d.y+ry,d.a[1]+dz/2,yaw,sx*d.w/2,0,0,d.hang?.035:.06,d.hang?.035:.07,len,d.hang?'#5a4a36':pc);
+  for(const sx of[-1,1]){const s0=-E.a[sx],s1=len+E.b[sx],L2=s1-s0,np=Math.max(2,Math.round(L2/2.2)+1);
+   for(let i=0;i<np;i++){const k=s0+L2*i/(np-1),px=d.a[0]+ux*k,pz=d.a[1]+uz*k;
+    const v=wpt(px,0,pz,yaw,sx*d.w/2,0,0),gy=d.hang?d.y-.35:Math.min(hAt(v.x,v.z),d.y)-.6,top=d.y+(d.rail?1:.05);
+    put(L.dbox,v.x,gy,v.z,yaw,0,0,0,.1,top-gy,.1,pc);if(d.rail)perch(new V3(v.x,top+.02,v.z))}
+   if(d.rail){const m=(s0+s1)/2;for(const ry of(d.hang?[.45,.95,1.15]:[.5,.95]))put(L.dbox,d.a[0]+ux*m,d.y+ry,d.a[1]+uz*m,yaw,sx*d.w/2,0,0,d.hang?.035:.06,d.hang?.035:.07,L2,d.hang?'#5a4a36':pc)}}
   if(d.rail&&d.end)for(const ry of[.5,.95])put(L.dbox,d.b[0],d.y+ry,d.b[1],yaw,0,0,0,d.w,.07,.06,pc)};
  for(const d of Z.decks)deckBuild(d);
+ if(deckFills.length){const P=[],C=[],col=new THREE.Color();
+  for(const f of deckFills){col.set(snowy?'#d8dde2':'#8f7a5e');const q=f.pts,y=f.y;
+   for(const [a,b,c] of [[0,1,2],[0,2,3]]){for(const k of[a,c,b]){P.push(q[k][0],y-.002,q[k][1]);C.push(col.r,col.g,col.b)}}}
+  const g=own(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeVertexNormals();
+  const m=new THREE.Mesh(g,own(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide})));m.receiveShadow=true;world.add(m)}
+ for(const r of edgeRails){const dx=r.x1-r.x0,dz=r.z1-r.z0,L2=Math.hypot(dx,dz),yaw=Math.atan2(-dx,-dz),pc='#6f5a44';
+  for(const ry of[.5,.95])put(L.dbox,(r.x0+r.x1)/2,r.y+ry,(r.z0+r.z1)/2,yaw,0,0,0,.06,.07,L2,pc);
+  const gy=Math.min(hAt(r.x1,r.z1),r.y)-.6;put(L.dbox,r.x1,gy,r.z1,yaw,0,0,0,.1,r.y+1-gy,.1,pc)}
 
  if(h==='Y'&&!A){
   bench(5.5,3.5,Math.atan2(5.5,8.5));
@@ -1558,7 +1599,7 @@ function build(){
    bench(4.5,1.6,0);
    for(const [x,,z] of spots(6,14,45,(y,x,z)=>z>6)){const y=meshH(x,z);put(L.dbarrel,x,y+.62,z,rnd()*3,0,0,0,.75,.65,.75,w?'#d8d4cc':'#c8a860',Math.PI/2)}},
   cypress(){
-   bench(4,-37,0,.6);
+   bench(4,-39.4,0,.6);
    if(Z.cypBase)for(const b of Z.cypBase)for(let k=0;k<5;k++){const a=rnd()*6.283,d=1.2+rnd()*2,x=b.x+Math.cos(a)*d,z=b.z+Math.sin(a)*d,y=Math.min(meshH(x,z),0);L.dcone.push({p:[x,y+.15,z],s:[.09,.45+rnd()*.25,.09],c:vary('#7a5e48',.08)})}
    if(!w)for(const [x,,z] of spots(N(160),0,60,y=>y<-.35,true))L.dflat.push({p:[x,.015,z],r:[0,rnd()*6,0],s:[.25+rnd()*.3,.01,.2+rnd()*.3],c:vary('#6a9a3a',.08)});
    for(const [x,,z] of spots(4,4,30,(y,x,z)=>y>.3))log(x,z,2.2+rnd()*2,.16,'#6e5a48',w)},
@@ -1798,14 +1839,15 @@ const WXW={s:{clear:3,partly:3,overcast:2,fog:1,rain:2.5,storm:1,windy:1.5},u:{c
  f:{clear:3,partly:3,overcast:2,fog:1.5,rain:2,storm:.4,windy:2},w:{clear:2.5,partly:2,overcast:3,fog:1,rain:3,storm:.5,windy:2}};
 function wrnd(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const wxCache={};
-function wxDay(dn){if(wxCache[dn])return wxCache[dn];const r=wrnd(dn*977+13),s='sufw'[((dn%4)+4)%4],W=WXW[s],segs=[];let t=0,prev=null;
- const lens=[];let sum=0;while(sum<24){const l=2+2*r();lens.push(l);sum+=l}
+// each habitat has its own weather schedule, changing every hour and a half to three hours
+function wxDay(dn,h){h=h||'Y';const key=dn+h;if(wxCache[key])return wxCache[key];const r=wrnd(dn*977+13+(' YFBPMCDR'.indexOf(h))*7919),s=cycle(new Date((dn*24+12)*36e5+new Date().getTimezoneOffset()*6e4)).s,W=WXW[s],segs=[];let t=0,prev=null;
+ const lens=[];let sum=0;while(sum<24){const l=1.5+1.5*r();lens.push(l);sum+=l}
  if(sum-24>lens[lens.length-1]/2&&lens.length>1){sum-=lens.pop()}const k=24/sum;
  for(const l0 of lens){const len=l0*k;let tot=0;const ws={};for(const ty in W){ws[ty]=ty===prev?0:W[ty]*(prev&&WXNB[prev].includes(ty)?1.6:1);tot+=ws[ty]}
   let q=r()*tot,ty='clear';for(const x in ws){q-=ws[x];if(q<=0){ty=x;break}}
   segs.push({a:t,b:Math.min(24,t+len),ty,r2:r()});prev=ty;t+=len}
  segs[segs.length-1].b=24;
- return wxCache[dn]={s,segs}}
+ return wxCache[key]={s,segs}}
 const WXNB={clear:['partly','windy'],partly:['clear','overcast'],overcast:['rain','partly','fog'],fog:['overcast','partly'],rain:['overcast','storm'],storm:['rain','overcast'],windy:['clear','partly']};
 // what that weather means in a particular habitat
 function wxLocal(seg,s,h){let t=seg.ty;
@@ -1814,9 +1856,9 @@ function wxLocal(seg,s,h){let t=seg.ty;
  if(t==='partly'&&(h==='C'||h==='M')&&seg.r2<.3)t='fog';
  if(h==='R'){t=seg.ty;if(t==='snow')t='rain';else if(t==='windy')t='partly';else if(t==='clear'&&seg.r2<.5)t='partly';if(t==='partly'&&seg.r2>.72)t='rain';else if(t==='partly'&&seg.r2<.22)t='fog'}
  return t}
-function wxAt(d){const lh=d.getTime()/36e5-d.getTimezoneOffset()/60,dn=Math.floor(lh/24),hr=lh-dn*24,day=wxDay(dn);
+function wxAt(d){const lh=d.getTime()/36e5-d.getTimezoneOffset()/60,dn=Math.floor(lh/24),hr=lh-dn*24,day=wxDay(dn,st.hab);
  let i=day.segs.findIndex(g=>hr>=g.a&&hr<g.b);if(i<0)i=day.segs.length-1;const g=day.segs[i];
- let ng,ns;if(i+1<day.segs.length){ng=day.segs[i+1];ns=day.s}else{const nd=wxDay(dn+1);ng=nd.segs[0];ns=nd.s}
+ let ng,ns;if(i+1<day.segs.length){ng=day.segs[i+1];ns=day.s}else{const nd=wxDay(dn+1,st.hab);ng=nd.segs[0];ns=nd.s}
  return{ty:wxLocal(g,day.s,st.hab),next:wxLocal(ng,ns,st.hab),end:new Date(d.getTime()+(g.b-hr)*36e5)}}
 let wx={ty:'clear',next:'clear',end:new Date()};
 const wxK=()=>WXT[wx.ty];
@@ -2029,7 +2071,7 @@ const AREA_INIT={
  canopy(){const y=hAt(0,5)+21;Z.deckY=y;Z.soarUp=26;
   Z.decks.push({a:[0,13],b:[0,-2],w:2,y,rail:1,hang:1},{a:[0,-2],b:[-12,-12],w:1.6,y,rail:1,hang:1},{a:[-12,-12],b:[-4,-26],w:1.6,y,rail:1,hang:1},{a:[-4,-26],b:[12,-20],w:1.6,y,rail:1,hang:1},{a:[12,-20],b:[0,-2],w:1.6,y,rail:1,hang:1},{a:[-4,-26],b:[-4,-31],w:4,y,rail:1,end:1,hang:1});
   Z.walk=(x,z)=>Z.decks.some(d=>segD(x,z,d)<d.w/2-.2)},
- cypress(){Z.decks.push({a:[0,2],b:[0,-12],w:1.7,y:.6,rail:1},{a:[0,-12],b:[-9,-24],w:1.7,y:.6,rail:1},{a:[-9,-24],b:[4,-32],w:1.7,y:.6,rail:1},{a:[4,-32],b:[4,-38],w:3.8,y:.6,rail:1,end:1})},
+ cypress(){Z.decks.push({a:[0,2],b:[0,-12],w:1.7,y:.6,rail:1},{a:[0,-12],b:[-9,-24],w:1.7,y:.6,rail:1},{a:[-9,-24],b:[4,-32],w:1.7,y:.6,rail:1},{a:[4,-32],b:[4,-34.5],w:1.7,y:.6,rail:1},{a:[4,-34.5],b:[4,-40.5],w:3.8,y:.6,rail:1,end:1})},
  creek(){const z0=creekZ(6);Z.decks.push({a:[6,z0+4.4],b:[6,z0-4.4],w:1.6,y:.95,rail:1})},
  lake(){const z0=lakeE(6);Z.decks.push({a:[6,z0+2.5],b:[6,z0-7],w:1.5,y:.75,rail:0},{a:[6,z0-7],b:[6,z0-9.5],w:3,y:.75,rail:0})},
  bog(){Z.decks.push({a:[0,2],b:[2,-12],w:1.4,y:.82,rail:0},{a:[2,-12],b:[-2,-30],w:1.4,y:.82,rail:0},{a:[-2,-30],b:[-2,-34],w:3,y:.82,rail:0})}
@@ -2297,7 +2339,32 @@ const VOC={
  yrwarbler:{g:6,vol:.9,v:[()=>seq(0,14,i=>.075+i*.002,(i,t)=>W(t,.05,[4200+(i<7?0:-600)+(i%2)*500,3800+(i<7?0:-600)],{h:[.1]})),()=>[W(0,.05,[4600,2600],{h:[.2]})]],c:[1]},
  bbwood:{g:11,vol:1.2,v:[()=>[R(0,.045,[1000],{F:[[3000,1300,1],[1800,600,.5]],n:.25})],()=>drum(24,.064,1100)]},
  greatgray:{g:12,vol:2,v:[()=>seq(0,10,.52,(i,t)=>W(t,.3,[180-i*3,170-i*3],{h:[.4,.2],at:.08,rl:.12}))]},
- loon:{g:14,vol:3,v:[()=>[W(0,2.4,[620,640,1000,1020,980,900],{h:[.35,.15,.05],v:[5,.01],at:.2,rl:.4})],()=>[W(0,1.6,[1000,1050,980],{h:[.3,.1],am:[9,.9],at:.05})]]},
+ loon:{g:14,vol:3,v:[
+  // the wail, measured from a real recording (xeno-canto XC1054224): a faint lead-in, a low note rising slowly,
+  // an abrupt leap to a long steady high note, a drop back down, and a soft echo off the lake
+  ()=>[W(0,.32,[650,940],{h:[.08],a:.2,at:.1,rl:.05}),W(.35,.46,[646,660,675,690,711],{h:[.12,.03],at:.06,rl:.015}),
+   W(.81,1.05,[894,894,894,890,883,872],{h:[.05,.02],v:[5,.004],at:.012,rl:.015}),W(1.86,.36,[668,664,656,646],{h:[.07,.02],at:.012,rl:.25}),
+   W(2.25,1.0,[894,890,880],{h:[.05],a:.14,at:.12,rl:.45})],
+  // the tremolo "laugh", measured from a real recording (xeno-canto XC134512): four bursts, each a quick rising onset
+  // then pulses about 10.5 per second whose pitch arches about 1050-1200 Hz
+  ()=>{const out=[],o={h:[.35,.2,.1],at:.012,rl:.018};[[0,5,0],[.96,7,10],[2.17,7,0],[3.37,7,-25]].forEach(([t0,n,df])=>{
+    out.push(W(t0,.08,[700,980,1100],Object.assign({a:.8},o)));
+    for(let i=0;i<n;i++){const t=t0+.09+i*.095,lo=1050+df,hi=1185+df;out.push(W(t,.08,[lo,hi,hi-15,lo],Object.assign({a:i===n-1?.75:1},o)))}});return out},
+  // the male's yodel, measured from a real recording (xeno-canto XC138264): a long rising intro with two leaps,
+  // then "yo-DEL" phrases that scoop up to a high note, alternating short ones that fall away and long ones that echo
+  ()=>{const out=[],h={h:[.35,.12]},S=(t0,t1,f,a,x)=>out.push(W(t0,t1-t0,f,Object.assign({a:a==null?1:a,at:.008,rl:.008},h,x||{})));
+   S(0,.79,[560,575,590,605,620,640,690,770,800],.9,{at:.35});S(.79,1.57,[1055,1077,1098,1120,1141,1163,1206]);S(1.57,1.84,[1700,1744,1787,1809,1787]);S(1.86,2.1,[1800,1795],.15,{rl:.15});
+   const P=[[2.10,[1034,1098],2.15,[1701,1766,1787,1744,1680],2.40,'fall',[1270,1034,904],2.51,[603,560,646],2.62],
+            [2.63,[1034],2.66,[1658,1723,1701,1701,1723,1766,1744],3.15,'echo',[1766],3.40],
+            [3.44,[1012,1055],3.48,[1658,1744,1766,1723,1615],3.76,'fall',[1270,1034,883],3.88,[560,538,646],4.0],
+            [4.0,[991,1034],4.04,[1637,1680,1658,1637,1680,1723,1744,1637],4.49,'echo',[1723],4.74],
+            [4.78,[1034,1077],4.82,[1680,1766,1787,1744,1680],5.11,'fall',[1335,1034,904],5.25,[603,581,668],5.36],
+            [5.36,[1055,1077],5.40,[1680,1723,1701,1680,1701,1744,1723],5.85,'echo',[1744],6.10],
+            [6.16,[1012,1034],6.20,[1637,1701,1723,1680,1593],6.50,'fall',[1378,991,883],6.63,[560,517,646],6.75],
+            [6.75,[991,1034],6.79,[1443,1443,1464,1486,1443],7.16,'echo',[1486],7.45]];
+   for(const p of P){S(p[0],p[2],p[1]);S(p[2],p[4],p[3]);
+    if(p[5]==='fall'){S(p[4],p[7],p[6]);S(p[7],p[9],p[8],.35)}else S(p[4]+.01,p[7],[p[6][0],p[6][0]-10],.15,{rl:.15})}
+   S(3.41,3.44,[1249,1314],.3);S(4.74,4.78,[624,668],.3);S(6.12,6.16,[1184,1314],.3);return out}]},
  pinegros:{g:8,vol:1.1,v:[()=>[W(0,.15,[2900,3300],{h:[.15]}),W(.22,.15,[2900,3300],{h:[.15]}),W(.45,.25,[3300,2600],{h:[.15]})],()=>warble(31,14,2400,4200,{d0:.07,h:.2})]},
  sawwhet:{g:9,vol:1.4,v:[()=>seq(0,10,.45,(i,t)=>W(t,.13,[1150,1120],{h:[.1],at:.02})),()=>[R(0,.35,[2100,1750],{F:VQ.hoarse,n:.65})]]},
  rwbb:{g:6,vol:1.4,v:[()=>[W(0,.08,[1800,2800],{h:[.4,.2]}),W(.12,.1,[3000,2200],{h:[.3]}),R(.28,.75,[1800,1850,1700],{F:[[3600,900,1],[5400,1200,.6],[2200,600,.4]],am:[55,.75],n:.45})],()=>seq(0,2,.5,(i,t)=>R(t,.06,[3400,2000],{F:VQ.hoarse,n:.45}))],c:[1]},
