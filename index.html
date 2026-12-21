@@ -124,7 +124,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .tl .sun{display:flex;flex-wrap:wrap;gap:2px 10px;color:#d6e3dc;font-size:13px;margin-top:3px}
 .tl .wxl{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:13px}.tl .wxl b{font-size:14px}.tl .wxl span{color:#d6e3dc;margin-left:auto;text-align:right}.tl .wxl svg{flex:none;color:#ffe2a0}
 .flash{position:absolute;inset:0;background:#eef3ff;opacity:0;pointer-events:none;border-radius:inherit}
-.gobtn:disabled{opacity:.75;cursor:default}#boatBtn{top:auto;bottom:76px}.gobtn{position:absolute;left:50%;top:58%;transform:translateX(-50%);font:700 17px "Atkinson Hyperlegible",Verdana,sans-serif;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--acc);color:#1a1a1a;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap}
+.gobtn:disabled{opacity:.75;cursor:default}#rotate{position:fixed;inset:0;z-index:9999;background:#163a2e;color:#f3efe2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;font:400 17px "Atkinson Hyperlegible",Verdana,sans-serif}#rotate[hidden]{display:none}#rotate b{font-size:22px}#boatBtn{top:auto;bottom:76px}#campBtn{top:auto;bottom:76px}.gobtn{position:absolute;left:50%;top:58%;transform:translateX(-50%);font:700 17px "Atkinson Hyperlegible",Verdana,sans-serif;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--acc);color:#1a1a1a;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap}
 .gobtn[hidden]{display:none}
 .areas{margin-top:14px}.areas h3{margin:0 0 6px;font-size:17px}.areas ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.areas li{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.areas li button{margin:0}.areas .clue{font-size:14px;color:var(--mute);margin:4px 0 0}.areas .here{font-size:13px;color:var(--mute);margin-left:6px}
 .camb{position:absolute;top:102px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(8,18,14,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -245,6 +245,7 @@ dt{color:var(--mute)}dd{margin:0}
       <button class="bino sit" id="sit" aria-pressed="false" hidden>Sit</button>
       <button class="gobtn" id="goBtn" hidden>Follow the path</button>
       <button class="gobtn" id="boatBtn" hidden>Board the swan boat</button>
+      <button class="gobtn" id="campBtn" hidden>Light the fire</button>
       <div class="flash" id="flash" aria-hidden="true"></div>
       <button class="camb" id="camBtn" aria-pressed="false" aria-label="Camera" title="Camera (P)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       <div class="camui" id="camui" hidden>
@@ -1229,11 +1230,14 @@ function build(){
     const shore=(x,z)=>z-lakeE(x);
     for(const [x,,z] of spots(130,5,90,(y,x,z)=>shore(x,z)>3&&y>.5))pine(x,z,6+rnd()*10);
     for(const [x,,z] of spots(20,6,60,(y,x,z)=>shore(x,z)>3&&y>.5)){const hh=7+rnd()*4;if(w)bareTree(x,z,hh,'#e8e4dc');else{const y=hAt(x,z);L.trunk.push({p:[x,y-.2,z],s:[hh*.03,hh*.7,hh*.03],c:'#ece8e0'});const col=s==='f'?'#e8c030':s==='s'?'#a8d070':'#5a9a44';for(let k=0;k<8;k++){const a=rnd()*6.283,d=Math.sqrt(rnd())*hh*.2,br=hh*(.08+rnd()*.05);L.blob.push({p:[x+Math.cos(a)*d,y+hh*(.6+rnd()*.25),z+Math.sin(a)*d],s:[br,br*1.3,br],c:vary(col,.07)})}Z.perch.push({p:new V3(x,y+hh*.9,z),occ:null});Z.trunk.push({x,z,r:hh*.025,y0:y+hh*.2,y1:y+hh*.55})}}
-    for(const [x,,z] of spots(40,20,120,(y,x,z)=>shore(x,z)<-10&&y>.8,true))pine(x,z,5+rnd()*7);
+    for(const [x,,z] of spots(40,20,120,(y,x,z)=>shore(x,z)<-10&&y>.8&&campPathD(x,z)>3,true))pine(x,z,5+rnd()*7);
+    {const ux=CAMPI[0]-CAMP[0],uz=CAMPI[1]-CAMP[1],ul=Math.hypot(ux,uz),toward=Math.atan2(-CAMPI[1],-CAMPI[0]);let n=0,g=0;   // screen the camp from the mainland
+     while(n<46&&g++<900){const a=toward+(rnd()-.5)*3.6,d=3+rnd()*13.5,x=CAMPI[0]+Math.cos(a)*d,z=CAMPI[1]+Math.sin(a)*d,y=hAt(x,z);if(y<.7||Math.hypot(x-CAMP[0],z-CAMP[1])<6.8||campPathD(x,z)<3)continue;pine(x,z,8+rnd()*6);n++}
+     for(const sd of[-1,1])for(let k=0;k<4;k++){const a=Math.atan2(uz,ux)+sd*(1.75+k*.22),d=6.4+rnd()*1.2,x=CAMP[0]+Math.cos(a)*d,z=CAMP[1]+Math.sin(a)*d;if(hAt(x,z)>.6&&campPathD(x,z)>3)pine(x,z,6+rnd()*5)}}
     for(let i=0;i<60;i++){const x=-70+rnd()*140,z=lakeE(x)+(rnd()-.3)*3,sc=.4+rnd()*1.1;L.rocks[rnd()*3|0].push({p:[x,hAt(x,z)-sc*.25,z],s:[sc,sc*.65,sc*.9],r:[0,rnd()*6,0],c:vary('#8c8680',.1)})}
     rocks(14,4,60,(y,x,z)=>shore(x,z)>3);
     grassF(L.gShort,N(w?500:3000),0,55,.12,w?.3:.38,w?'#8a7a5a':s==='f'?'#8a7a40':'#4d7a3a',(y,x,z)=>shore(x,z)>2&&y>.3);
-    farForest(1500,w?'#3f5a4c':'#284d3a',true);mountains(0,26,245,290)},
+    farForest(1500,w?'#3f5a4c':'#284d3a',true,(y,x,z)=>y>.4&&campPathD(x,z)>3.5&&Math.hypot(x-CAMP[0],z-CAMP[1])>8);mountains(0,26,245,290)},
    lek(){
     const knoll=(x,z)=>Math.hypot(x,z+22)<20;
     for(const [x,,z] of spots(4,30,70))decid(x,z,9+rnd()*3,false);
@@ -1573,7 +1577,8 @@ function build(){
   {const sh=new THREE.Mesh(own(new THREE.CylinderGeometry(.018,.018,2.1,8)),M('#2a2a2a'));sh.rotation.x=Math.PI/2;pad.add(sh);
    for(const sz of[-1,1]){const bl=new THREE.Mesh(own(new THREE.BoxGeometry(.16,.012,.42)),M('#e8d24a'));bl.position.set(0,0,sz*1.1);pad.add(bl)}}
   const x=d.b[0]+2.3,z=d.b[1]+1.2;g.position.set(x,0,z);g.rotation.y=Math.PI/2;world.add(g);
-  Z.boat={g,x,z,h:Math.PI/2,ph:rnd()*6,name:'kayak',verb:'paddle',seat:[-.2,0],eye:.8,sp:2.5,bob:.7,pad}}
+  Z.boat={g,x,z,h:Math.PI/2,ph:rnd()*6,name:'kayak',verb:'paddle',seat:[-.2,0],eye:.8,sp:2.5,bob:.7,pad}
+  buildCamp(meshH)}
  for(const r of edgeRails){const dx=r.x1-r.x0,dz=r.z1-r.z0,L2=Math.hypot(dx,dz),yaw=Math.atan2(-dx,-dz),pc='#6f5a44';
   for(const ry of[.5,.95])put(L.dbox,(r.x0+r.x1)/2,r.y+ry,(r.z0+r.z1)/2,yaw,0,0,0,.06,.07,L2,pc);
   const gy=Math.min(hAt(r.x1,r.z1),r.y)-.6;put(L.dbox,r.x1,gy,r.z1,yaw,0,0,0,.1,r.y+1-gy,.1,pc)}
@@ -2129,7 +2134,7 @@ function areaH(h,a){
   case 'creek':return(x,z)=>{const base=Math.max(.5,f(x,z)+.45),d=Math.abs(z-creekZ(x)),t=sstep(3.8,1.2,d);return base-(base+.75)*t};
   case 'bog':return(x,z)=>{let y=.7+nz(x,z)*.25+nzf(x,z)*.05+hills(x,z,16)*.5;for(const [px,pz,r] of bogPools){const d=Math.hypot(x-px,z-pz);if(d<r+2.5)y=Math.min(y,.7-(1.6)*sstep(r+2.5,r-1,d))}return y};
   case 'lake':return(x,z)=>{const e=lakeE(x),base=1+nz(x,z)*.8+nzf(x,z)*.07+hills(x,z,18);let y=z>e?Math.max(.4,base):Math.max(.4,base)-(Math.max(.4,base)+3.2)*sstep(0,10,e-z);
-   for(const [ix,iz,r,hh] of [[-34,-72,9,3],[28,-98,13,4],[60,-60,7,2.5]]){const d=Math.hypot(x-ix,z-iz);if(d<r)y=Math.max(y,hh*sstep(r,r*.3,d)+nz(x,z)*.4)}return y};
+   for(const [ix,iz,r,hh,pl] of [[-34,-72,9,3,.3],[28,-98,18,3,.55],[60,-60,7,2.5,.3]]){const d=Math.hypot(x-ix,z-iz);if(d<r){let n=nz(x,z)*.4;if(pl>.5)n*=sstep(5.5,9.5,Math.hypot(x-CAMP[0],z-CAMP[1]));y=Math.max(y,hh*sstep(r,r*pl,d)+n)}}return y};
   case 'lek':return(x,z)=>f(x,z)+1.6*Math.exp(-((x)**2+(z+22)**2)/520);
   case 'dogtown':return(x,z)=>.5+nz(x,z)*.22+nzf(x,z)*.03+hills(x,z,6)*.5;
   case 'cranes':return(x,z)=>{const land=.5+nz(x,z)*.12,isl=nz(x*.12+3,z*.12)*1+nz(x*.3,z*.3)*.35,wet=Math.max(-.32+nz(x*.5,z*.5)*.16-.4*sstep(-30,-60,z),isl>.3?Math.min(.14,-.2+(isl-.3)*1.6):-9);return z>-2?land:z>-9?land+(wet-land)*sstep(-2,-9,z):wet};
@@ -2155,7 +2160,7 @@ const AREA_INIT={
   Z.walk=(x,z)=>Z.decks.some(d=>segD(x,z,d)<d.w/2-.2)},
  cypress(){Z.decks.push({a:[0,2],b:[0,-12],w:1.7,y:.6,rail:1},{a:[0,-12],b:[-9,-24],w:1.7,y:.6,rail:1},{a:[-9,-24],b:[4,-32],w:1.7,y:.6,rail:1},{a:[4,-32],b:[4,-34.5],w:1.7,y:.6,rail:1},{a:[4,-34.5],b:[4,-40.5],w:3.8,y:.6,rail:1,end:1})},
  creek(){const z0=creekZ(6);Z.decks.push({a:[6,z0+4.4],b:[6,z0-4.4],w:1.6,y:.95,rail:1})},
- lake(){Z.far=116;const z0=lakeE(6);Z.decks.push({a:[6,z0+2.5],b:[6,z0-7],w:1.5,y:.75,rail:0},{a:[6,z0-7],b:[6,z0-9.5],w:3,y:.75,rail:0})},
+ lake(){Z.far=128;Z.keep.push({x:CAMP[0],z:CAMP[1],cs:1,sn:0,hw:3.6,hd:3.6});const z0=lakeE(6);Z.decks.push({a:[6,z0+2.5],b:[6,z0-7],w:1.5,y:.75,rail:0},{a:[6,z0-7],b:[6,z0-9.5],w:3,y:.75,rail:0})},
  bog(){Z.decks.push({a:[0,2],b:[2,-12],w:1.4,y:.82,rail:0},{a:[2,-12],b:[-2,-30],w:1.4,y:.82,rail:0},{a:[-2,-30],b:[-2,-34],w:3,y:.82,rail:0})}
 };
 // ground colours for the hidden places
@@ -2244,6 +2249,81 @@ function land(b){
 function release(b){if(b.anchor){b.anchor.occ=null;b.anchor=null}if(b.tr){b.tr.occ=null}}
 function leave(b){if(b.resident){if(b.act)actEnd(b);const p=pihaPerch(b.resident-1);b.life=1e9;if(p&&p!==b.anchor){if(soundOn&&Math.random()<.35)playVoice(b.sp.id,b.pos.clone(),{alarm:true});release(b);p.occ=b;b.anchor=p;b.tgt.copy(p.p);b.st='in'}return}
  if(b.act)actEnd(b);if(soundOn&&Math.random()<.35)playVoice(b.sp.id,b.pos.clone(),{alarm:true});dropFeather(b);release(b);b.st='out';const a=Math.random()*6.283;b.vel=new V3(Math.cos(a)*7,3,Math.sin(a)*7);b.slot=!!(Z.canyonIn&&Z.canyonIn(b.pos));if(b.slot)b.vel.set(0,9,(Math.random()-.5)*3);b.pose='fly';setPose(b.M,'fly');b.M.root.quaternion.identity();faceDir(b,b.vel.x,b.vel.z)}
+function buildCamp(meshH){
+ const [cx,cz]=CAMP,gy=hAt(cx,cz),ux=CAMPI[0]-cx,uz=CAMPI[1]-cz,ul=Math.hypot(ux,uz),ix=ux/ul,iz=uz/ul,M=(c,o)=>own(new THREE.MeshLambertMaterial(Object.assign({color:c},o||{})));
+ const cg=new THREE.Group();cg.position.set(cx,gy,cz);world.add(cg);
+ const add=(geo,m,x,y,z,par)=>{const o=new THREE.Mesh(own(geo),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(par||cg).add(o);return o};
+ const at=(x,z)=>hAt(cx+x,cz+z)-gy;
+ // tent: an A-frame pitched on the inland side, its door facing the fire
+ const tg=new THREE.Group(),tx=ix*3.3,tz=iz*3.3;tg.position.set(tx,at(tx,tz),tz);tg.rotation.y=Math.atan2(-ix,-iz);cg.add(tg);
+ const prism=new THREE.CylinderGeometry(1,1,1,3).rotateX(-Math.PI/2);
+ const body=add(prism.clone(),M('#c8682c'),0,.5*1.3*.83,0,tg);body.scale.set(1.04,.83*1.3,2.3);body.position.y=.5*.83*1.3;
+ const fly=add(prism.clone(),M('#2f5a46'),0,0,0,tg);fly.scale.set(1.12,.9*1.3,2.0);fly.position.set(0,.5*.9*1.3+.04,-.05);   // green rain fly over the orange tent
+ const door=add(prism.clone(),M('#3a2418'),0,0,0,tg);door.scale.set(.5,.52,.03);door.position.set(0,.5*.52,1.16);
+ for(const sd of[-1,1]){const top=new THREE.Vector3(0,1.6,sd*1.12),bot=new THREE.Vector3(0,.02,sd*2.05),dv=bot.clone().sub(top),len=dv.length();   // guy lines, ridge to stake
+  const st=add(new THREE.CylinderGeometry(.007,.007,len,4),M('#d8d0b0'),0,0,0,tg);st.position.copy(top).addScaledVector(dv,.5);st.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dv.normalize());
+  const sk=add(new THREE.CylinderGeometry(.012,.006,.16,5),M('#9a9a9a'),0,.05,sd*2.07,tg);sk.rotation.x=-sd*.3}
+ add(new THREE.BoxGeometry(1.9,.02,2.5),M('#4a4436'),0,.01,0,tg);                                                       // ground sheet
+ // fire pit: a ring of stones, ash, a teepee of sticks
+ const rk=new THREE.IcosahedronGeometry(1,0);
+ for(let k=0;k<10;k++){const a=k/10*6.283+rnd()*.2,r=.58,s=.13+rnd()*.07,o=add(rk.clone(),M(vary('#7e7a72',.12)),Math.cos(a)*r,at(Math.cos(a)*r,Math.sin(a)*r)+s*.45,Math.sin(a)*r);o.scale.set(s*1.2,s*.8,s);o.rotation.set(rnd(),rnd()*6,rnd())}
+ add(new THREE.CylinderGeometry(.5,.52,.04,16),M('#2c2724'),0,.02,0);
+ const wood=M('#6b4a2e'),charW=M('#2a1d14');
+ for(let k=0;k<5;k++){const a=k/5*6.283,st=add(new THREE.CylinderGeometry(.035,.04,.62,6),k%2?wood:charW,Math.cos(a)*.14,.25,Math.sin(a)*.14);st.rotation.set(0,0,0);st.lookAt(cg.position.x,cg.position.y+2,cg.position.z);st.rotateX(Math.PI/2);
+  const dir=new THREE.Vector3(-Math.cos(a)*.42,1,-Math.sin(a)*.42).normalize();st.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir)}
+ // flames, glow and embers (hidden until you light it)
+ const fl=new THREE.Group();fl.visible=false;cg.add(fl);const fm=[];
+ for(const [c,r,h,x,z,op] of [['#e8401a',.22,.55,0,0,.55],['#ff6a1a',.12,.62,.09,.04,.6],['#ff6a1a',.11,.52,-.08,.06,.6],['#ff7a22',.1,.48,.02,-.09,.6],['#ff9a30',.13,.42,0,0,.7],['#ffd36a',.08,.3,0,0,.8],['#fff0b0',.045,.18,0,0,.85]]){const o=new THREE.Mesh(own(new THREE.ConeGeometry(r,h,7)),own(new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false})));o.position.set(x,.06+h/2,z);fl.add(o);fm.push({o,h,ph:rnd()*6})}
+ {const cv=document.createElement('canvas');cv.width=cv.height=64;const x2=cv.getContext('2d'),gr=x2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,190,90,.9)');gr.addColorStop(.35,'rgba(255,120,40,.35)');gr.addColorStop(1,'rgba(255,90,20,0)');x2.fillStyle=gr;x2.fillRect(0,0,64,64);
+  const tx=own(new THREE.CanvasTexture(cv)),gl=new THREE.Sprite(own(new THREE.SpriteMaterial({map:tx,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true})));gl.scale.set(1.6,1.6,1);gl.position.y=.35;fl.add(gl)}
+ const light=new THREE.PointLight('#ff8a3a',0,13,1.6);light.position.set(0,.7,0);cg.add(light);
+ const EN=28,ep=new Float32Array(EN*3),eg=own(new THREE.BufferGeometry());eg.setAttribute('position',new THREE.BufferAttribute(ep,3));
+ const emb=new THREE.Points(eg,own(new THREE.PointsMaterial({color:'#ffb050',size:.045,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})));emb.visible=false;cg.add(emb);
+ const eS=[];for(let k=0;k<EN;k++)eS.push({t:rnd()*2,l:1.2+rnd()*1.2,vx:(rnd()-.5)*.25,vz:(rnd()-.5)*.25,x:0,z:0});
+ // log benches around the fire, on the side away from the tent
+ const bark=M('#5a4330'),cut=M('#c9a87a');
+ for(const da of[-1.35,0,1.35]){const a=Math.atan2(-iz,-ix)+da,r=1.75,lx=Math.cos(a)*r,lz=Math.sin(a)*r,ly=at(lx,lz);
+  const lg=new THREE.Group();lg.position.set(lx,ly,lz);lg.rotation.y=-a;cg.add(lg);       // log runs across, side-on to the fire
+  const c=add(new THREE.CylinderGeometry(.19,.21,1.5,10),bark,0,.17,0,lg);c.rotation.x=Math.PI/2;
+  for(const e of[-1,1]){const k=add(new THREE.CylinderGeometry(.185,.185,.01,10),cut,0,.17,e*.755,lg);k.rotation.x=Math.PI/2}
+  const wx=cx+lx*1.03,wz=cz+lz*1.03;Z.benches.push({x:wx,z:wz,yaw:Math.atan2(lx,lz),y:gy+ly,eye:gy+ly+.36+.82,lbl:'log'})}
+ // a little woodpile by the tent
+ for(let k=0;k<5;k++){const px=tx*.55+ix*0-iz*1.4,pz=tz*.55+ix*1.4,o=add(new THREE.CylinderGeometry(.07,.07,.55,7),k%2?wood:M('#7a5636'),px+(k%3-1)*.15,at(px,pz)+.07+(k>2?.13:0),pz+(k>2?.07:0));o.rotation.z=Math.PI/2}
+ {let k=0;for(let i=0;i<CAMPATH.length-1;i++){const [ax,az]=CAMPATH[i],[bx,bz]=CAMPATH[i+1],L2=Math.hypot(bx-ax,bz-az),nx=-(bz-az)/L2,nz=(bx-ax)/L2;
+   for(let t=.4;t<L2;t+=1.1+rnd()*.9){if(rnd()<.45)continue;const sd=(k++%2?1:-1),px=ax+(bx-ax)*t/L2+nx*sd*(.75+rnd()*.2),pz=az+(bz-az)*t/L2+nz*sd*(.75+rnd()*.2),s=.09+rnd()*.08,o=add(rk.clone(),M(vary('#85807a',.12)),px-cx,hAt(px,pz)-gy+s*.3,pz-cz);o.scale.set(s*1.3,s*.7,s);o.rotation.set(rnd(),rnd()*6,rnd())}}
+  const lx=CAMPATH[0][0]+.3,lz=CAMPATH[0][1]-.9,o=add(new THREE.CylinderGeometry(.75,.9,.35,7),M('#8a857c'),lx-cx,hAt(lx,lz)-gy-.06,lz-cz);o.scale.set(1,1,.8);o.rotation.y=.4}
+ {// the footpath itself: a ribbon of packed dirt laid over the ground, a little wobbly and worn
+  const pts=[];for(let i=0;i<CAMPATH.length-1;i++){const [ax,az]=CAMPATH[i],[bx,bz]=CAMPATH[i+1],L2=Math.hypot(bx-ax,bz-az),n=Math.ceil(L2/.35);for(let k=0;k<n;k++)pts.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n])}
+  pts.push(CAMPATH[CAMPATH.length-1]);
+  // smooth the corners
+  for(let it=0;it<3;it++)for(let i=1;i<pts.length-1;i++)pts[i]=[(pts[i-1][0]+pts[i][0]*2+pts[i+1][0])/4,(pts[i-1][1]+pts[i][1]*2+pts[i+1][1])/4];
+  const pos=[],col=[],al=[],idx=[],c=new THREE.Color(),SD=[-1.6,-1.1,-.75,-.3,.3,.75,1.1,1.6],AL=[0,.55,.9,1,1,.9,.55,0],NC=SD.length;
+  for(let i=0;i<pts.length;i++){const [x,z]=pts[i],[ax,az]=pts[Math.max(0,i-1)],[bx,bz]=pts[Math.min(pts.length-1,i+1)],dl=Math.hypot(bx-ax,bz-az)||1,nx=-(bz-az)/dl,nz=(bx-ax)/dl,wd=.45+.07*Math.sin(i*.9)+(i===pts.length-1?.2:0);
+   for(let j=0;j<NC;j++){const sd=SD[j]*(1+(Math.abs(SD[j])>1?(Math.random()-.5)*.35:0)),px=x+nx*wd*sd,pz=z+nz*wd*sd;pos.push(px-cx,meshH(px,pz)-gy+.035,pz-cz);
+    c.set(Math.abs(SD[j])>.5?'#6f6046':'#80694a');c.offsetHSL(0,0,(Math.random()-.5)*.05);col.push(c.r,c.g,c.b);
+    al.push(AL[j]*(.8+.2*Math.random())*Math.min(1,i/3))}   // fades out toward the edges and into the landing at the bottom
+   if(i)for(let j=0;j<NC-1;j++){const a=(i-1)*NC+j,b=a+NC;idx.push(a,b,a+1,a+1,b,b+1)}}
+  const pg=own(new THREE.BufferGeometry());pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));pg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));pg.setAttribute('aA',new THREE.Float32BufferAttribute(al,1));pg.setIndex(idx);pg.computeVertexNormals();if(pg.attributes.normal.getY(4)<0){for(let i=0;i<idx.length;i+=3){const t=idx[i];idx[i]=idx[i+1];idx[i+1]=t}pg.setIndex(idx);pg.computeVertexNormals()}
+  const pmat=own(new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  pmat.onBeforeCompile=sh=>{sh.vertexShader='attribute float aA;\nvarying float vA;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvA=aA;');
+   sh.fragmentShader='varying float vA;\n'+sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( diffuse, opacity*vA );')};
+  const pm=new THREE.Mesh(pg,pmat);pm.receiveShadow=true;pm.renderOrder=1;cg.add(pm)}
+ Z.camp={x:cx,z:cz,y:gy,lit:false,seen:false,fl,fm,light,emb,ep,eg,eS,tent:[cx+tx,cz+tz]};
+ Z.walk=(x,z)=>Math.hypot(x-cx-tx,z-cz-tz)>1.35&&Math.hypot(x-cx,z-cz)>.8}
+function campTick(dt){const c=Z&&Z.camp;if(!c)return;
+ const d=Math.hypot(player.x-c.x,player.z-c.z);
+ if(!c.seen&&d<9&&!boating){c.seen=true;chime();toast('You found a hidden campsite on the island!',true)}
+ if(!c.lit)return;
+ for(const f of c.fm){const k=1+.22*Math.sin(T*11+f.ph)+.12*Math.sin(T*23+f.ph*2);f.o.scale.set(1-.08*Math.sin(T*9+f.ph),k,1);f.o.position.y=.06+f.h*k/2;f.o.rotation.y+=dt*.8}
+ c.light.intensity=2.4+.45*Math.sin(T*13)+.25*Math.sin(T*29);
+ for(let k=0;k<c.eS.length;k++){const e=c.eS[k];e.t+=dt;if(e.t>e.l){e.t=0;e.x=(Math.random()-.5)*.2;e.z=(Math.random()-.5)*.2;e.vx=(Math.random()-.5)*.3;e.vz=(Math.random()-.5)*.3}
+  c.ep[k*3]=e.x+e.vx*e.t+Math.sin(e.t*5+k)*.03;c.ep[k*3+1]=.3+e.t*1.1;c.ep[k*3+2]=e.z+e.vz*e.t}
+ c.eg.attributes.position.needsUpdate=true}
+function campLight(v){const c=Z&&Z.camp;if(!c)return;c.lit=v;c.fl.visible=v;c.emb.visible=v;c.light.intensity=v?1.7:0;
+ toast(v?'You light the campfire. It crackles to life.':'You put out the campfire.');if(actx)ambUpdate(true);campKey=''}
+let campKey='';
+function campUI(){const c=Z&&Z.camp,near=!!(c&&!boating&&Math.hypot(player.x-c.x,player.z-c.z)<2.6),k=near+'|'+(c&&c.lit);if(k===campKey)return;campKey=k;
+ const el=$('campBtn');el.hidden=!near;if(near)el.textContent=c.lit?'Put out the fire':'Light the fire'}
 function inKeep(x,z,m){for(const k of Z.keep){const dx=x-k.x,dz=z-k.z,lx=dx*k.cs-dz*k.sn,lz=dx*k.sn+dz*k.cs;if(Math.abs(lx)<k.hw+m&&Math.abs(lz)<k.hd+m)return true}return false}
 // flying birds rise up and over buildings instead of passing through them
 function solidLift(b){const p=b.pos;if(b.st==='in'&&Math.hypot(b.tgt.x-p.x,b.tgt.z-p.z)<3)return;
@@ -2304,6 +2384,7 @@ const known=b=>b.kind==='m'?st.mammals[b.sp.id]:st.found[b.sp.id];
 let last=0,curCursor='',prevYaw=0,prevPX=0,prevPZ=0;
 let qN=0,qT=0,qLvl=0;
 function frame(ts){
+ if(PHONE&&upright()){last=ts;requestAnimationFrame(frame);return}
  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;T+=dt;
  if(dt>0&&document.visibilityState==='visible'){qN++;qT+=dt;if(qT>4){const fps=qN/qT;qN=0;qT=0;if(fps<26&&qLvl<2){qLvl++;if(qLvl===1)R3.setPixelRatio(1);else{sun.castShadow=false;R3.shadowMap.autoUpdate=false;R3.shadowMap.needsUpdate=true}}}}
  const modal=!$('modal').hidden||!!openPanel;
@@ -2318,7 +2399,7 @@ function frame(ts){
  if(Math.abs(camera.fov-fovNow)>.01){camera.fov=fovNow;camera.updateProjectionMatrix()}
  const gy=Math.max(groundY(player.x,player.z),Z&&Z.water?-.2:-99);
  if(!isFinite(eyeH))eyeH=1.65;if(!isFinite(player.x)||!isFinite(player.z)){player.x=0;player.z=5;boating=null}
- eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();clueTick(dt);camera.position.set(player.x,gy+eyeH+(walk||keys.f||keys.b?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);
+ eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();campTick(dt);clueTick(dt);camera.position.set(player.x,gy+eyeH+(walk||keys.f||keys.b?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);
  const angV=Math.abs(player.yaw-prevYaw)/Math.max(dt,1e-3)*(fovNow/62),linV=Math.hypot(player.x-prevPX,player.z-prevPZ)/Math.max(dt,1e-3);prevYaw=player.yaw;prevPX=player.x;prevPZ=player.z;
  const moving=angV>(stealth()?2.2:1.2)||linV>.5&&!stealth();walkingNow=linV>.4;
  pat=moving?Math.max(0,pat-dt*.8):Math.min(1,pat+dt/35*patK());
@@ -2634,6 +2715,14 @@ const AMB={
    const wash=p<.3?0:Math.exp(-(p-.3)*3.2)*(1-Math.exp(-(p-.3)*30))*Math.min(1,(1-p)/.25);
    const gur=.5+Math.min(1,Math.abs(gl(r()*2-1))*14);
    a[i]=lp(x)*1.3*swell+hp(x)*.9*crash+fz(x)*1.2*wash*gur}}},
+ fire:{L:8,rms:.12,gen(ch,a,r,L){const q=arnd(31+ch*7);
+  // the soft roar of the flames, breathing slowly
+  {const bp=biq('bp',240,.6),lp=biq('lp',900,.7);for(let i=0;i<a.length;i++){const t=i/ASR,m=.55+.3*Math.sin(t*1.3+ch)+.15*Math.sin(t*3.7);a[i]+=lp(bp(r()*2-1))*m*.55}}
+  // crackles: tiny sharp ticks, often in little bursts, and the odd louder pop of sap
+  let t=.05;while(t<L){const burst=q()<.35?2+Math.floor(q()*5):1;for(let k=0;k<burst;k++){const n0=Math.round((t+k*(.01+q()*.03))*ASR),N=Math.round((.0012+q()*.004)*ASR),amp=.25+q()*.75;let pv=0;
+    for(let i=0;i<N&&n0+i<a.length;i++){const x=r()*2-1,hp=x-pv;pv=x;a[n0+i]+=hp*amp*Math.exp(-i/(N*.35))}}
+   if(q()<.06){const bp=biq('bp',700+q()*700,2.5),n0=Math.round(t*ASR),N=Math.round(.03*ASR);for(let i=0;i<N&&n0+i<a.length;i++)a[n0+i]+=bp(r()*2-1)*1.6*Math.exp(-i/(N*.18))}
+   t+=.03+q()*q()*.35}}},
  lap:{L:10,rms:.13,gen(ch,a,r,L){const q=arnd(9+ch*0),TAU=6.283;
   // a bubble: a short ringing note whose pitch rises as it closes (the sound that makes water sound wet)
   const bub=(t0,f0,rise,tau,amp)=>{const n0=Math.round(t0*ASR),N=Math.round(tau*6*ASR);let ph=0;
@@ -2725,7 +2814,7 @@ const AREA_AMB={
  school(T){T.traffic=.03},
  creek(T,s,night,w){T.lap=w?.08:.3;T.traffic=.03;if(s==='s'&&night)T.peepers=.25*night},
  bog(T,s,night,w){T.lap=w?0:.06;if(s==='s'&&night)T.peepers=.3*night},
- lake(T,s,night,w){T.lap=w?0:.3;if(T.wind)T.wind*=1.3},
+ lake(T,s,night,w){T.lap=w?0:.3;if(T.wind)T.wind*=1.3;const c=Z&&Z.camp;if(c&&c.lit){const d=Math.hypot(player.x-c.x,player.z-c.z);T.fire=.75/(1+d*d/6)}},
  lek(T){if(T.wind)T.wind*=1.2},
  dogtown(T){if(T.wind)T.wind*=1.2},
  cranes(T,s,night,w){T.lap=w?0:.2;if(T.wind)T.wind*=1.2},
@@ -2978,6 +3067,11 @@ const SILM='#26342e';
 const VCM=new Map(),vmat=()=>{let m=VCM.get(1);if(!m){m=new THREE.MeshPhongMaterial({color:0xffffff,vertexColors:true,shininess:9,side:THREE.DoubleSide});VCM.set(1,m)}return m};
 function hash3(x,y,z){const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)}
 function vnoise(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);let r=0;for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)r+=hash3(xi+a,yi+b,zi+c)*(a?u:1-u)*(b?v:1-v)*(c?w:1-w);return r}
+// the hidden campsite on the far side of Big Lake Shore's middle island (island centre 28,-98)
+const CAMP=[29.8,-104.3],CAMPI=[28,-98];
+// a little footpath from the back shore of the island up to the camp
+const CAMPATH=[[32.7,-115.6],[33.7,-112.6],[32.2,-109.8],[30.9,-107.3]];
+const campPathD=(x,z)=>{let m=1e9;for(let i=0;i<CAMPATH.length-1;i++){const [ax,az]=CAMPATH[i],[bx,bz]=CAMPATH[i+1],dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));m=Math.min(m,Math.hypot(x-ax-dx*t,z-az-dz*t))}return m};
 const sstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 // Sweep an elliptical cross-section along a smooth curve in the XY plane. pts: [x,y,ry,rz]. Rounded end caps. Vertex colors from o.color.
 function sweep(pts,o){
@@ -3699,10 +3793,10 @@ function refreshGear(){bonusCheck();
 function nearBench(){if(!Z||!Z.benches)return null;let b=null,bd=2.3;for(const s of Z.benches){const d=Math.hypot(s.x-player.x,s.z-player.z);if(d<bd){bd=d;b=s}}return b}
 let sitKey='';
 function sitUI(force){const nb=!sitting&&nearBench(),show=!!(sitting||nb||gear.stool),k=(show?1:0)+'|'+!!sitting+'|'+!!nb;if(k===sitKey&&!force)return;sitKey=k;
- const el=$('sit');el.hidden=!show;el.textContent=sitting?'Stand up':nb?'Sit on bench':'Sit';el.setAttribute('aria-pressed',!!sitting)}
+ const el=$('sit');el.hidden=!show;el.textContent=sitting?'Stand up':nb?`Sit on ${nb.lbl||'bench'}`:'Sit';el.setAttribute('aria-pressed',!!sitting)}
 function setSit(v){
  if(v&&!sitting){const b=nearBench();
-  if(b){player.x=b.x-Math.sin(b.yaw)*.04;player.z=b.z-Math.cos(b.yaw)*.04;player.yaw=b.yaw;player.pitch=.04;sitting={eye:b.eye}}
+  if(b){player.x=b.x-Math.sin(b.yaw)*.04;player.z=b.z-Math.cos(b.yaw)*.04;player.yaw=b.yaw;player.pitch=b.lbl==='log'?-.3:.04;sitting={eye:b.eye}}
   else if(gear.stool)sitting={eye:groundY(player.x,player.z)+1.1};else return;
   if(crouch)setCrouch(false);keys.f=keys.b=0;walk=0;toast('Sitting quietly. Patience builds twice as fast.')}
  else if(!v)sitting=null;
@@ -3781,14 +3875,21 @@ addEventListener('blur',()=>{keys.f=keys.b=keys.l=keys.r=0;walk=0});
 let fitT=0,fitShrink=0,lastW=0,hudVis=1,toolVis=1,safeProbe=null;
 let safeTopProbe=null;function safeTop(){if(!safeTopProbe){safeTopProbe=document.createElement('div');safeTopProbe.style.cssText='position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top);visibility:hidden;pointer-events:none';document.body.appendChild(safeTopProbe)}return parseFloat(getComputedStyle(safeTopProbe).paddingTop)||0}
 function safeBottom(){if(!safeProbe){safeProbe=document.createElement('div');safeProbe.style.cssText='position:fixed;bottom:0;left:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(safeProbe)}return parseFloat(getComputedStyle(safeProbe).paddingBottom)||0}
-function refit(){vw=0;fitShrink=0;resize();setTimeout(()=>{vw=0;resize();fitCheck()},350);setTimeout(()=>{vw=0;resize();fitCheck()},1200)}
+function refit(){if(upright()){wasUp=true;rotCheck();return}vw=0;fitShrink=0;resize();setTimeout(()=>{vw=0;resize();fitCheck()},350);setTimeout(()=>{vw=0;resize();fitCheck()},1200)}
 function fitCheck(){if(document.visibilityState!=='visible'||stage.clientWidth>=640)return;
  const tr=stage.getBoundingClientRect(),stp=safeTop();
  if(tr.top<stp-1){const vvh=window.visualViewport?visualViewport.height:innerHeight;
   if(tr.height+stp<=vvh+1){window.scrollBy(0,tr.top-stp);clearTimeout(fitT);fitT=setTimeout(fitCheck,250);return}
   fitShrink+=40;vw=0;resize();window.scrollBy(0,stage.getBoundingClientRect().top-stp);clearTimeout(fitT);fitT=setTimeout(fitCheck,250);return}
  if(hudVis>=.9&&toolVis<.97&&vh-40>=320){fitShrink+=40;vw=0;resize();clearTimeout(fitT);fitT=setTimeout(fitCheck,250)}}
+// Phones play in landscape only: while the phone is upright the game pauses behind a "turn sideways" card,
+// and the 3D view is not resized until the phone is back in landscape (rapid resizing during rotation can crash it).
+const PHONE=coarse&&Math.min(screen.width,screen.height)<600;
+const upright=()=>PHONE&&(window.innerHeight>window.innerWidth);
+let wasUp=false,rotT=0;
+function rotCheck(){const u=upright();const el=$('rotate');if(el)el.hidden=!u;if(u)return;if(wasUp){wasUp=false;clearTimeout(rotT);rotT=setTimeout(()=>{vw=0;fitShrink=0;resize()},250)}}
 function resize(){
+ if(upright()){wasUp=true;rotCheck();return}
  const w=stage.clientWidth;if(!w)return;
  // On phones, fill the visible screen. Inside another page (like a preview frame) the reported window
  // height can be far taller than the phone, so cap it by the real screen height there.
@@ -3803,8 +3904,10 @@ function resize(){
  R3.setSize(vw,vh,false);glc.style.height=vh+'px';camera.aspect=vw/vh;camera.updateProjectionMatrix();
  const dpr=Math.min(2,window.devicePixelRatio||1);ovc.width=Math.round(vw*dpr);ovc.height=Math.round(vh*dpr);ovc.style.height=vh+'px';oc.setTransform(dpr,0,0,dpr,0,0);
 }
+R3.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();try{save()}catch(x){}const el=$('rotate');if(el){el.hidden=false;el.querySelector('b').textContent='Reloading the view…';el.querySelector('span').textContent='One moment.'}setTimeout(()=>location.reload(),900)},false);
+if(PHONE)addEventListener('pointerdown',function lk(){removeEventListener('pointerdown',lk);try{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}catch(e){}},{once:true});
 const ro=new ResizeObserver(resize);ro.observe(stage);addEventListener('resize',refit);if(window.visualViewport)visualViewport.addEventListener('resize',()=>{vw=0;resize()});
-addEventListener('orientationchange',refit);addEventListener('pageshow',refit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refit()});
+addEventListener('orientationchange',()=>{rotCheck();clearTimeout(rotT);rotT=setTimeout(()=>{rotCheck();if(!upright())refit()},350)});addEventListener('resize',rotCheck);addEventListener('pageshow',refit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refit()});
 if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.id==='where')hudVis=e.intersectionRatio;else toolVis=e.intersectionRatio}fitCheck()},{threshold:[0,.25,.5,.75,.9,.97,1]});
  io.observe($('where'));io.observe(document.querySelector('.tools'))}
 setTimeout(refit,300);setTimeout(refit,1500);
@@ -4321,6 +4424,7 @@ function boardBoat(){const b=Z.boat;if(!b)return;if(sitting)setSit(false);if(cro
 function leaveBoat(){const p=shoreSpot();if(!p){toast('Pedal closer to the dock or shore to get out.');return}boating=null;player.x=p.x;player.z=p.z;keys.f=keys.b=0;walk=0;boatUI(true)}
 function boatUI(force){const near=nearBoat(),out=boating&&shoreSpot(),k=(near?'n':'')+(boating?'b':'')+(out?'o':'');if(k===boatKey&&!force)return;boatKey=k;const el=$('boatBtn');
  el.hidden=!(near||boating);const B=Z&&Z.boat;el.textContent=boating?(out?`Get out of the ${B.name}`:`${B.verb[0].toUpperCase()+B.verb.slice(1)} to shore to get out`):`Board the ${B?B.name:'boat'}`;el.disabled=!!(boating&&!out)}
+$('campBtn').onclick=()=>{const c=Z&&Z.camp;if(c)campLight(!c.lit)};
 $('boatBtn').onclick=()=>{if(boating)leaveBoat();else if(nearBoat())boardBoat()};
 function goUI(){const e=nearExit(),k=e?e.to+'|'+!!(st.disc&&st.disc[e.to]):'';if(k===goKey)return;goKey=k;const b=$('goBtn');b.hidden=!e;
  if(e)b.textContent=e.to?(st.disc&&st.disc[e.to]?`Go to ${areaDef(st.hab,e.to).n}`:'Follow the faint path'):`Back to the ${MAIN_N[st.hab].toLowerCase()}`}
@@ -4381,6 +4485,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 
 }
 </script>
+<div id="rotate" hidden role="alert"><svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><rect x="22" y="8" width="20" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 46a20 20 0 0 0 30 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M40 52l4 4-5 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Turn your phone sideways</b><span>Wide Skies plays in landscape.</span></div>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
