@@ -127,7 +127,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .gobtn:disabled{opacity:.75;cursor:default}#rotate{position:fixed;inset:0;z-index:9999;background:#163a2e;color:#f3efe2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;font:400 17px "Atkinson Hyperlegible",Verdana,sans-serif}#rotate[hidden]{display:none}#rotate b{font-size:22px}#boatBtn{top:auto;bottom:76px}#campBtn{top:auto;bottom:76px}#nbBtn{top:auto;bottom:76px}.tools button[hidden]{display:none}.nbook{background:#f2e8cf;color:#2b2418;background-image:repeating-linear-gradient(#f2e8cf 0 27px,#e2d4b0 27px 28px)}.nbook h2{font-family:Georgia,serif}.nbook .hand{font:italic 17px/1.5 Georgia,'Times New Roman',serif;color:#22355e;margin:6px 0}.nbook .sig{font:italic 700 16px Georgia,serif;color:#22355e;text-align:right;margin:4px 0 0}.nbprog{margin:4px 0 12px}.nbprog .prog{display:block;height:8px;border-radius:4px;background:#d8c9a2;margin-top:6px;overflow:hidden}.nbprog .prog i{display:block;height:100%;background:#7a5a2a}.nbintro{background:rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;margin-bottom:10px}.nbintro summary{cursor:pointer;font-weight:700}.nbch{margin:14px 0 6px}.nbch h3{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #7a5a2a;padding-bottom:4px;margin:0 0 6px;font-size:18px}.nbch h3 span{font-size:14px;font-weight:400}.nbch.shut{opacity:.7}.nbpg{border-bottom:1px dashed #b89f70;padding:8px 0}.nbpg .nbt{display:flex;align-items:center;gap:8px}.nbpg .num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:#7a5a2a;color:#fff;font-size:13px;font-weight:700}.nbpg .ok{margin-left:auto;color:#2d6a2d;font-weight:700;font-size:14px}.nbpg.done .num{background:#2d6a2d}.nbpg .where{font-size:14px;color:#5a4a30;margin:2px 0 0}.nbpg .found{margin:4px 0 0}.nbpg .aside{font-size:16px;color:#3a4a6a}.nbjrnl{margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:#fbf6e6;border:1px solid #c9b48a}.nbjrnl .jt{font-weight:700;margin:0}.nbjrnl.locked{background:transparent;border-style:dashed}.nbfin h3{color:#7a1d10}.nbend{margin-top:14px}.gobtn{position:absolute;left:50%;top:58%;transform:translateX(-50%);font:700 17px "Atkinson Hyperlegible",Verdana,sans-serif;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--acc);color:#1a1a1a;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap}
 .gobtn[hidden]{display:none}
 .areas{margin-top:14px}.areas h3{margin:0 0 6px;font-size:17px}.areas ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.areas li{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.areas li button{margin:0}.areas .clue{font-size:14px;color:var(--mute);margin:4px 0 0}.areas .here{font-size:13px;color:var(--mute);margin-left:6px}
-.camb{position:absolute;top:102px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(8,18,14,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
+.camb{position:absolute;top:50px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(8,18,14,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
 .camb[aria-pressed=true]{background:var(--acc);color:#1a1a1a}
 .camui{position:absolute;inset:0;pointer-events:none}.camui[hidden]{display:none}
 .cam .tools{opacity:0;pointer-events:none}.cam .lens{opacity:0!important}
@@ -155,7 +155,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .achl li{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;opacity:.6}
 .achl li.got{opacity:1;border-color:#e0a800}.achl b{display:block}.achl span{font-size:14px;color:var(--mute)}.achl em{display:block;font-size:13px;color:#8a6d00;font-style:normal;margin-top:2px}
 .medal{font-size:24px;color:#e0a800;line-height:1}
-@media(max-width:480px){.pgrid{grid-template-columns:repeat(2,1fr);gap:8px}.ph{font-size:12px}.camtag{font-size:13px;max-width:70%}.camb{top:100px}}
+@media(max-width:480px){.pgrid{grid-template-columns:repeat(2,1fr);gap:8px}.ph{font-size:12px}.camtag{font-size:13px;max-width:70%}.camb{top:50px}}
 .tl .ss{border-top:1px solid rgba(255,255,255,.2);margin-top:7px;padding-top:6px}
 .tl .ss>b{color:var(--acc)}
 .tl ol{list-style:none;margin:3px 0 0;padding:0;font-size:13px;color:#d6e3dc}
@@ -176,7 +176,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .pcard .guide>.ghead:first-child{padding-right:56px}
 @media(max-width:640px){.top{padding:12px 0 0}h1{font-size:30px}.top p{display:none}.ctl{gap:6px;margin:8px 0 10px}.ctl>div{width:100%}.ctl .lab{display:none}.ctl .grp{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.ctl .chip{flex:none;min-height:40px;padding:8px 13px;font-size:14px}.wrap{padding:0 10px}.stage{border-radius:12px}}
 .snd{position:absolute;top:50px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(8,18,14,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
-.snd[aria-pressed=false]{color:#c9d3ce}
+.snd[aria-pressed=false]{color:#c9d3ce}.snd{display:none!important}#intro{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9% 20px 7%;text-align:center;color:#fff;background:linear-gradient(rgba(6,14,10,.42),rgba(6,14,10,0) 38%,rgba(6,14,10,0) 55%,rgba(6,14,10,.6));transition:opacity .6s}#intro[hidden]{display:none}#intro.out{opacity:0;pointer-events:none}#intro h2{font:700 64px/1.05 Georgia,'Times New Roman',serif;margin:0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}#intro .ititle p{margin:8px 0 0;font-size:19px;text-shadow:0 1px 8px rgba(0,0,0,.6)}.ibtn{font:700 21px "Atkinson Hyperlegible",Verdana,sans-serif;min-height:58px;padding:0 40px;border:0;border-radius:999px;background:var(--acc);color:#1a1a1a;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}.ibtn:hover{filter:brightness(1.06)}.icont{margin:10px 0 14px;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.7)}.ilinks{display:flex;gap:10px;justify-content:center}.ilinks button{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(8,18,14,.6);color:#fff;cursor:pointer}.stage.intro-on>*:not(canvas):not(#intro){visibility:hidden!important}@media(max-width:480px){#intro{padding:22% 16px 12%}#intro h2{font-size:46px}.ibtn{font-size:19px;padding:0 30px}}.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.12)}.setrow:last-child{border-bottom:0}.setrow b{display:block;font-size:17px}.setrow span{display:block;font-size:14px;opacity:.75;margin-top:2px}.tgl{flex:none;min-width:76px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#d5dcd8;color:#1a1a1a;font:700 16px "Atkinson Hyperlegible",Verdana,sans-serif;cursor:pointer}.tgl[aria-pressed=true]{background:var(--acc)}.tgl.wide{background:#e8ece9}
 .play{display:flex;width:fit-content;margin-top:12px!important;align-items:center;gap:8px;font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;margin:0 0 6px}
 .play:hover{border-color:var(--sky)}.play[hidden]{display:none}
 .toasts{position:absolute;left:50%;top:62px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(92%,540px)}
@@ -228,6 +228,11 @@ dt{color:var(--mute)}dd{margin:0}
     <div class="stage" id="stage">
       <canvas id="gl" tabindex="0" aria-label="3D habitat view. Drag to look around, use W A S D or the arrow keys to move, and press and hold on a bird to identify it."></canvas>
       <canvas id="ov" aria-hidden="true"></canvas>
+      <div id="intro" hidden>
+        <div class="ititle"><h2>Wide Skies</h2><p>A birding expedition</p></div>
+        <div class="iact"><button class="ibtn" id="introGo">Begin Exploring</button><p class="icont" id="introCont"></p>
+          <div class="ilinks"><button id="introHelp">How to play</button><button id="introSet">Settings</button></div></div>
+      </div>
       <div class="lens"></div>
       <div class="hud tl" id="where" role="button" tabindex="0" aria-expanded="true" title="Tap to show less or more"></div>
       <div class="hud tr"><span class="fc" title="Feathers collected"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 4C11 4 6 9 5 18l-1 2 1.5.5 1-2C14 18 19 12 20 4z" fill="#f4b400"/><path d="M5.5 18.5 15 9" stroke="#163a2e" stroke-width="1.3"/></svg><b id="fcount">0</b></span><span class="cc" title="Coins"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f4b400" stroke="#b07a00" stroke-width="1.5"/><path d="M12 7.5v9M9.5 10h4a1.8 1.8 0 0 1 0 3.6h-3" fill="none" stroke="#7a5200" stroke-width="1.6" stroke-linecap="round"/></svg><b id="ccount">0</b></span><span>Patience</span><div class="meter"><i id="pat"></i></div></div>
@@ -238,7 +243,7 @@ dt{color:var(--mute)}dd{margin:0}
         <button id="openTasks" aria-haspopup="dialog" title="Challenges (T)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><span class="lbl-long">Challenges</span><span class="lbl-short">Tasks</span><i class="tbadge" id="taskBadge" hidden></i></button>
         <button id="openGear" aria-haspopup="dialog" title="Gear and shop (K)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 7V5a4 4 0 0 1 8 0v2M5 7h14l-1 14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6" stroke="currentColor" stroke-width="2"/></svg><span>Gear</span></button>
         <button id="openNb" hidden aria-haspopup="dialog" aria-label="Dr. Clark's notebook" title="Dr. Clark's notebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 3v18M10 8h6M10 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 9h2v4h-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><i class="tbadge" id="nbBadge" hidden></i></button>
-        <button id="openHelp" aria-haspopup="dialog" aria-label="How to play" title="How to play (I)"><span style="font-size:20px">?</span></button>
+        <button id="openSet" aria-haspopup="dialog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
       <button class="bino" id="bino" aria-pressed="false">Binoculars</button>
       <div class="zdial" id="zdial" hidden><button id="zin" aria-label="Zoom in">+</button><div class="ztrack"><input type="range" id="zr" min="0" max="100" step="1" value="100" aria-label="Binocular zoom"></div><button id="zout" aria-label="Zoom out">−</button><b id="zmag">4×</b></div>
@@ -351,6 +356,17 @@ dt{color:var(--mute)}dd{margin:0}
 <button class="x" data-close aria-label="Close notebook">×</button>
 <h2 id="nbTitle">Dr. Clark's field notebook</h2>
 <div id="nbBody"></div>
+</div>
+</div>
+
+<div class="panel" id="pSet" hidden>
+<div class="pcard small" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+<button class="x" data-close aria-label="Close settings">×</button>
+<h2 id="setTitle">Settings</h2>
+<div class="setrow"><div><b>Sound</b><span>Bird songs, calls and the sounds of each habitat.</span></div><button class="tgl" id="setSnd" aria-pressed="true">On</button></div>
+<div class="setrow"><div><b>Reverse left and right</b><span>Dragging left turns the view right, and the other way around.</span></div><button class="tgl" id="setInvX" aria-pressed="false">Off</button></div>
+<div class="setrow"><div><b>Reverse up and down</b><span>Dragging up tilts the view down, and the other way around.</span></div><button class="tgl" id="setInvY" aria-pressed="false">Off</button></div>
+<div class="setrow"><div><b>How to play</b><span>Controls and tips for finding and identifying wildlife.</span></div><button class="tgl wide" id="setHelp">Open</button></div>
 </div>
 </div>
 
@@ -2426,6 +2442,7 @@ let qN=0,qT=0,qLvl=0;
 function frame(ts){
  if(PHONE&&upright()){last=ts;requestAnimationFrame(frame);return}
  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;T+=dt;
+ if(introOn){player.yaw+=dt*.045;player.pitch+=(.05-player.pitch)*Math.min(1,dt);keys.f=keys.b=keys.l=keys.r=0}
  if(dt>0&&document.visibilityState==='visible'){qN++;qT+=dt;if(qT>4){const fps=qN/qT;qN=0;qT=0;if(fps<26&&qLvl<2){qLvl++;if(qLvl===1)R3.setPixelRatio(1);else{sun.castShadow=false;R3.shadowMap.autoUpdate=false;R3.shadowMap.needsUpdate=true}}}}
  const modal=!$('modal').hidden||!!openPanel;
  if(!modal){
@@ -2746,7 +2763,11 @@ function makeLoop(L,gen,seed,rms){
 const tone=(a,t0,d,f0,f1,amp,at,rl)=>{const n0=Math.round(t0*ASR),N=Math.round(d*ASR);let ph=0;for(let i=0;i<N&&n0+i<a.length;i++){const u=i/N,f=f0*Math.pow(f1/f0,u),tt=i/ASR;ph+=6.283*f/ASR;let e=Math.min(1,tt/at);const tr=(N-i)/ASR;if(tr<rl)e*=tr/rl;a[n0+i]+=amp*e*e*Math.sin(ph)}};
 const AMB={
  wind:{L:16,rms:.2,gen(ch,a,r,L){const g=plfo(arnd(5),L,5),lp=biq('lp',260,.6),bp=biq('bp',650,.6);for(let i=0;i<a.length;i++){const t=i/ASR,x=r()*2-1,G=.3+.7*(.5+.5*g(t));a[i]=(lp(x)*1.6+bp(x)*.5)*G}}},
- dry:{L:16,rms:.2,gen(ch,a,r,L){const g=plfo(arnd(6),L,6),lp=biq('lp',300,.6),hs=biq('bp',4500,.5);for(let i=0;i<a.length;i++){const t=i/ASR,x=r()*2-1,G=.25+.75*(.5+.5*g(t));a[i]=(lp(x)*1.4+hs(x)*.35*G)*G}}},
+ dry:{L:16,rms:.16,gen(ch,a,r,L){
+  // open desert wind: a low, breathy moan in slow gusts, with a faint dry rustle of brush only at the peak of a gust (no steady hiss)
+  const g=plfo(arnd(6),L,5),g2=plfo(arnd(9),L,13),lp=biq('lp',260,.6),lp2=biq('lp',260,.6),mid=biq('bp',900,.8),rs=biq('bp',1800,1.2);
+  for(let i=0;i<a.length;i++){const t=i/ASR,x=r()*2-1,G=Math.pow(.5+.5*g(t),1.6),pk=Math.max(0,G-.55)/.45,fl=.85+.15*g2(t);
+   a[i]=lp2(lp(x))*2.2*(.12+.88*G)*fl+mid(x)*.18*G*G+rs(r()*2-1)*.12*pk*pk*(r()<.35?1:.25)}}},
  leaves:{L:14,rms:.2,gen(ch,a,r,L){const g=plfo(arnd(7),L,5),bp=biq('bp',3200,.55),rs=biq('lp',18,.7);for(let i=0;i<a.length;i++){const t=i/ASR,G=.25+.75*(.5+.5*g(t)),k=Math.abs(rs(r()*2-1))*9;a[i]=bp(r()*2-1)*G*(.4+Math.min(1.4,k))}}},
  pines:{L:15,rms:.2,gen(ch,a,r,L){const g=plfo(arnd(8),L,4),bp=biq('bp',1100,.5),bp2=biq('bp',2400,.7);for(let i=0;i<a.length;i++){const t=i/ASR,x=r()*2-1,G=.3+.7*(.5+.5*g(t));a[i]=(bp(x)+bp2(x)*.4)*G}}},
  surf:{L:2*Math.PI/.6,rms:.22,gen(ch,a,r,L){const lp=biq('lp',220,.6),hp=biq('hp',500,.6),fz=biq('bp',3000,.5),gl=biq('lp',12,.7);
@@ -2960,6 +2981,18 @@ function songGap(sp){const V=SONG.VOC[sp.id];if(!V)return 1e9;if(sp.id==='piha')
 function singTick(b,dt,pos){if(b.singT==null)b.singT=.5+Math.random()*songGap(b.sp)*.6;b.singT-=dt;if(b.singT<=0){b.singT=songGap(b.sp);if(soundOn)playVoice(b.sp.id,pos);return true}return false}
 // render the songs for this habitat in the background so the first song doesn't stutter
 let warmQ=[];function warmSongs(){warmQ=[...SPEC.filter(inScene),...MAM.filter(m=>m.h.includes(st.hab))].filter(x=>SONG.VOC[x.id]).map(x=>x.id);(function next(){const id=warmQ.shift();if(!id)return;const V=SONG.VOC[id];for(let i=0;i<V.v.length;i++)songPCM(id,i);setTimeout(next,90)})()}
+// ---------- intro screen: a slow pan across the habitat you left off in ----------
+let introOn=false;
+function showIntro(){introOn=true;const el=$('intro');el.hidden=false;el.classList.remove('out');$('stage').classList.add('intro-on');
+ const n=Object.keys(st.found).length,ar=areaDef(st.hab,curArea()),where=ar?`at ${ar.n}`:`in the ${HABS[st.hab].n.toLowerCase()}`;$('introCont').textContent=n?`Continue ${where} \u00b7 ${n} species logged`:`Your expedition starts ${where}`;
+ player.pitch=.04;setTimeout(()=>{try{$('introGo').focus({preventScroll:true})}catch(e){}},50)}
+function beginExploring(){if(!introOn)return;introOn=false;ensureAudio();setSound(soundOn);const el=$('intro');el.classList.add('out');$('stage').classList.remove('intro-on');setTimeout(()=>{el.hidden=true},620);
+ toast('Drag to look around. Press and hold on a bird to identify it.');
+ try{if(!localStorage.getItem(KEY+'.help')){localStorage.setItem(KEY+'.help','1');showPanel('pHelp')}}catch(e){}
+ try{glc.focus({preventScroll:true})}catch(e){}}
+// ---------- settings ----------
+let invX=false,invY=false;try{invX=localStorage.getItem(KEY+'.invX')==='1';invY=localStorage.getItem(KEY+'.invY')==='1'}catch(e){}
+function setUI(){const t=(id,v)=>{const el=$(id);if(el){el.setAttribute('aria-pressed',v);el.textContent=v?'On':'Off'}};t('setSnd',soundOn);t('setInvX',invX);t('setInvY',invY)}
 function setSound(v){soundOn=v;try{localStorage.setItem(KEY+'.snd',v?'1':'0')}catch(e){}if(v)ensureAudio();if(master)master.gain.value=v?1:0;if(ambOut)ambOut.gain.value=v?.8:0;
  const b=$('snd');b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?'Sound on':'Sound off');b.innerHTML=v?SND_ON:SND_OFF}
 const SND_ON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -2993,6 +3026,7 @@ $('mplay').onclick=()=>{ensureAudio();const b=$('mplay'),V=SONG.VOC[b.dataset.id
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 let openPanel=null,panelFocus=null;
 function showPanel(id){if(openPanel)hidePanel(true);
+ if(id==='pSet')setUI();
  if(id==='pNb')renderNb();
  if(id==='pTasks'){ensureCh();renderTasks()}
  if(id==='pGear')renderShop();
@@ -3777,7 +3811,7 @@ function nbTick(dt){if(!nbTick.init){nbTick.init=1;nbBadge()}
  const nb=Z&&Z.nbook,near=!!(nb&&!nbOn()&&Math.hypot(player.x-nb.x,player.z-nb.z)<2.6),k=near+'';
  if(nb){nb.glint.material.opacity=.55+.4*Math.sin(T*2.4);nb.glint.scale.setScalar(.55+.12*Math.sin(T*2.4))}
  if(k!==nbKey){nbKey=k;const el=$('nbBtn');el.hidden=!near}
- if(nb&&!nbOn()&&!nbHint&&T>8){nbHint=true;toast('Someone left something on the bench by the feeders.')}
+ if(nb&&!nbOn()&&!nbHint&&!introOn&&T>8){nbHint=true;toast('Someone left something on the bench by the feeders.')}
  // the legend: in Cypress Slough, once the last page is open, a double knock and then the bird itself
  if(nbFinalOpen()&&!st.nb.done[35]&&st.hab==='M'&&curArea()==='cypress'){
   if(st.tod==='night'){if(!nbNight){nbNight=true;toast('Dr. Clark said to come in daylight. Come back after sunrise.',true)}return}
@@ -3964,7 +3998,7 @@ glc.addEventListener('pointerdown',e=>{
 });
 glc.addEventListener('pointermove',e=>{
  const p=pos(e);ptr.x=p.x;ptr.y=p.y;if(e.pointerType==='mouse')ptr.in=true;
- if(ptr.down&&ptr.mode==='look'){const k=.0055*(fovNow/62);player.yaw+=(e.clientX-ptr.lx)*k;player.pitch=Math.max(-.7,Math.min(1.1,player.pitch+(e.clientY-ptr.ly)*k))}
+ if(ptr.down&&ptr.mode==='look'){const k=.0055*(fovNow/62);player.yaw+=(e.clientX-ptr.lx)*k*(invX?-1:1);player.pitch=Math.max(-.7,Math.min(1.1,player.pitch+(e.clientY-ptr.ly)*k*(invY?-1:1)))}
  ptr.lx=e.clientX;ptr.ly=e.clientY;
 });
 const up=e=>{ptr.down=false;if(ptr.mode==='obs'&&ptr.b&&ptr.b.obs<1)ptr.b.obs*=.5;ptr.mode=null;ptr.b=null;if(e.pointerType!=='mouse')ptr.in=false};
@@ -3978,7 +4012,8 @@ const setCrouch=v=>{if(v&&sitting){sitting=null;sitUI(true)}crouch=v;$('crouch')
 $('crouch').onclick=()=>setCrouch(!crouch);
 $('goBtn').onclick=()=>{const e=nearExit();if(e)goTo(st.hab,e.to)};
 $('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openNb').onclick=()=>showPanel('pNb');$('nbBtn').onclick=nbPickUp;$('openTasks').onclick=()=>showPanel('pTasks');document.querySelector('.tr .cc').onclick=()=>showPanel('pGear');
-$('shopList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buy(b.dataset.buy);else if(b.dataset.put)putOut(b.dataset.put)};$('openCase').onclick=()=>showPanel('pCase');document.querySelector('.tr .fc').onclick=()=>showPanel('pCase');$('cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cf=b.dataset.k;renderCase();save()};$('openGuide').onclick=()=>showPanel('pGuide');$('openHab').onclick=()=>showPanel('pHab');$('openHelp').onclick=()=>showPanel('pHelp');
+$('shopList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buy(b.dataset.buy);else if(b.dataset.put)putOut(b.dataset.put)};$('openCase').onclick=()=>showPanel('pCase');document.querySelector('.tr .fc').onclick=()=>showPanel('pCase');$('cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cf=b.dataset.k;renderCase();save()};$('openGuide').onclick=()=>showPanel('pGuide');$('openHab').onclick=()=>showPanel('pHab');$('openSet').onclick=()=>showPanel('pSet');$('introGo').onclick=beginExploring;$('introHelp').onclick=()=>showPanel('pHelp');$('introSet').onclick=()=>showPanel('pSet');$('setHelp').onclick=()=>showPanel('pHelp');
+$('setSnd').onclick=()=>{setSound(!soundOn);setUI()};$('setInvX').onclick=()=>{invX=!invX;try{localStorage.setItem(KEY+'.invX',invX?'1':'0')}catch(e){}setUI()};$('setInvY').onclick=()=>{invY=!invY;try{localStorage.setItem(KEY+'.invY',invY?'1':'0')}catch(e){}setUI()};
 let clkWas=null;
 const setZoom=v=>{zoom=v;$('bino').setAttribute('aria-pressed',zoom);stage.classList.toggle('zoomed',zoom);$('zdial').hidden=!zoom;
  // the clock panel tucks away while you look through the binoculars
@@ -3998,6 +4033,7 @@ $('shutter').onclick=e=>{e.stopPropagation();shotReq=true};
 $('camAlbum').onclick=()=>showPanel('pAlbum');$('openAlbum').onclick=()=>showPanel('pAlbum');
 $('tabPhotos').onclick=()=>{albumTab='photos';renderAlbum()};$('tabAch').onclick=()=>{albumTab='ach';renderAlbum()};
 addEventListener('keydown',e=>{
+ if(introOn&&!openPanel){if(e.key==='Enter'||e.key===' '){e.preventDefault();beginExploring()}return}
  if(!$('modal').hidden)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
  if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const pk={g:'pGuide',h:'pHab',i:'pHelp',k:'pGear',f:'pCase',t:'pTasks',l:'pAlbum'}[e.key.toLowerCase()];
   if(pk){e.preventDefault();if(openPanel&&openPanel.id===pk)hidePanel();else showPanel(pk);return}}
@@ -4626,8 +4662,7 @@ function start(d){
  renderHabChips();clockUI();setSound(soundOn);ensureCh();$('ccount').textContent=st.coins||0;
  $('boot').style.display='none';
  resize();newScene(false);renderGuide();
- toast('Drag to look around. Press and hold on a bird to identify it.');
- try{if(!localStorage.getItem(KEY+'.help')){localStorage.setItem(KEY+'.help','1');showPanel('pHelp')}}catch(e){}
+ showIntro();
  window.__wsUp=1;requestAnimationFrame(frame);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
