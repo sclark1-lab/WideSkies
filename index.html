@@ -124,7 +124,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .tl .sun{display:flex;flex-wrap:wrap;gap:2px 10px;color:#d6e3dc;font-size:13px;margin-top:3px}
 .tl .wxl{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:13px}.tl .wxl b{font-size:14px}.tl .wxl span{color:#d6e3dc;margin-left:auto;text-align:right}.tl .wxl svg{flex:none;color:#ffe2a0}
 .flash{position:absolute;inset:0;background:#eef3ff;opacity:0;pointer-events:none;border-radius:inherit}
-.gobtn:disabled{opacity:.75;cursor:default}#rotate{position:fixed;inset:0;z-index:9999;background:#163a2e;color:#f3efe2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;font:400 17px "Atkinson Hyperlegible",Verdana,sans-serif}#rotate[hidden]{display:none}#rotate b{font-size:22px}#boatBtn{top:auto;bottom:76px}#campBtn{top:auto;bottom:76px}.gobtn{position:absolute;left:50%;top:58%;transform:translateX(-50%);font:700 17px "Atkinson Hyperlegible",Verdana,sans-serif;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--acc);color:#1a1a1a;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap}
+.gobtn:disabled{opacity:.75;cursor:default}#rotate{position:fixed;inset:0;z-index:9999;background:#163a2e;color:#f3efe2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;font:400 17px "Atkinson Hyperlegible",Verdana,sans-serif}#rotate[hidden]{display:none}#rotate b{font-size:22px}#boatBtn{top:auto;bottom:76px}#campBtn{top:auto;bottom:76px}#nbBtn{top:auto;bottom:76px}.tools button[hidden]{display:none}.nbook{background:#f2e8cf;color:#2b2418;background-image:repeating-linear-gradient(#f2e8cf 0 27px,#e2d4b0 27px 28px)}.nbook h2{font-family:Georgia,serif}.nbook .hand{font:italic 17px/1.5 Georgia,'Times New Roman',serif;color:#22355e;margin:6px 0}.nbook .sig{font:italic 700 16px Georgia,serif;color:#22355e;text-align:right;margin:4px 0 0}.nbprog{margin:4px 0 12px}.nbprog .prog{display:block;height:8px;border-radius:4px;background:#d8c9a2;margin-top:6px;overflow:hidden}.nbprog .prog i{display:block;height:100%;background:#7a5a2a}.nbintro{background:rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;margin-bottom:10px}.nbintro summary{cursor:pointer;font-weight:700}.nbch{margin:14px 0 6px}.nbch h3{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #7a5a2a;padding-bottom:4px;margin:0 0 6px;font-size:18px}.nbch h3 span{font-size:14px;font-weight:400}.nbch.shut{opacity:.7}.nbpg{border-bottom:1px dashed #b89f70;padding:8px 0}.nbpg .nbt{display:flex;align-items:center;gap:8px}.nbpg .num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:#7a5a2a;color:#fff;font-size:13px;font-weight:700}.nbpg .ok{margin-left:auto;color:#2d6a2d;font-weight:700;font-size:14px}.nbpg.done .num{background:#2d6a2d}.nbpg .where{font-size:14px;color:#5a4a30;margin:2px 0 0}.nbpg .found{margin:4px 0 0}.nbpg .aside{font-size:16px;color:#3a4a6a}.nbjrnl{margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:#fbf6e6;border:1px solid #c9b48a}.nbjrnl .jt{font-weight:700;margin:0}.nbjrnl.locked{background:transparent;border-style:dashed}.nbfin h3{color:#7a1d10}.nbend{margin-top:14px}.gobtn{position:absolute;left:50%;top:58%;transform:translateX(-50%);font:700 17px "Atkinson Hyperlegible",Verdana,sans-serif;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--acc);color:#1a1a1a;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap}
 .gobtn[hidden]{display:none}
 .areas{margin-top:14px}.areas h3{margin:0 0 6px;font-size:17px}.areas ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.areas li{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.areas li button{margin:0}.areas .clue{font-size:14px;color:var(--mute);margin:4px 0 0}.areas .here{font-size:13px;color:var(--mute);margin-left:6px}
 .camb{position:absolute;top:102px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(8,18,14,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -171,7 +171,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 .boot{min-height:300px;display:grid;place-content:center;padding:24px;text-align:center;color:#e8f0ec;font-size:17px;max-width:520px;margin:0 auto}
 .boot b{display:block;font-size:20px;margin-bottom:6px}
 @media(max-width:480px){.tools{gap:4px;left:6px}.tools button{padding:0 7px;font-size:13px;gap:4px;min-width:40px}.tools button svg{width:18px;height:18px}.lbl-long{display:none}.bino{bottom:72px}.bino.crouch{bottom:132px}.bino.sit{bottom:192px}.pcard .grid{grid-template-columns:repeat(2,1fr);gap:8px}.pcard .guide{padding:20px 14px 24px}}
-@media(min-width:481px){.lbl-short{display:none}}
+@media(min-width:481px){.lbl-short{display:none}}@media(max-width:480px){.tools.has-nb button span{display:none}.tools.has-nb button{min-width:48px;justify-content:center;padding:0 6px}}
 @media(max-width:374px){.tools .lbl-short{display:none}.tools button{min-width:46px;justify-content:center}}
 .pcard .guide>.ghead:first-child{padding-right:56px}
 @media(max-width:640px){.top{padding:12px 0 0}h1{font-size:30px}.top p{display:none}.ctl{gap:6px;margin:8px 0 10px}.ctl>div{width:100%}.ctl .lab{display:none}.ctl .grp{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.ctl .chip{flex:none;min-height:40px;padding:8px 13px;font-size:14px}.wrap{padding:0 10px}.stage{border-radius:12px}}
@@ -237,6 +237,7 @@ dt{color:var(--mute)}dd{margin:0}
         <button id="openHab" aria-haspopup="dialog" title="Change habitat (H)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 19l6.5-10 4 6 2.5-3.5L22 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="6" r="2" fill="currentColor"/></svg><span>Habitat</span></button>
         <button id="openTasks" aria-haspopup="dialog" title="Challenges (T)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><span class="lbl-long">Challenges</span><span class="lbl-short">Tasks</span><i class="tbadge" id="taskBadge" hidden></i></button>
         <button id="openGear" aria-haspopup="dialog" title="Gear and shop (K)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 7V5a4 4 0 0 1 8 0v2M5 7h14l-1 14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6" stroke="currentColor" stroke-width="2"/></svg><span>Gear</span></button>
+        <button id="openNb" hidden aria-haspopup="dialog" aria-label="Dr. Clark's notebook" title="Dr. Clark's notebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 3v18M10 8h6M10 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 9h2v4h-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><i class="tbadge" id="nbBadge" hidden></i></button>
         <button id="openHelp" aria-haspopup="dialog" aria-label="How to play" title="How to play (I)"><span style="font-size:20px">?</span></button>
       </div>
       <button class="bino" id="bino" aria-pressed="false">Binoculars</button>
@@ -246,6 +247,7 @@ dt{color:var(--mute)}dd{margin:0}
       <button class="gobtn" id="goBtn" hidden>Follow the path</button>
       <button class="gobtn" id="boatBtn" hidden>Board the swan boat</button>
       <button class="gobtn" id="campBtn" hidden>Light the fire</button>
+      <button class="gobtn" id="nbBtn" hidden>Pick up the notebook</button>
       <div class="flash" id="flash" aria-hidden="true"></div>
       <button class="camb" id="camBtn" aria-pressed="false" aria-label="Camera" title="Camera (P)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       <div class="camui" id="camui" hidden>
@@ -341,6 +343,14 @@ dt{color:var(--mute)}dd{margin:0}
 <h2 id="tTitle">Challenges</h2>
 <p class="hint">Complete challenges to earn coins, then spend them in the shop. Each bird only counts once, so look for new individuals.</p>
 <div id="taskList"></div>
+</div>
+</div>
+
+<div class="panel" id="pNb" hidden>
+<div class="pcard small nbook" role="dialog" aria-modal="true" aria-labelledby="nbTitle">
+<button class="x" data-close aria-label="Close notebook">×</button>
+<h2 id="nbTitle">Dr. Clark's field notebook</h2>
+<div id="nbBody"></div>
 </div>
 </div>
 
@@ -598,6 +608,8 @@ def('sunbittern','Sunbittern','Eurypyga helias','R','sufw',3,'wade','heron',13,'
 def('kingvulture','King Vulture','Sarcoramphus papa','R','sufw',3,'soar','eagle',28,'#ece6dc,#151515,#e8603a,#ece6dc,#e8603a','ring:#7a7a7a','d','Has a stronger bill than other vultures, so it often tears open carcasses that smaller vultures then share. It finds food partly by watching them.');
 def('harpy','Harpy Eagle','Harpia harpyja','R','sufw',5,'perch','eagle',34,'#3a3a3a,#2a2a2a,#9a9a9a,#f2f2f0,#2a2a2a','c:#7a7a7a,ring:#2a2a2a','d',"One of the most powerful eagles on Earth, with talons about as long as a grizzly bear's claws. It snatches sloths and monkeys from the canopy.");
 def('tinamou','Great Tinamou','Tinamus major','R','sufw',2,'ground','tinamou',15,'#6a6a3a,#5a5a32,#7a6a4a,#a8a07a,#4a4a3a','','c','Heard far more than seen. Its trembling whistles drift through the forest at dusk, and males sit on the glossy blue eggs.');
+def('ivorybill','Ivory-billed Woodpecker','Campephilus principalis','M','sufw',4,'trunk','woodp',17,'#121212,#121212,#121212,#121212,#efe6cc','c:#d8201e,ck,wp','d','Nicknamed the Lord God Bird. It is larger than a Pileated Woodpecker, with a pale ivory bill and broad white wing patches. The last widely accepted sighting was in Louisiana in 1944, and in 2021 the U.S. Fish and Wildlife Service proposed declaring it extinct. Searchers still argue over later reports. In Wide Skies, it is a legend you earn by finishing Dr. Clark\'s notebook.');
+SPEC.find(x=>x.id==='ivorybill').legend=true;
 
 const SC={b:'#26342e',w:'#26342e',h:'#26342e',u:'#26342e',k:'#26342e',sil:1};
 const silF=sp=>({c:sp.f.c?SC.b:0,t:sp.f.t,dn:sp.f.dn});
@@ -1579,6 +1591,29 @@ function build(){
   const x=d.b[0]+2.3,z=d.b[1]+1.2;g.position.set(x,0,z);g.rotation.y=Math.PI/2;world.add(g);
   Z.boat={g,x,z,h:Math.PI/2,ph:rnd()*6,name:'kayak',verb:'paddle',seat:[-.2,0],eye:.8,sp:2.5,bob:.7,pad}
   buildCamp(meshH)}
+ // Dr. Clark's notebook, left on the backyard bench until you pick it up
+ if(h==='Y'&&!A&&!nbOn()){const yaw=Math.atan2(5.5,8.5),bx=5.5+Math.cos(yaw)*.5,bz=3.5-Math.sin(yaw)*.5,y0=meshH(5.5,3.5)+.5,g=new THREE.Group();g.position.set(bx,y0,bz);g.rotation.y=yaw+.35;
+  const bm=(w,hh,d,c,x,y,z)=>{const o=new THREE.Mesh(own(new THREE.BoxGeometry(w,hh,d)),own(new THREE.MeshLambertMaterial({color:c})));o.position.set(x,y,z);o.castShadow=true;g.add(o);return o};
+  bm(.17,.008,.23,'#5a3820',0,.004,0);bm(.16,.024,.22,'#efe4c6',.004,.02,0);bm(.17,.008,.23,'#5a3820',0,.036,0);bm(.012,.042,.23,'#4a2c18',-.084,.02,0);bm(.03,.044,.232,'#2a1c12',.05,.02,0);   // leather covers, pages, spine, strap
+  const cv=document.createElement('canvas');cv.width=cv.height=64;const x2=cv.getContext('2d'),gr=x2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,248,210,1)');gr.addColorStop(.3,'rgba(255,230,150,.45)');gr.addColorStop(1,'rgba(255,220,120,0)');x2.fillStyle=gr;x2.fillRect(0,0,64,64);
+  const gl=new THREE.Sprite(own(new THREE.SpriteMaterial({map:own(new THREE.CanvasTexture(cv)),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));gl.position.set(bx,y0+.16,bz);
+  const grp=new THREE.Group();grp.add(g,gl);world.add(grp);Z.nbook={g:grp,x:bx,z:bz,glint:gl}}
+ // a heart with "T + S" carved into the back of the big tree to the left of the deciduous forest start
+ if(h==='F'&&!A){let tr=null,bd=1.5;for(const e of L.trunk){const d=Math.hypot(e.p[0]+8.3,e.p[2]-11.5);if(d<bd&&e.s[0]>.45){bd=d;tr=e}}
+  if(tr){const [x,by,z]=tr.p,sx=tr.s[0],sy=tr.s[1],gy=by+.2,hb=1.65,r=sx*(1-.4*hb/sy),ap=r*Math.cos(Math.PI/7);
+   // pick the flat face of the 7-sided trunk that faces most directly away from the start (0,5)
+   const ax=x-0,az=z-5,al=Math.hypot(ax,az);let best=0,bi=0;for(let i=0;i<7;i++){const th=(i+.5)/7*6.283,dt=Math.sin(th)*ax/al+Math.cos(th)*az/al;if(dt>best){best=dt;bi=i}}
+   const th=(bi+.5)/7*6.283,nx=Math.sin(th),nz=Math.cos(th);
+   const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d');
+   const heart=()=>{c.beginPath();c.moveTo(128,226);c.bezierCurveTo(60,180,14,140,22,86);c.bezierCurveTo(30,36,96,22,128,70);c.bezierCurveTo(160,22,226,36,234,86);c.bezierCurveTo(242,140,196,180,128,226);c.closePath()};
+   c.lineCap=c.lineJoin='round';c.font='bold 66px Georgia, serif';c.textAlign='center';c.textBaseline='middle';
+   // each cut: a dark shadowed edge, then the pale fresh wood showing in the groove
+   const cut=(fn,w)=>{c.save();c.translate(2,3);c.strokeStyle='rgba(38,24,14,.85)';c.lineWidth=w+5;fn();c.restore();c.strokeStyle='#c9a676';c.lineWidth=w;fn();c.strokeStyle='rgba(120,88,56,.55)';c.lineWidth=w*.35;fn()};
+   cut(()=>{heart();c.stroke()},9);
+   cut(()=>{c.strokeText('T + S',128,118)},5);
+   const tx=own(new THREE.CanvasTexture(cv));tx.anisotropy=4;
+   const pl=new THREE.Mesh(own(new THREE.PlaneGeometry(.42,.42)),own(new THREE.MeshLambertMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3})));
+   pl.position.set(x+nx*(ap+.006),gy+1.45,z+nz*(ap+.006));pl.rotation.order='YXZ';pl.rotation.y=Math.atan2(nx,nz);pl.rotation.x=-Math.atan(.4*sx/sy*Math.cos(Math.PI/7));world.add(pl);Z.carving=[x,z,nx,nz]}}
  for(const r of edgeRails){const dx=r.x1-r.x0,dz=r.z1-r.z0,L2=Math.hypot(dx,dz),yaw=Math.atan2(-dx,-dz),pc='#6f5a44';
   for(const ry of[.5,.95])put(L.dbox,(r.x0+r.x1)/2,r.y+ry,(r.z0+r.z1)/2,yaw,0,0,0,.06,.07,L2,pc);
   const gy=Math.min(hAt(r.x1,r.z1),r.y)-.6;put(L.dbox,r.x1,gy,r.z1,yaw,0,0,0,.1,r.y+1-gy,.1,pc)}
@@ -2101,7 +2136,7 @@ const AREAS={
    side:()=>{const f=TRAIL.R.f;return{a:[f(-58)-1,-58],b:[f(-58)-15,-63],mark:'log'}},spec:{id:'spec_rainbow',n:'Waterfall rainbow',d:'On a sunny day, see a rainbow shine in the mist of the Hidden Waterfall.'}}]
 };
 const AREA_ONLY=[['prothonotary','pond'],['redheaded','pond'],['cerulean','bluff'],['blackvulture','bluff'],['bluebird','school'],['chimneyswift','school'],['greenheron','creek'],['bbwood','bog'],['goldeneye','lake'],
- ['grasssparrow','lek'],['burrowowl','dogtown'],['prairiedog','dogtown'],['kingrail','cranes'],['mskite','cypress'],['razorbill','cliffs'],['gannet','cliffs'],['clapperrail','saltmarsh'],['hoodedoriole','oasis'],
+ ['grasssparrow','lek'],['burrowowl','dogtown'],['prairiedog','dogtown'],['kingrail','cranes'],['mskite','cypress'],['ivorybill','cypress'],['razorbill','cliffs'],['gannet','cliffs'],['clapperrail','saltmarsh'],['hoodedoriole','oasis'],
  ['canyonwren','canyon'],['bellbird','canopy'],['sunbittern','falls']];
 for(const [id,a] of AREA_ONLY){const x=SPEC.find(q=>q.id===id);if(x)x.area=a}
 const MAIN_N={F:'Forest trail',Y:'Backyard',B:'Lake trail',P:'Prairie trail',M:'Marsh boardwalk',C:'Beach',D:'Desert trail',R:'Rainforest trail'};
@@ -2177,11 +2212,12 @@ const AREA_COL={
 
 // The rainforest is a bonus habitat: its animals stay hidden until every main bird and mammal is logged.
 const isBonus=x=>x.h==='R';
-const mainLeft=()=>SPEC.filter(x=>!isBonus(x)&&!st.found[x.id]).length+MAM.filter(x=>!isBonus(x)&&!st.mammals[x.id]).length;
-const mainTotal=()=>SPEC.filter(x=>!isBonus(x)).length+MAM.filter(x=>!isBonus(x)).length;
+const mainLeft=()=>SPEC.filter(x=>!isBonus(x)&&!x.legend&&!st.found[x.id]).length+MAM.filter(x=>!isBonus(x)&&!st.mammals[x.id]).length;
+const mainTotal=()=>SPEC.filter(x=>!isBonus(x)&&!x.legend).length+MAM.filter(x=>!isBonus(x)).length;
 const bonusOn=()=>mainLeft()===0;
-const vis=x=>!isBonus(x)||bonusOn();
-function weightOf(sp){if(locked(sp)||!around(sp)||sp.id==='piha')return 0;let w=RW[sp.r]*ACTF[sp.act][st.tod]*wxBird(sp)*feedK(sp);if(sp.r===5&&!st.found[sp.id])w*=10;if(sp.r>=3)w*=1+3*pat;if(birds.some(b=>b.sp===sp))w*=.35;return w}
+const vis=x=>(!isBonus(x)||bonusOn())&&(!x.legend||!!st.found[x.id]);
+function weightOf(sp){if(sp.legend){if(st.tod==='night'||birds.some(b=>b.sp===sp))return 0;if(!(st.nb&&st.nb.done[35]))return nbFinalOpen()?60:0;return st.season==='u'?.06:0}   // after the first sighting: a very rare summer visitor to Cypress Slough
+if(locked(sp)||!around(sp)||sp.id==='piha')return 0;let w=RW[sp.r]*ACTF[sp.act][st.tod]*wxBird(sp)*feedK(sp);if(sp.r===5&&!st.found[sp.id])w*=10;if(sp.r>=3)w*=1+3*pat;if(birds.some(b=>b.sp===sp))w*=.35;return w}
 const ZONES={perch:['perch','ground'],trunk:['trunk','perch'],ground:['ground'],swim:['swim','wade','ground'],wade:['wade','shore','ground'],shore:['shore','wade','ground'],soar:['soar'],hover:['hover','perch'],owl:['perch','ground']};
 function zoneFor(beh){for(const z of ZONES[beh]){if(z==='perch'&&Z.perch.length||z==='trunk'&&Z.trunk.length||z==='swim'&&Z.swim||z==='wade'&&Z.wade||z==='shore'&&Z.shore||z==='hover'&&Z.fl.length||z==='ground'||z==='soar')return z}return 'ground'}
 function aimPoint(inView){const d=inView?(Math.random()-.5)*1.3:(Math.random()<.5?1:-1)*(1.1+Math.random()*1.9);return player.yaw+d}
@@ -2226,7 +2262,8 @@ function makeBird(sp,view){
  if(feeder&&FOOD[feeder.k].t(sp)&&Math.random()<.7){const fp=feeder.pts.find(p=>!p.occ);if(fp&&(z==='perch'||z==='hover'||z==='trunk'||z==='ground')){fp.occ=b;b.anchor=fp;b.tgt.copy(fp.p);b.z=z==='hover'?'hover':'perch';b.M=buildBird(sp);world.add(b.M.root);const a=Math.random()*6.283;b.pos.set(b.tgt.x+Math.cos(a)*45,b.tgt.y+18+Math.random()*10,b.tgt.z+Math.sin(a)*45);b.life=14+Math.random()*16;return b}}
  if(z==='perch'||z==='hover'){const list=z==='perch'?Z.perch:Z.fl,pt=sample(()=>true,view,5,22)||new V3(player.x,0,player.z-10);const p=nearFree(list,pt,16)||nearFree(list,new V3(player.x,0,player.z),45);if(!p)return null;p.occ=b;b.anchor=p;b.tgt.copy(p.p)}
  else if(z==='trunk'){const pt=sample(()=>true,view,5,22)||new V3(player.x,0,player.z-10);let tr=null,bd=1e9;for(const t of Z.trunk){const d=Math.hypot(t.x-pt.x,t.z-pt.z);if(d<bd&&!t.occ){bd=d;tr=t}}if(!tr)return null;
-  tr.occ=b;b.tr=tr;const a=Math.atan2(player.z-tr.z,player.x-tr.x)+(Math.random()-.5)*1.8;b.n=new V3(Math.cos(a),0,Math.sin(a));b.tgt.set(tr.x+b.n.x*(tr.r+.6*sp.sz0*.022),tr.y0+Math.random()*(tr.y1-tr.y0),tr.z+b.n.z*(tr.r+.6*sp.sz0*.022))}
+  if(sp.legend){let best=null,bs=1e9;for(const t of Z.trunk){if(t.occ)continue;const d=Math.hypot(t.x-player.x,t.z-player.z);if(d<7||d>24)continue;const ang=Math.atan2(-(t.x-player.x),-(t.z-player.z))-player.yaw,da=Math.abs(Math.atan2(Math.sin(ang),Math.cos(ang)));const sc=Math.abs(d-13)+da*12+Math.max(0,t.y0-6)*2;if(sc<bs){bs=sc;best=t}}if(best)tr=best}   // the legend lands low on a trunk in plain view
+  tr.occ=b;b.tr=tr;const a=Math.atan2(player.z-tr.z,player.x-tr.x)+(sp.legend?(Math.random()-.5)*.5:(Math.random()-.5)*1.8);b.n=new V3(Math.cos(a),0,Math.sin(a));b.tgt.set(tr.x+b.n.x*(tr.r+.6*sp.sz0*.022),sp.legend?Math.min(tr.y1,Math.max(tr.y0,hAt(tr.x,tr.z)+2.2)+Math.random()*2):tr.y0+Math.random()*(tr.y1-tr.y0),tr.z+b.n.z*(tr.r+.6*sp.sz0*.022))}
  else if(z==='soar'){b.st='idle';b.cy=14+Math.random()*16+(Z.soarUp||0);b.R=8+Math.random()*16;b.ang=Math.random()*6.283;b.sd=Math.random()<.5?1:-1;const pt=sample(()=>true,view,15,40)||new V3(player.x,0,player.z-25);b.tc=pt;b.cx=pt.x+(Math.random()-.5)*120;b.cz=pt.z+(Math.random()-.5)*120;b.pos.set(b.cx,b.cy,b.cz)}
  else{const cond=z==='swim'?Z.swim:z==='wade'?Z.wade:z==='shore'?Z.shore:Z.ground;const pt=sample(cond,view,z==='ground'?5:6,z==='ground'?22:35);if(!pt)return null;b.tgt.copy(pt);if(z==='swim')b.tgt.y=0}
  b.M=buildBird(sp);world.add(b.M.root);
@@ -2320,7 +2357,7 @@ function campTick(dt){const c=Z&&Z.camp;if(!c)return;
   c.ep[k*3]=e.x+e.vx*e.t+Math.sin(e.t*5+k)*.03;c.ep[k*3+1]=.3+e.t*1.1;c.ep[k*3+2]=e.z+e.vz*e.t}
  c.eg.attributes.position.needsUpdate=true}
 function campLight(v){const c=Z&&Z.camp;if(!c)return;c.lit=v;c.fl.visible=v;c.emb.visible=v;c.light.intensity=v?1.7:0;
- toast(v?'You light the campfire. It crackles to life.':'You put out the campfire.');if(actx)ambUpdate(true);campKey=''}
+ toast(v?'You light the campfire. It crackles to life.':'You put out the campfire.');if(v)nbEvent({k:'camp'});if(actx)ambUpdate(true);campKey=''}
 let campKey='';
 function campUI(){const c=Z&&Z.camp,near=!!(c&&!boating&&Math.hypot(player.x-c.x,player.z-c.z)<2.6),k=near+'|'+(c&&c.lit);if(k===campKey)return;campKey=k;
  const el=$('campBtn');el.hidden=!near;if(near)el.textContent=c.lit?'Put out the fire':'Light the fire'}
@@ -2338,8 +2375,8 @@ function updateBird(b,dt,moving){
   if(singTick(b,dt,b.pos)&&!b.act&&!b.M.owl&&(b.z==='perch'||b.z==='ground'||b.z==='shore')&&SINGERS.has(sp.look))actStart(b,'sing');
   const dist=b.pos.distanceTo(camera.position);
   const hd=Math.hypot(b.pos.x-player.x,b.pos.z-player.z);
-  if(b.z!=='soar'&&b.z!=='swim'&&!stealth()&&walkingNow&&hd<(gear.boots?5.5:7)*scareK()&&ptr.b!==b){leave(b);if(!closeWarned){closeWarned=true;toast('Too close! Tap Crouch to sneak up on animals.')}}
-  else if(moving&&sp.r>=3&&!(b.act&&b.act.k==='dive')&&dist<28*scareK()&&Math.random()<dt*1.1*flushK()&&ptr.b!==b){leave(b);toast(st.found[sp.id]?`The ${sp.n} flushed. Move slowly near shy birds.`:'A shy bird flushed. Move slowly to keep rare birds around.')}
+  if(!b.tame&&b.z!=='soar'&&b.z!=='swim'&&!stealth()&&walkingNow&&hd<(gear.boots?5.5:7)*scareK()&&ptr.b!==b){leave(b);if(!closeWarned){closeWarned=true;toast('Too close! Tap Crouch to sneak up on animals.')}}
+  else if(!b.tame&&moving&&sp.r>=3&&!(b.act&&b.act.k==='dive')&&dist<28*scareK()&&Math.random()<dt*1.1*flushK()&&ptr.b!==b){leave(b);toast(st.found[sp.id]?`The ${sp.n} flushed. Move slowly near shy birds.`:'A shy bird flushed. Move slowly to keep rare birds around.')}
   else if(b.life<=0&&!(b.act&&b.act.k==='dive'))leave(b);
   else if(b.act)actTick(b,dt);
   else{b.ht-=dt;actMaybe(b,dt);if(b.act){M.root.position.copy(b.pos);return true}
@@ -2399,7 +2436,7 @@ function frame(ts){
  if(Math.abs(camera.fov-fovNow)>.01){camera.fov=fovNow;camera.updateProjectionMatrix()}
  const gy=Math.max(groundY(player.x,player.z),Z&&Z.water?-.2:-99);
  if(!isFinite(eyeH))eyeH=1.65;if(!isFinite(player.x)||!isFinite(player.z)){player.x=0;player.z=5;boating=null}
- eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();campTick(dt);clueTick(dt);camera.position.set(player.x,gy+eyeH+(walk||keys.f||keys.b?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);
+ eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();campTick(dt);nbTick(dt);clueTick(dt);camera.position.set(player.x,gy+eyeH+(walk||keys.f||keys.b?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);
  const angV=Math.abs(player.yaw-prevYaw)/Math.max(dt,1e-3)*(fovNow/62),linV=Math.hypot(player.x-prevPX,player.z-prevPZ)/Math.max(dt,1e-3);prevYaw=player.yaw;prevPX=player.x;prevPZ=player.z;
  const moving=angV>(stealth()?2.2:1.2)||linV>.5&&!stealth();walkingNow=linV>.4;
  pat=moving?Math.max(0,pat-dt*.8):Math.min(1,pat+dt/35*patK());
@@ -2493,6 +2530,7 @@ const VOC={
  woodthrush:{g:6,vol:1.3,v:[()=>[W(0,.07,[2000],{h:[.1]}),W(.12,.08,[2400],{h:[.1]}),W(.25,.15,[3100,2900],{h:[.1]}),...seq(.45,10,.03,(i,t)=>[W(t,.025,[4600+(i%2)*1400],{a:.6}),W(t,.025,[6200-(i%3)*500],{a:.4})])],
   ()=>[W(0,.07,[1800],{h:[.1]}),W(.12,.09,[2700],{h:[.1]}),W(.26,.15,[2400,2600],{h:[.1]}),...seq(.46,11,.028,(i,t)=>[W(t,.022,[5200-(i%2)*900],{a:.6}),W(t,.022,[3900+(i%3)*400],{a:.4})])],()=>seq(0,5,.12,(i,t)=>W(t,.035,[4400,3300],{h:[.2]}))],c:[2]},
  tanager:{g:6,vol:1.2,v:[()=>carol([[[2600,3200],[3100,2600]],[[2400,3000],[2900,2500]],[[2800,3300],[3200,2700]],[[2500,3100],[3000,2600]]],{v:[90,.06],n:.5,h:[.3]}),()=>[W(0,.05,[4600,3000],{h:[.15]}),R(.09,.24,[2300,2500,2200],{F:VQ.hoarse,n:.5})]],c:[1]},
+ ivorybill:{g:9,vol:1.7,v:[()=>seq(0,3+(Math.random()*2|0),.42,(i,t)=>R(t,.12,[620+i*8],{F:[[1250,450,1],[2500,600,.75],[3700,800,.45]],n:.06})),()=>drum(2,.085,820,1.6)]},
  pileated:{g:12,vol:1.8,v:[()=>seq(0,12,.13,(i,t)=>R(t,.08,[1150+150*Math.sin(i/11*Math.PI)],{F:[[2400,1000,1],[3600,1000,.5]],n:.15})),()=>drum(22,i=>.055+i*.002,900)]},
  nuthatch:{g:7,vol:1,v:[()=>seq(0,4,.22,(i,t)=>R(t,.1,[650,620],{F:VQ.nasal,n:.15})),()=>seq(0,9,.11,(i,t)=>W(t,.07,[1500,1700],{h:[.4,.2]}))]},
  titmouse:{g:6,vol:1.2,v:[()=>seq(0,4,.38,(i,t)=>[W(t,.07,[3700,3500],{h:[.1]}),W(t+.1,.17,[3000,2500],{h:[.1]})]),()=>[W(0,.1,[7200,6600]),...seq(.16,4,.12,(i,t)=>R(t,.09,[2300,2000],{F:VQ.dee,n:.4}))]],c:[1]},
@@ -2952,6 +2990,7 @@ $('mplay').onclick=()=>{ensureAudio();const b=$('mplay'),V=SONG.VOC[b.dataset.id
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 let openPanel=null,panelFocus=null;
 function showPanel(id){if(openPanel)hidePanel(true);
+ if(id==='pNb')renderNb();
  if(id==='pTasks'){ensureCh();renderTasks()}
  if(id==='pGear')renderShop();
  if(id==='pHab')renderAreas();
@@ -3489,7 +3528,7 @@ function placeFeather(sp,pos,ty){
  return f;
 }
 function featherPool(){
- const here=SPEC.filter(sp=>inScene(sp)&&fMissing(sp).length);
+ const here=SPEC.filter(sp=>inScene(sp)&&!sp.legend&&fMissing(sp).length);
  const legend=here.filter(sp=>locked(sp)&&legendLeft(sp)>0);
  if(legend.length&&Math.random()<.4)return pick(legend);
  const pool=here.filter(sp=>sp.r<5);if(!pool.length)return null;
@@ -3568,10 +3607,10 @@ function drawCase(cv,sp){
 }
 function renderCase(){
  const on=bonusOn(),hab=st.cf==='R'&&!on?'all':st.cf||'all';
- const all=SPEC.filter(vis),tot=all.length*NEED,got=all.reduce((a,sp)=>a+fCount(sp.id),0),sets=all.filter(sp=>fCount(sp.id)===NEED).length;
+ const all=SPEC.filter(sp=>vis(sp)&&!sp.legend),tot=all.length*NEED,got=all.reduce((a,sp)=>a+fCount(sp.id),0),sets=all.filter(sp=>fCount(sp.id)===NEED).length;
  $('caseTally').innerHTML=`<strong>${got}</strong> of ${tot} feathers · <strong>${sets}</strong> complete set${sets===1?'':'s'}<div class="prog"><i style="width:${(got/tot*100).toFixed(1)}%"></i></div>`;
  const habs=Object.assign({all:'All habitats'},HABS);if(!on)delete habs.R;
- $('cf').innerHTML=Object.entries(habs).map(([k,v])=>{const l=SPEC.filter(sp=>vis(sp)&&(k==='all'||sp.h.includes(k))),done=l.length&&l.every(sp=>fCount(sp.id)===NEED);return`<button class="chip" data-k="${k}" aria-pressed="${hab===k}">${typeof v==='string'?v:v.n}${done?' ✓':''}</button>`}).join('');
+ $('cf').innerHTML=Object.entries(habs).map(([k,v])=>{const l=SPEC.filter(sp=>vis(sp)&&!sp.legend&&(k==='all'||sp.h.includes(k))),done=l.length&&l.every(sp=>fCount(sp.id)===NEED);return`<button class="chip" data-k="${k}" aria-pressed="${hab===k}">${typeof v==='string'?v:v.n}${done?' ✓':''}</button>`}).join('');
  const list=all.filter(sp=>hab==='all'||sp.h.includes(hab)).sort((a,b)=>fCount(b.id)-fCount(a.id)||a.r-b.r);
  $('caseGrid').innerHTML=list.map(sp=>{const n=fCount(sp.id),known=st.found[sp.id]||sp.r===5,name=n||known?(known?sp.n:'Unidentified bird'):'Not yet found';
   return`<div class="box${n===NEED?' full':''}${n?'':' empty'}"><canvas data-c="${sp.id}" width="340" height="200"></canvas><b>${name}</b><small>${n} of ${NEED} feathers${n===NEED?' · Complete set':''}</small></div>`}).join('');
@@ -3593,7 +3632,7 @@ const CGROUPS={
  trop:{n:'parrots, toucans or trogons',one:'parrot, toucan or trogon',t:sp=>['parrot','macaw','toucan','trogon'].includes(sp.look)}};
 const hLow=k=>/^(Sonoran|Atlantic)/.test(HABS[k].n)?HABS[k].n:HABS[k].n.toLowerCase();
 const openHabs=()=>HK.split('').filter(k=>k!=='R'||bonusOn());
-const availSpec=(season,filt)=>SPEC.filter(sp=>vis(sp)&&!locked(sp)&&sp.r<=2&&(!season||sp.se.includes(season))&&sp.h.split('').some(k=>openHabs().includes(k))&&(!filt||filt(sp)));
+const availSpec=(season,filt)=>SPEC.filter(sp=>vis(sp)&&!sp.legend&&!locked(sp)&&sp.r<=2&&(!season||sp.se.includes(season))&&sp.h.split('').some(k=>openHabs().includes(k))&&(!filt||filt(sp)));
 const CTXT={any:c=>`Identify ${c.n} birds`,hab:c=>`Identify ${c.n} birds in the ${hLow(c.h)}`,grp:c=>c.n===1?`Identify a ${CGROUPS[c.g].one}`:`Identify ${c.n} ${CGROUPS[c.g].n}`,
  dist:c=>`Identify ${c.n} different species`,fth:c=>`Collect ${c.n} feather${c.n>1?'s':''}`,mam:c=>c.n===1?'Spot a mammal':`Spot ${c.n} mammals`,sit:c=>`Identify ${c.n} birds while sitting`,
  rare:c=>'Identify an uncommon or rarer bird',
@@ -3639,7 +3678,68 @@ function ensureCh(){
  const wk=weekNum(today);if(!st.ch.w||st.ch.w.k!==wk){st.ch.w={k:wk,list:genChallenges('w',wk)};ch=true}
  for(const [g,kind,key] of [[st.ch.d,'d',today],[st.ch.w,'w',wk]])if(!g.list.some(c=>c.t.startsWith('ph'))){g.list.push(genPhoto(kind,key));ch=true}
  if(ch){save();renderTasks()}}
-function chEvent(ev){ensureCh();let any=false;
+
+// ---------- Dr. Timothy Clark's field notebook: 35 errands across the seven habitats, a journal, and a legend ----------
+const NB={pages:[{"h": "Y", "k": "bird", "sp": "chickadee", "t": "Says its own name", "q": "A little gray bird in a black cap that says its own name: chick-a-dee-dee-dee. The more “dee”s on the end, the more worried it is. Find one.", "ok": "Chickadees remember thousands of hiding spots for their seeds. I can't remember where I left my reading glasses."}, {"h": "Y", "k": "bird", "sp": "carwren", "t": "Tea-kettle, tea-kettle!", "q": "A tiny rusty-brown bird with a white eyebrow and a voice ten sizes too big: tea-kettle, tea-kettle, tea-kettle! It sings in every season.", "ok": "Carolina Wrens pair up and stay together all year. My wife and I managed fifty-one."}, {"h": "Y", "k": "bird", "sp": "goldfinch", "t": "Potato chip", "q": "A small yellow-and-black finch that bounces through the air in loops, calling “po-ta-to-chip” on every dip. It loves the thistle feeder.", "ok": "Goldfinches turn a dull olive in winter. Don't let the disguise fool you."}, {"h": "Y", "k": "bird", "sp": "bluejay", "t": "The neighborhood gossip", "q": "Bright blue, loud, and clever enough to imitate a hawk's scream. When something is wrong in the yard, this bird tells everyone.", "ok": "Blue Jays plant oak trees by forgetting where they buried their acorns. Half the forest owes them a thank-you."}, {"h": "Y", "k": "bird", "sp": "greenheron", "a": "creek", "t": "A heron that goes fishing", "q": "Down at Sycamore Creek in summer, a small heron drops bits of bait on the water to lure fish in. Follow the faint path off the backyard and look low along the bank.", "ok": "One of the few birds known to fish with bait. I watched one for an hour once and never saw it miss."}, {"h": "F", "k": "bird", "sp": "woodthrush", "t": "Ee-oh-lay", "q": "In summer, a brown bird with a spotted chest plays a flute in the deep woods: ee-oh-LAY. It can sing two notes at the same time.", "ok": "Thoreau thought this was the finest song in the forest. I agree with him, which is rare."}, {"h": "F", "k": "bird", "sp": "revireo", "t": "Here I am, where are you?", "q": "High in the leaves, a bird asks over and over, “Here I am. Where are you?” all day long. Look for a gray cap and a red eye.", "ok": "One patient observer counted a Red-eyed Vireo singing more than 20,000 songs in a single day. I'm tired just writing that."}, {"h": "F", "k": "bird", "sp": "pileated", "t": "The rectangle carver", "q": "A woodpecker as big as a crow, with a flaming red crest, that chisels rectangular holes the size of my hand. Study this one closely. You will need the practice later.", "ok": "Remember where its white patches are, and where they aren't. It matters more than you know."}, {"h": "F", "k": "mam", "sp": "redfox", "t": "Orange and quiet", "q": "Not every page is a bird. In the forest, look for an orange coat, black stockings and a tail tipped in white.", "ok": "Foxes hunt mice by listening, then pouncing straight down into the leaves."}, {"h": "F", "k": "bird", "sp": "prothonotary", "a": "pond", "t": "The swamp canary", "q": "At Beaver Pond in summer, a warbler as golden as a candle flame nests in old tree holes over the water. Find the pond off the forest trail.", "ok": "Old-timers called it the swamp canary. It nests in the same kind of flooded forest where the ivory-bill used to live. Keep that in mind."}, {"h": "B", "k": "bird", "sp": "loon", "t": "The lonely wail", "q": "On the cold lake in summer, a black-and-white diver wails like the lake itself is lonely. Watch it slip under and come up somewhere else.", "ok": "Loons have heavy, solid bones, unlike most birds. It helps them dive."}, {"h": "B", "k": "bird", "sp": "canjay", "t": "The camp robber", "q": "A fluffy gray jay so bold that trappers called it the camp robber. It will take food right off your plate, and it stays all winter.", "ok": "Canada Jays stick bits of food under bark with their saliva, then live on their pantry through the coldest months."}, {"h": "B", "k": "bird", "sp": "borchick", "t": "A chickadee with a cold", "q": "A chickadee in a brown cap whose voice sounds wheezy, like it has a head cold. You'll only find it among the spruces.", "ok": "Compare it with the Black-capped Chickadee in your backyard. Same family, different accent."}, {"h": "B", "k": "bird", "sp": "sprgrouse", "t": "The fool hen", "q": "A dark grouse of the spruce woods, so tame that trappers called it the fool hen. It sits still and trusts its camouflage. Walk slowly.", "ok": "Patience. This is the bird that teaches it."}, {"h": "B", "k": "camp", "t": "My old campsite", "q": "On the far side of the big island at Big Lake Shore there's a campsite I used for twenty summers. Paddle out, find the little path up from the water, and light a fire in my old pit.", "ok": "I hope the tent still holds. Sit on the log for a while and listen."}, {"h": "P", "k": "bird", "sp": "meadowlark", "t": "Spring o' the year", "q": "A yellow-breasted bird with a black V on its chest sings from the fence posts: “spring-o'-the-YEAR!” It isn't really a lark at all.", "ok": "Meadowlarks are actually blackbirds. Never trust a name."}, {"h": "P", "k": "bird", "sp": "dickcissel", "t": "It says its name", "q": "In high summer, a little bird with a yellow chest and a black bib says its own name from the tallest weeds: dick, dick, ciss-ciss-cissel.", "ok": "Dickcissels move around from year to year, following the best grass."}, {"h": "P", "k": "bird", "sp": "bobolink", "t": "A backward tuxedo", "q": "A bird that wears its tuxedo backward: black underneath, white on its back, with a straw-colored cap. Its song bubbles like a little robot.", "ok": "Bobolinks fly to South America and back every year, more than 12,000 miles."}, {"h": "P", "k": "bird", "sp": "prairiechicken", "t": "The boomer", "q": "At the Booming Grounds, males puff up orange air sacs, raise feather “ears,” stamp their feet and make a low, hollow moan. They're rare. Be patient.", "ok": "Settlers said the booming carried for a mile on a still morning."}, {"h": "P", "k": "bird", "sp": "burrowowl", "a": "dogtown", "t": "The owl underground", "q": "At Prairie Dog Town lives an owl that hunts by day and nests underground in an old burrow. Long legs, bright yellow eyes, and a habit of bobbing.", "ok": "Young Burrowing Owls hiss like a rattlesnake when something peers into the burrow."}, {"h": "M", "k": "bird", "sp": "rwbb", "t": "Conk-la-ree!", "q": "A black bird with red shoulder patches sings “conk-la-REE!” from the top of a cattail and flashes his colors at every rival.", "ok": "The first bird back to the marsh each spring. When I hear it, I know winter has lost."}, {"h": "M", "k": "bird", "sp": "bittern", "t": "The bird that is a reed", "q": "A streaky brown heron stands with its bill pointed at the sky and sways with the reeds. Its call sounds like an old water pump: pump-er-LUNK.", "ok": "Folks called it the thunder-pumper. It took me three summers to see one."}, {"h": "M", "k": "bird", "sp": "sora", "t": "A whinny in the cattails", "q": "A small, chicken-shaped bird with a short yellow bill hides in the cattails. Its call is a whinny that runs downhill.", "ok": "Soras look like poor fliers, yet they migrate thousands of miles."}, {"h": "M", "k": "bird", "sp": "woodduck", "t": "Overdressed", "q": "The most overdressed duck in North America: a green helmet, a white chin strap and a red eye. It nests in tree holes, and the ducklings jump to the ground the day after they hatch.", "ok": "The jump can be fifty feet. They bounce. I've seen it."}, {"h": "M", "k": "bird", "sp": "sandhill", "t": "A rattle in the sky", "q": "In spring or fall, listen for a rolling, wooden rattle high overhead, then look for tall gray birds with red caps. Crane Fields, off the marsh, is a good bet.", "ok": "Cranes have been calling over marshes for millions of years. Our oldest neighbors."}, {"h": "C", "k": "bird", "sp": "oyster", "t": "A carrot for a bill", "q": "A black-and-white shorebird with a long, bright orange bill, like a carrot, made for prying open shellfish.", "ok": "Oystercatchers mostly eat mussels and clams. Never trust a name, again."}, {"h": "C", "k": "bird", "sp": "skimmer", "t": "The bird that plows the sea", "q": "In summer, a black-and-white bird flies low over calm water with its lower bill slicing the surface. The bottom half of its bill is longer than the top.", "ok": "When that lower bill touches a fish, it snaps shut faster than you can blink."}, {"h": "C", "k": "bird", "sp": "pelican", "t": "Headfirst", "q": "A big brown bird folds its wings and crashes headfirst into the sea, then comes up with a pouch full of water and, if it's lucky, a fish.", "ok": "Brown Pelicans nearly vanished because of the pesticide DDT. Banning it brought them back. Good news is worth writing down."}, {"h": "C", "k": "bird", "sp": "puffin", "t": "The sea parrot", "q": "In summer, a small seabird with a big, striped orange bill bobs on the water. Sailors called it the sea parrot.", "ok": "Puffins beat their wings hundreds of times a minute. They look like they're trying very hard, because they are."}, {"h": "C", "k": "mam", "sp": "seal", "t": "A dog in the water", "q": "Not a bird this time. Just past the breakers, look for a round, dog-like head watching you back.", "ok": "Harbor seals can doze underwater and drift up to breathe without waking."}, {"h": "D", "k": "bird", "sp": "cactuswren", "t": "The car that won't start", "q": "A big, spotted wren sings from the top of a cactus, and it sounds like a car that won't start: chug-chug-chug-chug.", "ok": "It builds football-shaped nests inside cholla, the spiniest cactus there is."}, {"h": "D", "k": "bird", "sp": "gquail", "t": "The teardrop topknot", "q": "A plump gray bird with a black, teardrop-shaped plume bobbing on its head. Families travel together and keep in touch with soft calls.", "ok": "A family group is called a covey. I always thought that was a lovely word."}, {"h": "D", "k": "bird", "sp": "roadrunner", "t": "Faster than me", "q": "A long-tailed cuckoo that would rather run than fly, up to 20 miles an hour. It eats lizards, and sometimes snakes.", "ok": "Nothing like the cartoons. Better, honestly."}, {"h": "D", "k": "bird", "sp": "gila", "t": "The saguaro carpenter", "q": "A woodpecker with a zebra-striped back and a plain tan face digs its nest hole in a saguaro cactus.", "ok": "The cactus seals the hole with a hard scab. Later, other birds move in. Even a woodpecker's hole is a home for someone else."}, {"h": "D", "k": "bird", "sp": "canyonwren", "a": "canyon", "t": "A song falling down stairs", "q": "In the Slot Canyon, listen for a song of clear notes that tumbles down the scale and echoes off the rock. Find the singer.", "ok": "If I could choose one sound to hear again, it might be this one."}],final:{"h": "M", "k": "bird", "sp": "ivorybill", "a": "cypress", "t": "The Lord God Bird", "q": "Cypress Slough, off the freshwater marsh. Stand on the boardwalk in daylight and listen for the double knock. Then look for black and white, a bill like bone, and a flash of red.", "ok": "You saw it. Write the date in the margin, the way I always meant to."},legend:[{"t": "My grandfather's bird", "x": "My grandfather grew up near a cypress swamp in Louisiana. He swore he once saw a woodpecker as big as a crow, with a bill like polished bone, and that the man beside him whispered, “Lord God, what a bird.” That's what folks called it: the Lord God Bird. The Ivory-billed Woodpecker."}, {"t": "Bigger than a Pileated", "x": "People mistake the Pileated Woodpecker for an ivory-bill all the time. Look at the wings. A perched ivory-bill shows a white shield on its lower back, and in flight the back edge of its wings is white. Its bill is pale ivory, not gray. Learn the Pileated well, and the difference will jump out at you."}, {"t": "The last sure sighting", "x": "The last sighting nearly everyone accepts was in 1944, in an old Louisiana forest called the Singer Tract. Then the trees were cut. After that, the reports turned into rumors: a glimpse here, a sound there. I have spent more nights reading those rumors than I'd like to admit."}, {"t": "Listen for the toy horn", "x": "You'll hear an ivory-bill before you see it. Its call is a nasal “kent,” like a child's tin horn, often a few in a row. And it knocks: not a long drumroll like other woodpeckers, but a double rap. BAM-bam. Learn that sound and you will never stop listening for it."}, {"t": "Arkansas, 2004", "x": "In 2004, searchers reported an ivory-bill in the Big Woods of Arkansas, and the news went around the world. A blurry video started an argument that still hasn't ended, and years of searching never produced a clear photograph. Some say that settles it. I say a swamp keeps its secrets."}, {"t": "Bark on the ground", "x": "Ivory-bills feed by prying big plates of bark off dead trees to reach beetle grubs. Years ago, in a cypress slough I won't name in ink, I found a dead tree with its bark peeled away in strips as long as my forearm. And at dawn I heard it, just once: BAM-bam."}, {"t": "For whoever finishes this", "x": "I'm too old for swamps now. But if you've done every errand in this book, you have the patience it takes. The slough with the cypress knees and the boardwalk, off the marsh. Go stand there quietly in daylight. I believe it's still there. Go and see it for both of us."}],intro:"If you're reading this, you found my notebook on the bench by the feeders. I left it there on purpose.\n\nI've watched birds for sixty years, and there is one I never managed to see. These pages are the errands I would run if my knees still let me. Each chapter is a different place. Do its pages in any order you like, and once you've done three, the next chapter will open. Finish a whole chapter and you'll find a page of my journal tucked in the back.\n\nAnd keep an ear out for a double knock."};
+NB.all=[...NB.pages,NB.final];
+const NB_CH='YFBPMCD',NB_COIN=20,NB_CHCOIN=60,NB_FIN=300;
+const nbOn=()=>!!(st.nb&&st.nb.found);
+const nbDoneIn=c=>NB.pages.filter((p,i)=>p.h===NB_CH[c]&&st.nb.done[i]).length;
+const nbChOpen=c=>c===0||nbDoneIn(c-1)>=3;
+const nbFinalOpen=()=>nbOn()&&NB.pages.every((p,i)=>st.nb.done[i]);
+const nbCount=()=>NB.pages.filter((p,i)=>st.nb.done[i]).length;
+function nbName(p){if(p.k==='camp')return 'the old campsite';const L=p.k==='mam'?MAM:SPEC,x=L.find(q=>q.id===p.sp);return x?x.n:p.sp}
+function nbEvent(ev){if(!nbOn())return;let hit=false;
+ NB.all.forEach((p,i)=>{if(st.nb.done[i])return;const open=i===35?nbFinalOpen():nbChOpen(NB_CH.indexOf(p.h));if(!open)return;
+  let ok=false;if(p.k==='bird')ok=ev.k==='bird'&&ev.sp.id===p.sp&&(!p.a||curArea()===p.a);else if(p.k==='mam')ok=ev.k==='mammal'&&ev.sp.id===p.sp;else if(p.k==='camp')ok=ev.k==='camp';
+  if(!ok)return;hit=true;st.nb.done[i]=Date.now();
+  if(i===35){addCoins(NB_FIN);setTimeout(()=>{chime();toast(`Dr. Clark's last page: you found the Ivory-billed Woodpecker! The notebook is complete. +${NB_FIN} coins`,true)},1800);st.nb.unread=true;return}
+  addCoins(NB_COIN);const c=NB_CH.indexOf(p.h),n=nbDoneIn(c);
+  setTimeout(()=>{chime();toast(`Notebook page done: \u201c${p.t}\u201d (${nbName(p)}). +${NB_COIN} coins`,true)},1400);
+  if(n===3&&c<6)setTimeout(()=>toast(`A new chapter of Dr. Clark's notebook has opened: ${HABS[NB_CH[c+1]].n}.`,true),5200);
+  if(n===5){addCoins(NB_CHCOIN);st.nb.unread=true;setTimeout(()=>{chime();toast(`Chapter complete! A loose journal page slips out of the notebook. +${NB_CHCOIN} coins`,true)},5200)}
+  if(i<35&&nbFinalOpen())setTimeout(()=>{chime();toast('Every errand is done. One last page has come loose at the back of the notebook\u2026',true)},9000);
+ });
+ if(hit){nbBadge();save();if(openPanel&&openPanel.id==='pNb')renderNb()}}
+function nbBadge(){const b=$('openNb'),bd=$('nbBadge');if(!b)return;b.hidden=!nbOn();const tl=document.querySelector('.tools');if(tl)tl.classList.toggle('has-nb',nbOn());if(bd){bd.hidden=!(nbOn()&&st.nb.unread);bd.textContent='!'}}
+const nbEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function renderNb(){if(!nbOn())return;st.nb.unread=false;nbBadge();save();
+ const n=nbCount();let h=`<p class="nbprog"><b>${n}</b> of 35 errands done<span class="prog"><i style="width:${n/35*100}%"></i></span></p>`;
+ h+=`<details class="nbintro"${n?'':' open'}><summary>A note inside the cover</summary><p class="hand">${nbEsc(NB.intro).replace(/\n\n/g,'</p><p class="hand">')}</p><p class="sig">Dr. Timothy Clark</p></details>`;
+ for(let c=0;c<7;c++){const hk=NB_CH[c],open=nbChOpen(c),dn=nbDoneIn(c);
+  h+=`<section class="nbch${open?'':' shut'}"><h3>Chapter ${c+1} \u00b7 ${HABS[hk].n}<span>${open?dn+' of 5':'sealed'}</span></h3>`;
+  if(!open){h+=`<p class="hint">These pages are still stuck together. Finish 3 pages of chapter ${c} to open them.</p></section>`;continue}
+  NB.pages.forEach((p,i)=>{if(p.h!==hk)return;const d=st.nb.done[i];const ar=p.a&&areaDef(p.h,p.a);
+   h+=`<div class="nbpg${d?' done':''}"><div class="nbt"><span class="num">${i+1}</span><b>${nbEsc(p.t)}</b>${d?'<span class="ok">\u2713 Done</span>':''}</div><p class="hand">${nbEsc(p.q)}</p>`;
+   h+=d?`<p class="found">Found: <b>${nbEsc(nbName(p))}</b></p><p class="hand aside">${nbEsc(p.ok)}</p>`:`<p class="where">Where: ${HABS[p.h].n}${ar?' \u00b7 '+ar.n:''}</p>`;h+='</div>'});
+  if(dn===5){const L=NB.legend[c];h+=`<div class="nbjrnl"><p class="jt">Journal: ${nbEsc(L.t)}</p><p class="hand">${nbEsc(L.x)}</p></div>`}
+  else h+=`<div class="nbjrnl locked"><p class="jt">A journal page is tucked in here</p><p class="hint">Finish all 5 pages of this chapter to read it.</p></div>`;
+  h+='</section>'}
+ if(nbFinalOpen()){const p=NB.final,d=st.nb.done[35];h+=`<section class="nbch nbfin"><h3>The last page</h3><div class="nbpg${d?' done':''}"><div class="nbt"><span class="num">\u2605</span><b>${nbEsc(p.t)}</b>${d?'<span class="ok">\u2713 Seen</span>':''}</div><p class="hand">${nbEsc(p.q)}</p>${d?`<p class="found">Found: <b>Ivory-billed Woodpecker</b></p><p class="hand aside">${nbEsc(p.ok)}</p><p class="sig">T.C.</p>`:'<p class="where">Where: Freshwater marsh \u00b7 Cypress Slough</p>'}</div></section>`}
+ else h+=`<p class="hint nbend">Some pages at the very back are glued shut. Finish every errand to open them.</p>`;
+ $('nbBody').innerHTML=h}
+function nbPickUp(){if(nbOn())return;st.nb={found:Date.now(),done:{},unread:false};if(Z.nbook){world.remove(Z.nbook.g);Z.nbook=null}
+ chime();toast("You picked up Dr. Timothy Clark's field notebook.",true);nbBadge();save();showPanel('pNb')}
+let nbKey='',nbT=0,nbKnock=false,nbNight=false,nbHint=false;
+function nbTick(dt){if(!nbTick.init){nbTick.init=1;nbBadge()}
+ // the first ivory-bill you ever see is unafraid: it stays put for five real minutes, whatever you do, then flies off
+ for(const b of birds){if(!b.sp.legend)continue;if(b.tame==null){b.tame=!(st.nb&&st.nb.done[35]);if(b.tame)b.until=Date.now()+300000}
+  if(b.tame){if(Date.now()<b.until)b.life=1e9;else{b.tame=false;b.life=0}}}
+ // the notebook lying on the backyard bench, with a soft glint
+ const nb=Z&&Z.nbook,near=!!(nb&&!nbOn()&&Math.hypot(player.x-nb.x,player.z-nb.z)<2.6),k=near+'';
+ if(nb){nb.glint.material.opacity=.55+.4*Math.sin(T*2.4);nb.glint.scale.setScalar(.55+.12*Math.sin(T*2.4))}
+ if(k!==nbKey){nbKey=k;const el=$('nbBtn');el.hidden=!near}
+ if(nb&&!nbOn()&&!nbHint&&T>8){nbHint=true;toast('Someone left something on the bench by the feeders.')}
+ // the legend: in Cypress Slough, once the last page is open, a double knock and then the bird itself
+ if(nbFinalOpen()&&!st.nb.done[35]&&st.hab==='M'&&curArea()==='cypress'){
+  if(st.tod==='night'){if(!nbNight){nbNight=true;toast('Dr. Clark said to come in daylight. Come back after sunrise.',true)}return}
+  nbT+=dt;const lb=birds.find(b=>b.sp.legend);
+  if(lb){}
+  else if(nbT>9&&!nbKnock){nbKnock=true;const a=player.yaw+(Math.random()-.5)*1.2,pos=new V3(player.x-Math.sin(a)*26,4,player.z-Math.cos(a)*26);playVoice('ivorybill',pos,{vi:1,force:true});setTimeout(()=>playVoice('ivorybill',pos,{vi:1,force:true}),2600);
+   toast('BAM-bam. A double knock echoes through the cypress\u2026',true);setTimeout(()=>{const nr=birds.filter(b=>!b.resident&&!b.sp.legend);if(nr.length>=4){nr.sort((a,b)=>b.pos.distanceTo(camera.position)-a.pos.distanceTo(camera.position));leave(nr[0])}forceId='ivorybill';spawnT=Math.min(spawnT,1.5)},4500)}
+  else if(nbKnock&&nbT>40){nbKnock=false;nbT=0}}
+ else{nbT=0;nbKnock=false;nbNight=false}}
+function chEvent(ev){nbEvent(ev);ensureCh();let any=false;
  for(const grp of[st.ch.d,st.ch.w])for(const c of grp.list){if(c.done)continue;let hit=false;const sp=ev.sp;
   switch(c.t){
    case 'any':hit=ev.k==='bird';break;
@@ -3829,7 +3929,7 @@ for(const [id,d] of [['wf',1],['wb',-1]]){const el=$(id);
 const setCrouch=v=>{if(v&&sitting){sitting=null;sitUI(true)}crouch=v;$('crouch').setAttribute('aria-pressed',crouch);whereUI()};
 $('crouch').onclick=()=>setCrouch(!crouch);
 $('goBtn').onclick=()=>{const e=nearExit();if(e)goTo(st.hab,e.to)};
-$('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openTasks').onclick=()=>showPanel('pTasks');document.querySelector('.tr .cc').onclick=()=>showPanel('pGear');
+$('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openNb').onclick=()=>showPanel('pNb');$('nbBtn').onclick=nbPickUp;$('openTasks').onclick=()=>showPanel('pTasks');document.querySelector('.tr .cc').onclick=()=>showPanel('pGear');
 $('shopList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buy(b.dataset.buy);else if(b.dataset.put)putOut(b.dataset.put)};$('openCase').onclick=()=>showPanel('pCase');document.querySelector('.tr .fc').onclick=()=>showPanel('pCase');$('cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cf=b.dataset.k;renderCase();save()};$('openGuide').onclick=()=>showPanel('pGuide');$('openHab').onclick=()=>showPanel('pHab');$('openHelp').onclick=()=>showPanel('pHelp');
 let clkWas=null;
 const setZoom=v=>{zoom=v;$('bino').setAttribute('aria-pressed',zoom);stage.classList.toggle('zoomed',zoom);$('zdial').hidden=!zoom;
@@ -3882,10 +3982,10 @@ function fitCheck(){if(document.visibilityState!=='visible'||stage.clientWidth>=
   if(tr.height+stp<=vvh+1){window.scrollBy(0,tr.top-stp);clearTimeout(fitT);fitT=setTimeout(fitCheck,250);return}
   fitShrink+=40;vw=0;resize();window.scrollBy(0,stage.getBoundingClientRect().top-stp);clearTimeout(fitT);fitT=setTimeout(fitCheck,250);return}
  if(hudVis>=.9&&toolVis<.97&&vh-40>=320){fitShrink+=40;vw=0;resize();clearTimeout(fitT);fitT=setTimeout(fitCheck,250)}}
-// Phones play in landscape only: while the phone is upright the game pauses behind a "turn sideways" card,
-// and the 3D view is not resized until the phone is back in landscape (rapid resizing during rotation can crash it).
+// Phones play upright (portrait) only: while the phone is sideways the game pauses behind a "turn your phone upright" card,
+// and the 3D view is not resized until the phone is upright again (rapid resizing during rotation can crash it).
 const PHONE=coarse&&Math.min(screen.width,screen.height)<600;
-const upright=()=>PHONE&&(window.innerHeight>window.innerWidth);
+const upright=()=>PHONE&&(window.innerWidth>window.innerHeight);   // true = the phone is the wrong way round (sideways)
 let wasUp=false,rotT=0;
 function rotCheck(){const u=upright();const el=$('rotate');if(el)el.hidden=!u;if(u)return;if(wasUp){wasUp=false;clearTimeout(rotT);rotT=setTimeout(()=>{vw=0;fitShrink=0;resize()},250)}}
 function resize(){
@@ -3905,7 +4005,7 @@ function resize(){
  const dpr=Math.min(2,window.devicePixelRatio||1);ovc.width=Math.round(vw*dpr);ovc.height=Math.round(vh*dpr);ovc.style.height=vh+'px';oc.setTransform(dpr,0,0,dpr,0,0);
 }
 R3.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();try{save()}catch(x){}const el=$('rotate');if(el){el.hidden=false;el.querySelector('b').textContent='Reloading the view…';el.querySelector('span').textContent='One moment.'}setTimeout(()=>location.reload(),900)},false);
-if(PHONE)addEventListener('pointerdown',function lk(){removeEventListener('pointerdown',lk);try{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}catch(e){}},{once:true});
+if(PHONE)addEventListener('pointerdown',function lk(){removeEventListener('pointerdown',lk);try{const o=screen.orientation;if(o&&o.lock)o.lock('portrait').catch(()=>{})}catch(e){}},{once:true});
 const ro=new ResizeObserver(resize);ro.observe(stage);addEventListener('resize',refit);if(window.visualViewport)visualViewport.addEventListener('resize',()=>{vw=0;resize()});
 addEventListener('orientationchange',()=>{rotCheck();clearTimeout(rotT);rotT=setTimeout(()=>{rotCheck();if(!upright())refit()},350)});addEventListener('resize',rotCheck);addEventListener('pageshow',refit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refit()});
 if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.id==='where')hudVis=e.intersectionRatio;else toolVis=e.intersectionRatio}fitCheck()},{threshold:[0,.25,.5,.75,.9,.97,1]});
@@ -4454,7 +4554,7 @@ function clueTick(dt){
  for(const sp of Z.side){if(st.disc&&st.disc[sp.to])continue;const d=Math.hypot(sp.a[0]-player.x,sp.a[1]-player.z);if(d>28)continue;const a=areaDef(st.hab,sp.to);
   const dx=sp.b[0]-sp.a[0],dz=sp.b[1]-sp.a[1],l=Math.hypot(dx,dz);playVoice(a.call,new V3(sp.b[0]+dx/l*25,4,sp.b[1]+dz/l*25));break}}
 // ---------- persistence ----------
-function snap(){return{found:st.found,fset:st.fset,mammals:st.mammals,hab:st.hab,gf:st.gf,fday:st.fday,gseen:st.gseen,coins:st.coins||0,inv:st.inv||{},tools:st.tools||{},ch:st.ch||null,area:curArea(),disc:st.disc||{},ach:st.ach||{},ph:st.ph||null,camTip:st.camTip||0,zl:st.zl==null?1:st.zl}}
+function snap(){return{found:st.found,fset:st.fset,mammals:st.mammals,hab:st.hab,gf:st.gf,fday:st.fday,gseen:st.gseen,coins:st.coins||0,inv:st.inv||{},tools:st.tools||{},ch:st.ch||null,area:curArea(),disc:st.disc||{},ach:st.ach||{},ph:st.ph||null,camTip:st.camTip||0,nb:st.nb||null,zl:st.zl==null?1:st.zl}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(snap()))}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>snap());
 function start(d){
@@ -4466,6 +4566,7 @@ function start(d){
   if(saved.disc&&typeof saved.disc==='object')st.disc=saved.disc;if(saved.area&&st.disc&&st.disc[saved.area]&&areaDef(st.hab,saved.area))st.area=saved.area;
   if(saved.mammals&&typeof saved.mammals==='object')for(const [k,v] of Object.entries(saved.mammals))if(MAM.some(m=>m.id===k)&&v&&v.n)st.mammals[k]=v;
   if(saved.gf==='all'||HABS[saved.gf])st.gf=saved.gf;
+  if(saved.nb&&typeof saved.nb==='object'&&saved.nb.found)st.nb={found:saved.nb.found,done:saved.nb.done||{},unread:!!saved.nb.unread};
   if(typeof saved.gseen==='number')st.gseen=saved.gseen;
   if(saved.ach&&typeof saved.ach==='object')st.ach=saved.ach;if(saved.ph&&typeof saved.ph==='object'&&saved.ph.sp)st.ph=saved.ph;if(saved.camTip)st.camTip=1;if(typeof saved.zl==='number')st.zl=Math.max(0,Math.min(1,saved.zl));
   if(typeof saved.coins==='number'&&saved.coins>=0)st.coins=Math.floor(saved.coins);if(saved.inv&&typeof saved.inv==='object')st.inv=saved.inv;if(saved.tools&&typeof saved.tools==='object')st.tools=saved.tools;if(saved.ch&&typeof saved.ch==='object')st.ch=saved.ch;
@@ -4485,7 +4586,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 
 }
 </script>
-<div id="rotate" hidden role="alert"><svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><rect x="22" y="8" width="20" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 46a20 20 0 0 0 30 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M40 52l4 4-5 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Turn your phone sideways</b><span>Wide Skies plays in landscape.</span></div>
+<div id="rotate" hidden role="alert"><svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><rect x="8" y="22" width="36" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 18a18 18 0 0 0-14-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M40 4l-4 2 2 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Turn your phone upright</b><span>Wide Skies plays in portrait on phones.</span></div>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
