@@ -398,7 +398,10 @@ dt{color:var(--mute)}dd{margin:0}
 </div>
 
 <script>
-window.addEventListener('error',e=>{const b=document.getElementById('boot');if(b){b.style.display='grid';b.innerHTML='<b>Something went wrong starting the game.</b>'+String(e.message||e).replace(/[<>&]/g,'')}});
+window.addEventListener('error',e=>{const msg=String(e&&e.message||e);
+ // harmless browser notices (e.g. during screen rotation) and anything after the game is running must never cover the game
+ if(/ResizeObserver/i.test(msg)||window.__wsUp){try{console.warn('Wide Skies:',msg)}catch(x){}return}
+ const b=document.getElementById('boot');if(b){b.style.display='grid';b.innerHTML='<b>Something went wrong starting the game.</b>'+String(e.message||e).replace(/[<>&]/g,'')}});
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(!window.THREE){const b=document.getElementById('boot');b.innerHTML='<b>The 3D engine could not load.</b>Check the internet connection and reload the page.'}</script>
@@ -2436,7 +2439,7 @@ function frame(ts){
  if(Math.abs(camera.fov-fovNow)>.01){camera.fov=fovNow;camera.updateProjectionMatrix()}
  const gy=Math.max(groundY(player.x,player.z),Z&&Z.water?-.2:-99);
  if(!isFinite(eyeH))eyeH=1.65;if(!isFinite(player.x)||!isFinite(player.z)){player.x=0;player.z=5;boating=null}
- eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();campTick(dt);nbTick(dt);clueTick(dt);camera.position.set(player.x,gy+eyeH+(walk||keys.f||keys.b?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);
+ eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();campTick(dt);nbTick(dt);broodTick(dt);clueTick(dt);camera.position.set(player.x,gy+eyeH+(walk||keys.f||keys.b?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);
  const angV=Math.abs(player.yaw-prevYaw)/Math.max(dt,1e-3)*(fovNow/62),linV=Math.hypot(player.x-prevPX,player.z-prevPZ)/Math.max(dt,1e-3);prevYaw=player.yaw;prevPX=player.x;prevPZ=player.z;
  const moving=angV>(stealth()?2.2:1.2)||linV>.5&&!stealth();walkingNow=linV>.4;
  pat=moving?Math.max(0,pat-dt*.8):Math.min(1,pat+dt/35*patK());
@@ -3386,7 +3389,7 @@ function spawnMammal(){
   else{const a=Math.random()*6.283,sx=p.x+Math.cos(a)*9,sz=p.z+Math.sin(a)*9,ok=(m.beh==='water'?Z.swim&&Z.swim(hAt(sx,sz)):m.beh==='shore'?Z.shore&&Z.shore(hAt(sx,sz)):Z.ground(hAt(sx,sz)))&&(!Z.walk||hAt(sx,sz)<=-.05||Z.walk(sx,sz));o.pos.set(ok?sx:p.x,0,ok?sz:p.z)}}
  o.M=buildMammal(m,false);world.add(o.M.root);
  if(trunk){const X=new V3(0,1,0),Y=o.n.clone();o.M.root.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,new V3().crossVectors(X,Y)));o.M.pose.position.y=-o.M.by}
- mams.push(o);
+ mams.push(o);spawnYoung(o);
  if(m.r>=3&&!st.mammals[m.id])toast(`Something is moving ${dirWord(o.pos)}…`,true);
 }
 function mFace(o,dx,dz){const l=Math.hypot(dx,dz);if(l<1e-4)return;o.dir.set(dx/l,0,dz/l);o.M.root.quaternion.setFromAxisAngle(UP,Math.atan2(-o.dir.z,o.dir.x))}
@@ -3414,7 +3417,7 @@ function updMammal(o,dt,walking){
  if(o.st!=='flee'&&SONG.VOC[m.id])singTick(o,dt,o.pos);
  const dist=Math.hypot(o.pos.x-player.x,o.pos.z-player.z);
  if(ptr.b!==o)o.life-=dt;
- if(o.st!=='flee'&&m.beh!=='sea'&&ptr.b!==o){if((walking&&!stealth()&&dist<(m.len>1.2?16:10)*scareK())||dist<(stealth()?2.5:4)*scareK())mFlee(o);else if(o.life<=0)mFlee(o)}
+ if(!o.mom&&o.st!=='flee'&&m.beh!=='sea'&&ptr.b!==o){if((walking&&!stealth()&&dist<(m.len>1.2?16:10)*scareK())||dist<(stealth()?2.5:4)*scareK())mFlee(o);else if(o.life<=0)mFlee(o)}
  if(m.beh==='sea'){
   o.sa+=dt*(m.kind==='whale'?.35:.9);const sp=m.kind==='whale'?2.2:3.5;o.pos.x+=o.dir.x*sp*dt;o.pos.z+=o.dir.z*sp*dt;
   if(hAt(o.pos.x,o.pos.z)>-1.5||Math.random()<dt*.05){const a=Math.atan2(o.dir.z,o.dir.x)+2+Math.random()*2;o.dir.set(Math.cos(a),0,Math.sin(a))}
@@ -3426,7 +3429,10 @@ function updMammal(o,dt,walking){
   o.idle-=dt;if(o.idle<=0){o.idle=.8+Math.random()*1.6;o.pos.y+=(Math.random()<.6?1:-1)*(.2+Math.random()*.3);o.pos.y=Math.max(o.tr.y0,Math.min(o.tr.y1+1,o.pos.y))}
   if(o.life<=0||dist<(stealth()?2:5)*scareK()&&walking){mFlee(o)}
   M.root.position.copy(o.pos);return true}
- if(o.st==='roam'||o.st==='flee'){
+ if(o.mom){const mm=o.mom;if(!mams.includes(mm)){world.remove(M.root);if(ptr.b===o){ptr.b=null;ptr.mode=null}return false}
+  const ML=mm.M.L||1,side=(o.i%2?1:-1)*.5*ML,back=ML*(1.1+.8*o.i),tx=mm.pos.x-mm.dir.x*back-mm.dir.z*side,tz=mm.pos.z-mm.dir.z*back+mm.dir.x*side,dx=tx-o.pos.x,dz=tz-o.pos.z,l=Math.hypot(dx,dz);
+  o.st=mm.st==='flee'?'flee':'roam';if(l>.25){speed=Math.min(l*1.5,mm.st==='flee'?9:2.4);const s2=Math.min(l,speed*dt);o.pos.x+=dx/l*s2;o.pos.z+=dz/l*s2;mFace(o,dx,dz)}else if(Math.random()<dt*.4)mFace(o,mm.dir.x,mm.dir.z)}
+ else if(o.st==='roam'||o.st==='flee'){
   const d=o.tgt.clone().sub(o.pos);d.y=0;const l=d.length();
   if(o.st==='flee'){speed=m.len>1.2?9:6;o.ft=(o.ft||0)+dt;if(dist>45||o.ft>7&&!toScreen(o.pos.clone().setY(o.pos.y+.3)).vis||o.ft>16){if(o.tr)o.tr.occ=null;world.remove(M.root);return false}}
   else if(o.idle>0){o.idle-=dt;speed=0}
@@ -3720,6 +3726,48 @@ function renderNb(){if(!nbOn())return;st.nb.unread=false;nbBadge();save();
  $('nbBody').innerHTML=h}
 function nbPickUp(){if(nbOn())return;st.nb={found:Date.now(),done:{},unread:false};if(Z.nbook){world.remove(Z.nbook.g);Z.nbook=null}
  chime();toast("You picked up Dr. Timothy Clark's field notebook.",true);nbBadge();save();showPanel('pNb')}
+
+// ---------- families: young that follow their mothers, in the seasons they are really out ----------
+// [seasons, min, max, size of the young vs. adult, downy colours body/wing/head/under/bill]
+const BROOD={mallard:['su',4,7,.38,'#5e4e2a,#5e4e2a,#d8c45a,#e8d870,#3a3a2a'],woodduck:['su',4,7,.38,'#5a4a32,#5a4a32,#d4c088,#eadfa8,#3a3a2a'],
+ hoodedmerg:['s',3,6,.38,'#5a4636,#5a4636,#a88a6a,#e8e0d0,#3a3a2a'],goldeneye:['u',3,6,.38,'#3a3430,#3a3430,#4a4038,#e8e4dc,#2a2a2a'],
+ loon:['u',1,2,.34,'#3a3532,#3a3532,#3a3532,#8a8078,#2a2a2a'],cangoose:['su',3,5,.34,'#8a8a4a,#8a8a4a,#c8c070,#d8d090,#2a2a2a'],
+ turkey:['su',3,6,.28,'#a08058,#a08058,#c8a878,#d8c8a0,#5a4a3a'],gquail:['u',4,7,.42,'#8a7050,#8a7050,#b89870,#d8c8a8,#4a3a2a'],
+ sprgrouse:['u',3,5,.36,'#7a6040,#7a6040,#a08458,#c8b08a,#3a3a2a'],prairiechicken:['u',3,5,.34,'#8a6a48,#8a6a48,#b09068,#d0bc98,#3a3a2a'],
+ plover:['u',2,4,.55,'#d8ccb0,#d8ccb0,#d8ccb0,#f2eee4,#2a2a2a']};
+const BROODM={deer:['su',1,2,.55,{b:'#a8653a',l:'#b07448',f:'#a8653a',bw:'#8a5a3a',antler:null},'spots'],moose:['su',1,1,.5,{b:'#7a4a2a',l:'#8a5a3a',f:'#7a4a2a',antler:null}],
+ redfox:['su',2,3,.55,{}],javelina:['su',1,2,.55,{b:'#8a5a3a',l:'#8a5a3a'}],otter:['su',2,3,.5,{}],beaver:['u',1,2,.45,{}]};
+let chicks=[];
+function chickSp(sp,B){const [b,w,h,u,k]=B[4].split(',');return Object.assign({},sp,{sz0:sp.sz0*B[3],f:{},col:{b,w,h,u,k},L:Object.assign({},sp.L,{head:(sp.L.head||.42)*1.35,neck:0,tail:.18,bill:(sp.L.bill||.4)*.6,crest:0})})}
+function broodTick(dt){
+ // a mother that has settled on the water or ground may have a family with her
+ for(const b of birds){if(b.bc||b.st!=='idle')continue;b.bc=1;const B=BROOD[b.sp.id];if(!B||!B[0].includes(st.season)||!['swim','ground','shore','wade'].includes(b.z)||b.resident)continue;if(Math.random()>.6)continue;   // about 60% of mothers in season have young with them
+  const n=B[1]+(Math.random()*(B[2]-B[1]+1)|0),csp=chickSp(b.sp,B);b.brood=n;
+  for(let i=0;i<n;i++){let M;try{M=buildBird(csp)}catch(e){return}setPose(M,b.z==='swim'?'swim':'stand');world.add(M.root);
+   const a=Math.random()*6.283,c={M,mom:b,i,pos:new V3(b.pos.x+Math.cos(a)*.6,b.pos.y,b.pos.z+Math.sin(a)*.6),off:new V3((Math.random()-.5)*1.2,0,(Math.random()-.5)*1.2),ot:0,ph:Math.random()*6,ride:b.sp.id==='loon'&&i===0&&Math.random()<.6,gone:0};
+   M.root.position.copy(c.pos);chicks.push(c)}}
+ chicks=chicks.filter(c=>{const m=c.mom,M=c.M;
+  // mother gone or flying off: the young scurry for cover and vanish
+  if(c.gone||!birds.includes(m)||m.st==='out'||m.st==='in'){c.gone+=dt;const dx=c.pos.x-player.x,dz=c.pos.z-player.z,l=Math.hypot(dx,dz)||1;c.pos.x+=dx/l*1.6*dt;c.pos.z+=dz/l*1.6*dt;
+   M.root.scale.setScalar(Math.max(.01,1-c.gone/2.5));M.root.position.copy(c.pos);if(c.gone>2.5){world.remove(M.root);return false}return true}
+  const sw=m.z==='swim',diving=m.act&&m.act.k==='dive',dir=m.dir||new V3(1,0,0),R=m.M.r;
+  if(c.ride&&!diving){c.pos.set(m.pos.x-dir.x*R*.25,m.pos.y+R*.55,m.pos.z-dir.z*R*.25);M.root.quaternion.copy(m.M.root.quaternion);M.root.position.copy(c.pos);return true}
+  c.ride=false;
+  // swimmers trail behind in a little line; ground chicks wander loosely around her
+  c.ot-=dt;if(c.ot<=0){c.ot=1.5+Math.random()*2.5;c.off.set((Math.random()-.5)*1.6,0,(Math.random()-.5)*1.6)}
+  let tx,tz;if(sw){const back=R*2.2*(c.i+1.2),wig=Math.sin(T*1.3+c.ph)*R*.8;tx=m.pos.x-dir.x*back-dir.z*wig;tz=m.pos.z-dir.z*back+dir.x*wig}else{tx=m.pos.x+c.off.x*R*3;tz=m.pos.z+c.off.z*R*3}
+  if(diving){tx=c.pos.x;tz=c.pos.z}
+  const dx=tx-c.pos.x,dz=tz-c.pos.z,l=Math.hypot(dx,dz),mv=l>.05?Math.min(l,(sw?1.1:m.z==='shore'?3:1.4)*dt*(l>2?2:1)):0;
+  if(mv){const nx=c.pos.x+dx/l*mv,nz=c.pos.z+dz/l*mv,y=hAt(nx,nz);if(sw?Z.swim&&Z.swim(y):!(Z.swim&&Z.swim(y))){c.pos.x=nx;c.pos.z=nz}M.root.quaternion.setFromAxisAngle(UP,Math.atan2(-dz,dx))}
+  c.pos.y=sw?Math.sin(T*1.6+c.ph)*.015:hAt(c.pos.x,c.pos.z);M.pose.rotation.x=mv?Math.sin(T*14+c.ph)*.12:0;
+  M.root.position.copy(c.pos);return true})}
+function spawnYoung(o){const m=o.m,B=BROODM[m.id];if(!B||!B[0].includes(st.season)||o.st!=='roam'||Math.random()>.6)return;
+ const n=B[1]+(Math.random()*(B[2]-B[1]+1)|0),mb=Object.assign({},m,{a:Object.assign({},m.a,B[4])});
+ if('antler' in B[4]&&m.a.antler){const q=o.M.root.quaternion.clone();world.remove(o.M.root);o.M=buildMammal(Object.assign({},m,{a:Object.assign({},m.a,{antler:null})}),false);o.M.root.quaternion.copy(q);world.add(o.M.root);o.doe=true}   // mothers have no antlers
+ for(let i=0;i<n;i++){const a=Math.random()*6.283,ob={kind:'m',m,sp:m,st:'roam',obs:0,ph:Math.random()*9,it:0,idle:0,life:1e9,dir:o.dir.clone(),pos:new V3(o.pos.x+Math.cos(a)*1.2,0,o.pos.z+Math.sin(a)*1.2),tgt:null,mom:o,i,young:true};
+  ob.M=buildMammal(mb,false);ob.M.root.scale.setScalar(B[3]);
+  if(B[5]==='spots'){const sm=mat('#f4efe6'),L=ob.M.L||1,y0=ob.M.by+(ob.M.Hh||.2)*.85;for(let k=0;k<16;k++){const sp=new THREE.Mesh(G.sph,sm);sp.position.set(-L*.38+Math.random()*L*.62,y0-Math.random()*(ob.M.Hh||.2)*.5,(Math.random()<.5?-1:1)*(.03+Math.random()*.1)*L);sp.scale.setScalar(.022*L);ob.M.pose.add(sp)}}
+  world.add(ob.M.root);mams.push(ob)}}
 let nbKey='',nbT=0,nbKnock=false,nbNight=false,nbHint=false;
 function nbTick(dt){if(!nbTick.init){nbTick.init=1;nbBadge()}
  // the first ivory-bill you ever see is unafraid: it stays put for five real minutes, whatever you do, then flies off
@@ -3809,7 +3857,7 @@ function renderShop(){
 // ---------- scene changes ----------
 function newScene(announce){sitting=null;feeder=null;wx=wxAt(new Date());setTimeout(warmSongs,400);setTimeout(()=>ambUpdate(true),60);
  for(const b of birds){release(b);if(world)world.remove(b.M.root)}birds=[];feathers=[];featherT=30;forceId=null;
- for(const o of mams)if(o.tr)o.tr.occ=null;mams=[];mamT=25+Math.random()*35;batT=6+Math.random()*12;closeWarned=false;
+ for(const o of mams)if(o.tr)o.tr.occ=null;mams=[];for(const c of chicks)world.remove(c.M.root);chicks=[];mamT=25+Math.random()*35;batT=6+Math.random()*12;closeWarned=false;
  build();
  player.x=0;player.z=5;player.yaw=0;player.pitch=.02;
  pat=.2;spawnT=.6;quietShown=false;
@@ -4006,7 +4054,7 @@ function resize(){
 }
 R3.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();try{save()}catch(x){}const el=$('rotate');if(el){el.hidden=false;el.querySelector('b').textContent='Reloading the view…';el.querySelector('span').textContent='One moment.'}setTimeout(()=>location.reload(),900)},false);
 if(PHONE)addEventListener('pointerdown',function lk(){removeEventListener('pointerdown',lk);try{const o=screen.orientation;if(o&&o.lock)o.lock('portrait').catch(()=>{})}catch(e){}},{once:true});
-const ro=new ResizeObserver(resize);ro.observe(stage);addEventListener('resize',refit);if(window.visualViewport)visualViewport.addEventListener('resize',()=>{vw=0;resize()});
+const ro=new ResizeObserver(()=>requestAnimationFrame(resize));   // resize on the next frame, so rotation never triggers a ResizeObserver loopro.observe(stage);addEventListener('resize',refit);if(window.visualViewport)visualViewport.addEventListener('resize',()=>{vw=0;resize()});
 addEventListener('orientationchange',()=>{rotCheck();clearTimeout(rotT);rotT=setTimeout(()=>{rotCheck();if(!upright())refit()},350)});addEventListener('resize',rotCheck);addEventListener('pageshow',refit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refit()});
 if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.id==='where')hudVis=e.intersectionRatio;else toolVis=e.intersectionRatio}fitCheck()},{threshold:[0,.25,.5,.75,.9,.97,1]});
  io.observe($('where'));io.observe(document.querySelector('.tools'))}
@@ -4580,7 +4628,7 @@ function start(d){
  resize();newScene(false);renderGuide();
  toast('Drag to look around. Press and hold on a bird to identify it.');
  try{if(!localStorage.getItem(KEY+'.help')){localStorage.setItem(KEY+'.help','1');showPanel('pHelp')}}catch(e){}
- requestAnimationFrame(frame);
+ window.__wsUp=1;requestAnimationFrame(frame);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 
