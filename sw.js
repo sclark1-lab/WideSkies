@@ -1,7 +1,7 @@
 // Wide Skies offline support.
 // When the phone is online, the game page always comes fresh from the internet (so updates arrive right away);
 // the saved copy is only used when there's no connection. Icons and the 3D library come from the saved copy.
-const CACHE = 'wide-skies-v166';
+const CACHE = 'wide-skies-v180';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 self.addEventListener('install', e => {
