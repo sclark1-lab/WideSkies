@@ -371,7 +371,7 @@ dt{color:var(--mute)}dd{margin:0}
 <div class="setrow"><div><b>Back up progress</b><span>Copies a save code with all your species, feathers, coins and notebook pages. Keep it in Notes or a message to yourself.</span></div><button class="tgl wide" id="setBak">Copy code</button></div>
 <div class="setrow"><div><b>Restore progress</b><span>Paste a save code to bring your progress back, for example after reinstalling the app.</span></div><button class="tgl wide" id="setRes">Paste code</button></div>
 <div id="saveBox" hidden><textarea id="saveCode" rows="4" spellcheck="false" aria-label="Save code" style="width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;border-radius:10px;padding:8px;border:1px solid rgba(0,0,0,.2)"></textarea><p class="hint" id="saveMsg" aria-live="polite" style="margin:6px 0"></p><button class="tgl" id="saveDo" hidden>Restore this save</button></div>
-<div class="setrow" id="updRow"><div><b>App updates</b><span id="updTxt">Version 180. The app checks for new versions on its own, or tap to check now.</span></div><button class="tgl wide" id="updChk">Check now</button></div>
+<div class="setrow" id="updRow"><div><b>App updates</b><span id="updTxt">Version 181. The app checks for new versions on its own, or tap to check now.</span></div><button class="tgl wide" id="updChk">Check now</button></div>
 <div class="setrow"><div><b>How to play</b><span>Controls and tips for finding and identifying wildlife.</span></div><button class="tgl wide" id="setHelp">Open</button></div>
 </div>
 </div>
@@ -6263,14 +6263,15 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 <script>
 // app updates: the app checks for a newer version when it opens, when it comes back to the screen and every 10 minutes.
 // When one is found, a banner offers "Update now". Settings has a "Check now" button too. Your progress is saved first.
-(()=>{const APPV=180,bar=document.getElementById('updBar'),txt=document.getElementById('updTxt'),chkBtn=document.getElementById('updChk');let reg=null,ready=false,later=false;
+(()=>{const APPV=181,bar=document.getElementById('updBar'),txt=document.getElementById('updTxt'),chkBtn=document.getElementById('updChk');let reg=null,ready=false,later=false;
  const saveNow=()=>{try{save()}catch(e){}};
  const show=()=>{ready=true;if(txt)txt.textContent='Version '+APPV+'. A new version is ready to install.';if(chkBtn)chkBtn.textContent='Update now';
   if(typeof introOn!=='undefined'&&introOn){saveNow();setTimeout(()=>location.reload(),1200);return}if(!later)bar.hidden=false};
- const update=async()=>{saveNow();bar.querySelector('span').textContent='Updating…';try{if(reg)await reg.update()}catch(e){}location.reload()};
+ const update=async()=>{saveNow();try{localStorage.setItem('wideSkies.updTried',ready||APPV+1)}catch(e){}bar.hidden=true;bar.querySelector('span').textContent='Updating…';try{if(reg)await reg.update()}catch(e){}location.reload()};
  const check=manual=>{if(manual&&txt)txt.textContent='Checking for updates…';try{reg&&reg.update().catch(()=>{})}catch(e){}
-  return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const m=t.match(/wide-skies-v(\d+)/);if(!m)throw 0;const nv=+m[1];
-   if(nv>APPV){later=false;show()}else if(manual&&txt)txt.textContent='Version '+APPV+'. You have the newest version.'})
+  return fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const m=t.match(/const APPV=(\d+)/);if(!m)throw 0;const nv=+m[1];
+   let tried=0;try{tried=+localStorage.getItem('wideSkies.updTried')||0}catch(e){}if(APPV>=tried)try{localStorage.removeItem('wideSkies.updTried')}catch(e){}
+   if(nv>APPV){if(!manual&&nv<=tried){if(txt)txt.textContent='Version '+APPV+'. Version '+nv+" is still on its way from the server. Try again in a few minutes.";return}later=false;ready=nv;show()}else{ready=false;bar.hidden=true;if(chkBtn)chkBtn.textContent='Check now';if(manual&&txt)txt.textContent='Version '+APPV+'. You have the newest version.'}})
    .catch(()=>{if(manual&&txt)txt.textContent='Version '+APPV+". Couldn't check for updates. Are you online?"})};
  document.getElementById('updNow').onclick=update;document.getElementById('updLater').onclick=()=>{later=true;bar.hidden=true};
  if(chkBtn)chkBtn.onclick=()=>{if(ready)update();else check(true)};
