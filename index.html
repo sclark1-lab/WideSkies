@@ -354,9 +354,10 @@ dt{color:var(--mute)}dd{margin:0}
 </div>
 
 <div class="panel" id="pSign" hidden>
-<div class="pcard small" role="dialog" aria-modal="true" aria-label="Cinder Cave sign" style="padding:14px">
+<div class="pcard small" role="dialog" aria-modal="true" aria-label="Sign" style="padding:14px">
 <button class="x" data-close aria-label="Close sign">×</button>
-<img id="signImg" alt="" style="display:block;width:100%;max-width:520px;margin:28px auto 0">
+<img id="signImg" alt="" style="display:block;width:100%;max-width:640px;margin:28px auto 0;border-radius:4px">
+<div id="signBody" style="text-align:left;max-width:640px;margin:4px auto 0" aria-hidden="true"></div>
 <p id="signTxt" class="sr-only" style="position:absolute;left:-9999px"></p>
 </div>
 </div>
@@ -1043,6 +1044,11 @@ function groundTex(kind,rep){
    speck(x,S,R,12000,.4,1.2,.08,.3);
    for(let i=0;i<700;i++){const px=R()*S,py=R()*S,rr=1+R()*3.5,v=.65+R()*.5;x.fillStyle=`rgba(${v*190|0},${v*170|0},${v*150|0},.9)`;wrapDo(S,px,py,rr,(a2,b2)=>{x.beginPath();x.ellipse(a2,b2,rr,rr*.75,R()*3,0,7);x.fill()});x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(px+.8,py+.8,rr,rr*.7,0,0,7);x.fill()}
    x.strokeStyle='rgba(0,0,0,.1)';x.lineWidth=1;for(let i=0;i<30;i++){let px=R()*S,py=R()*S;x.beginPath();x.moveTo(px,py);for(let k=0;k<6;k++){px+=(R()-.5)*30;py+=(R()-.5)*30;x.lineTo(px,py)}x.stroke()}
+  }else if(kind==='moss'){
+   // sphagnum: a felt of tiny star-shaped heads, packed tight, with dark gaps between
+   speck(x,S,R,4000,.6,1.4,.08,.2,false);
+   for(let i=0;i<5200;i++){const px=R()*S,py=R()*S,r=1.6+R()*2.4,v=R(),a0=R()*6.283;x.strokeStyle=v<.6?`rgba(255,255,255,${.22+R()*.3})`:`rgba(0,0,0,${.06+R()*.1})`;x.lineWidth=1;
+    wrapDo(S,px,py,r,(a2,b2)=>{x.beginPath();for(let k=0;k<5;k++){const a=a0+k*1.2566;x.moveTo(a2,b2);x.lineTo(a2+Math.cos(a)*r,b2+Math.sin(a)*r)}x.stroke()});if(v<.45){x.fillStyle='rgba(255,255,255,.35)';x.fillRect(px-.7,py-.7,1.4,1.4)}}
   }else if(kind==='snow'){
    speck(x,S,R,900,.5,1.3,.5,.9,true);speck(x,S,R,500,.6,1.4,.03,.08,false);
   }
@@ -1491,15 +1497,21 @@ function build(){
   if(h==='C'){if(y>.35)tc.lerp(dry,.35);if(z>9&&!w)tc.lerp(new THREE.Color('#b9b080'),Math.min(.35,(z-9)*.04))}
   if(A&&AREA_COL[A])AREA_COL[A](tc,x,z,y,n1,n2);
   return tc};
- for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),y=hAt(x,z);pa.setY(i,A==='pond'&&pchBand(x,z)?y-.9:A==='bluff'&&cyIn(x-2.4,z-2.4)&&cyIn(x+2.4,z-2.4)&&cyIn(x-2.4,z+2.4)&&cyIn(x+2.4,z+2.4)?y-8:y);
+ for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),y=hAt(x,z);pa.setY(i,A==='bog'&&bogIn(x-3,z-3)&&bogIn(x+3,z+3)?y-3:A==='pond'&&pchBand(x,z)?y-.9:A==='bluff'&&cyIn(x-2.4,z-2.4)&&cyIn(x+2.4,z-2.4)&&cyIn(x-2.4,z+2.4)&&cyIn(x+2.4,z+2.4)?y-8:y);
   gCol(x,z,y);cols[i*3]=tc.r;cols[i*3+1]=tc.g;cols[i*3+2]=tc.b}
  // height of the rendered (triangulated) terrain, so small decorations sit right on it
- const cell=size/seg,meshH=(x,z)=>{if(A==='pond'&&pchD(x,z)[0]<5.5||A==='bluff'&&cyIn(x,z))return hAt(x,z);const fx=(x+size/2)/cell,fz=(z+size/2)/cell,i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,x0=i*cell-size/2,z0=j*cell-size/2;
+ const cell=size/seg,meshH=(x,z)=>{if(A==='pond'&&pchD(x,z)[0]<5.5||A==='bluff'&&cyIn(x,z))return hAt(x,z);if(A==='bog'&&bogIn(x,z))return bogMeshH(x,z);const fx=(x+size/2)/cell,fz=(z+size/2)/cell,i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,x0=i*cell-size/2,z0=j*cell-size/2;
   const h00=hAt(x0,z0),h10=hAt(x0+cell,z0),h01=hAt(x0,z0+cell),h11=hAt(x0+cell,z0+cell);
   return u+v<=1?h00+(h10-h00)*u+(h01-h00)*v:h11+(h01-h11)*(1-u)+(h10-h11)*(1-v)};
  tg.setAttribute('color',new THREE.BufferAttribute(cols,3));tg.computeVertexNormals();
- const kind=w&&h!=='C'&&h!=='D'?'snow':A==='saltmarsh'||A==='cliffs'?'grass':h==='C'?'sand':h==='D'?'dirt':h==='F'||h==='B'||h==='R'?'forest':'grass';
+ const kind=w&&h!=='C'&&h!=='D'?'snow':A==='bog'?'moss':A==='saltmarsh'||A==='cliffs'?'grass':h==='C'?'sand':h==='D'?'dirt':h==='F'||h==='B'||h==='R'?'forest':'grass';
  const terr=new THREE.Mesh(tg,own(new THREE.MeshLambertMaterial({vertexColors:true,map:groundTex(kind,size/4)})));terr.receiveShadow=true;world.add(terr);
+ // the bog: a finely-made patch of ground so the moss hummocks are really there underfoot
+ if(A==='bog'){const [x0,x1,z0,z1]=BOG_P,SP=coarse?.75:.6,NX=Math.round((x1-x0)/SP),ND=Math.round((z1-z0)/SP),sp=[],sc=[],su=[],si=[];bogG={x0,z0,dx:(x1-x0)/NX,dz:(z1-z0)/ND};
+  for(let i=0;i<=NX;i++){const x=x0+(x1-x0)*i/NX;for(let j=0;j<=ND;j++){const z=z0+(z1-z0)*j/ND,y=hAt(x,z);sp.push(x,y,z);gCol(x,z,y);sc.push(tc.r,tc.g,tc.b);su.push((x+size/2)/size,(size/2-z)/size)}
+   if(i)for(let j=0;j<ND;j++){const a=(i-1)*(ND+1)+j,b=a+ND+1;si.push(a,a+1,b,a+1,b+1,b)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));g.setAttribute('color',new THREE.Float32BufferAttribute(sc,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(su,2));g.setIndex(si);g.computeVertexNormals();
+  const pm=new THREE.Mesh(own(g),terr.material);pm.receiveShadow=true;world.add(pm)}
  // the sandstone bluff: a finely-made patch of hillside where the stairs go down, and real layered sandstone walls on both sides of the gorge
  if(A==='bluff'){
   for(const [x0,x1,z0,z1] of CY_PATCH){const NX=Math.round((x1-x0)/.5),ND=Math.round((z1-z0)/.5),sp=[],sc=[],su=[],si=[];
@@ -1525,10 +1537,10 @@ function build(){
   const smat=terr.material.clone();smat.polygonOffset=true;smat.polygonOffsetFactor=-1;smat.polygonOffsetUnits=-2;smat.side=THREE.DoubleSide;
   const strip=new THREE.Mesh(own(sg),own(smat));strip.receiveShadow=true;world.add(strip)}
  if(water){
-  const cypW=h==='M'&&A==='cypress',wc=cypW?(w?'#5e6a56':'#1f2b18'):h==='C'?(w?'#4b6a80':'#2a77ad'):h==='M'&&!A?(w?'#8ea4ae':'#264036'):(w?'#a9c2d0':'#3f7f9f');   // the marsh's water is dark and tea-stained
+  const cypW=h==='M'&&A==='cypress'||A==='bog'&&!w,wc=A==='bog'?(w?'#c4d0d4':'#2a2416'):cypW?(w?'#5e6a56':'#1f2b18'):h==='C'?(w?'#4b6a80':'#2a77ad'):h==='M'&&!A?(w?'#8ea4ae':'#264036'):(w?'#a9c2d0':'#3f7f9f');   // the marsh's water is dark and tea-stained
   const nt=waterNormal();Z.waterTex=nt;
   if(!clearW){
-  const wm=new THREE.Mesh(own(new THREE.PlaneGeometry(1400,1400).rotateX(-Math.PI/2)),own(new THREE.MeshPhongMaterial({color:wc,shininess:cypW?80:110,specular:cypW?0x55604e:0x9aa8b8,transparent:true,opacity:cypW?.9:w&&h!=='C'?.93:.86,normalMap:nt,normalScale:new THREE.Vector2(cypW?.4:w&&h!=='C'?.12:.38,cypW?.4:w&&h!=='C'?.12:.38)})));
+  const wm=new THREE.Mesh(own(new THREE.PlaneGeometry(1400,1400).rotateX(-Math.PI/2)),own(new THREE.MeshPhongMaterial({color:wc,shininess:A==='bog'?50:cypW?80:110,specular:A==='bog'?0x4a4434:cypW?0x55604e:0x9aa8b8,transparent:true,opacity:cypW?.9:w&&h!=='C'?.93:.86,normalMap:nt,normalScale:new THREE.Vector2(A==='bog'?.14:cypW?.4:w&&h!=='C'?.12:.38,A==='bog'?.14:cypW?.4:w&&h!=='C'?.12:.38)})));
   wm.geometry.attributes.uv.array.forEach((v,i,a)=>a[i]=v*55);wm.geometry.attributes.uv.needsUpdate=true;
   if(A==='pond')wm.material.onBeforeCompile=sh=>{sh.uniforms.uCh={value:PCH.map(p=>new THREE.Vector2(p[0],p[1]))};
    sh.vertexShader=sh.vertexShader.replace('void main() {','varying vec3 vWPc;\nvoid main() {').replace('#include <project_vertex>','#include <project_vertex>\n vWPc=(modelMatrix*vec4(transformed,1.0)).xyz;');
@@ -1747,18 +1759,108 @@ function build(){
     grassF(L.gShort,N(w?700:4000),0,60,w?.15:.18,w?.35:.45,w?'#8a7a5a':s==='f'?'#9a7a3a':'#4a8a34',(y,x,z)=>Math.abs(z-creekZ(x))>3.6);
     farForest(1300,FAR[s],false)},
    bog(){
-    const pool=(x,z)=>bogPools.some(([px,pz,r])=>Math.hypot(x-px,z-pz)<r+1.5);
-    for(const [x,,z] of spots(120,4,90,(y,x,z)=>y>.4&&!pool(x,z))){const hh=3+rnd()*5;tiersAt(x,z,hh,hh*.16,6,'#22483a',w)}
-    const tam=s==='f'?'#d8a830':s==='s'?'#a8c86a':'#7aa84a';
-    for(const [x,,z] of spots(30,6,70,(y,x,z)=>y>.4&&!pool(x,z))){const hh=5+rnd()*5;if(w)bareTree(x,z,hh,'#5a4a3a');else tiersAt(x,z,hh,hh*.22,5,tam,false)}
-    for(const [x,,z] of spots(9,8,50,(y,x,z)=>y>.4&&!pool(x,z))){const y=hAt(x,z),hh=5+rnd()*4,tr=.14;L.trunk.push({p:[x,y-.4,z],s:[tr,hh+.4,tr],c:'#3a3430'});
-     for(let i=0;i<2;i++){const a=rnd()*6.283,d=new V3(Math.cos(a)*.7,.7,Math.sin(a)*.7).normalize(),by=y+hh*(.5+i*.2);L.branch.push({p:[x,by,z],q:Q.clone().setFromUnitVectors(UP,d),s:[tr*.35,hh*.2,tr*.35],c:'#3a3430'});Z.perch.push({p:new V3(x,by,z).addScaledVector(d,hh*.2),occ:null})}
+    const pool=(x,z)=>bogPoolD(x,z)<1.5,poolD=bogPoolD;
+    const BG=bogGeo(),BL={grass:[],heath:[],cap:[],sh:[],berry:[],cott:[],stem:[],pitch:[],leaf:[],pouch:[],petal:[],dew:[]},cen=(x,z)=>Math.hypot(x*.9,z+22),hum=(x,z)=>bogHumK(x,z)>0?bogHum(x,z)*bogHumK(x,z):0;
+    const sp=[],nearSpruce=(x,z,r)=>sp.some(q=>Math.hypot(q[0]-x,q[1]-z)<r);
+    // ---- black spruce: short, skinny and ragged, with drooping branch tufts and a dense "club" near the top; stunted out in the open bog, taller toward the edges
+    const spruce=(x,z,hh)=>{const y=hAt(x,z),tr=.035+hh*.012;L.trunk.push({p:[x,y-.15,z],s:[tr,hh*.97,tr],c:'#3a302a'});sp.push([x,z,hh]);
+     const n=Math.round(hh*2.2),clubY=.72+rnd()*.12,col=w?'#2c4236':'#1e3a2c';
+     for(let j=0;j<n;j++){const t=.12+j/n*.8;if(t<.3&&rnd()<.45)continue;const club=Math.abs(t-clubY)<.09,cw=(club?.55:.36-.18*t)*(.7+rnd()*.6)*Math.min(1.2,hh/4),ch=hh/n*(club?2.6:1.7),vi=rnd()*3|0,ox=(rnd()-.5)*cw*.5,oz=(rnd()-.5)*cw*.5;
+      L.tiers[vi].push({p:[x+ox,y+hh*t,z+oz],s:[cw,ch,cw],r:[0,rnd()*6.28,0],c:vary(col,.08)});if(w&&rnd()<.6)L.snows[vi].push({p:[x+ox,y+hh*t+ch*.42,z+oz],s:[cw*.62,ch*.55,cw*.62],r:[0,rnd()*6.28,0],c:'#f1f5f8'})}
+     L.tiers[0].push({p:[x,y+hh*.9,z],s:[.11,hh*.16,.11],c:vary(col,.05)});   // the thin spire above the club
+     Z.perch.push({p:new V3(x,y+hh*1.03,z),occ:null});if(rnd()<.5)Z.perch.push({p:new V3(x,y+hh*clubY+.2,z),occ:null})};
+    for(const [x,,z] of spots(N(260),3,70,(y,x,z)=>y>.4&&poolD(x,z)>1.2&&bogThk(x,z)<-.12)){const c=cen(x,z),edge=sstep(18,48,c);if(rnd()>.25+.75*edge)continue;spruce(x,z,(1.6+rnd()*2.4)+edge*(2+rnd()*4))}
+    // ---- tamarack: an open, feathery larch, soft green in spring and summer, gold in fall, bare in winter
+    {const tc=s==='f'?'#d4a12e':s==='s'?'#a6d26a':'#86b45c';
+     for(const [x,,z] of spots(N(55),5,62,(y,x,z)=>y>.4&&poolD(x,z)>1.5&&bogThk(x,z)<-.12)){const y=hAt(x,z),hh=3+rnd()*4.5,tr=.05+hh*.012;L.trunk.push({p:[x,y-.15,z],s:[tr,hh,tr],c:'#5a4436'});
+      for(let i=0;i<9;i++){const t=.2+i*.085,a=rnd()*6.283,d=new V3(Math.cos(a),.05+rnd()*.25,Math.sin(a)).normalize(),len=hh*(.26-t*.2)*(.7+rnd()*.5),by=y+hh*t;L.branch.push({p:[x,by,z],q:Q.clone().setFromUnitVectors(UP,d),s:[tr*.3,len,tr*.3],c:'#5a4436'});
+       if(!w)for(let k=0;k<3;k++){const f=.35+k*.3,bx=x+d.x*len*f,bz=z+d.z*len*f,r=hh*.05*(1.2-f*.4);BL.sh.push({p:[bx,by+d.y*len*f+.04,bz],s:[r*1.15,r*.85,r*1.15],r:[rnd()*.8,rnd()*6,rnd()*.8],c:vary(tc,.07),leaf:1})}
+       if(i%3===1)Z.perch.push({p:new V3(x,by,z).addScaledVector(d,len*.8),occ:null})}
+      if(!w)BL.sh.push({p:[x,y+hh*.95,z],s:[hh*.05,hh*.09,hh*.05],c:vary(tc,.05),leaf:1});Z.perch.push({p:new V3(x,y+hh,z),occ:null})}}
+    // ---- a few dead snags for woodpeckers
+    for(const [x,,z] of spots(9,8,50,(y,x,z)=>y>.4&&!pool(x,z)&&bogThk(x,z)<-.1)){const y=hAt(x,z),hh=4+rnd()*3,tr=.12;L.trunk.push({p:[x,y-.4,z],s:[tr,hh+.4,tr],c:'#4a423c'});
+     for(let i=0;i<2;i++){const a=rnd()*6.283,d=new V3(Math.cos(a)*.7,.7,Math.sin(a)*.7).normalize(),by=y+hh*(.5+i*.2);L.branch.push({p:[x,by,z],q:Q.clone().setFromUnitVectors(UP,d),s:[tr*.35,hh*.2,tr*.35],c:'#4a423c'});Z.perch.push({p:new V3(x,by,z).addScaledVector(d,hh*.2),occ:null})}
      Z.perch.push({p:new V3(x,y+hh,z),occ:null});Z.trunk.push({x,z,r:tr*.8,y0:y+hh*.2,y1:y+hh*.85})}
-    const moss=w?'#c8c4b0':s==='f'?'#a8603a':s==='s'?'#8aa848':'#6a9a42';
-    grassF(L.gShort,N(w?2000:6500),0,60,.08,.22,moss,(y,x,z)=>y>.05);
-    for(const [x,y,z] of spots(N(70),1,55,(y,x,z)=>pool(x,z)&&y>-.4&&y<.3)){const hh=.6+rnd()*.5;L.gReed.push({p:[x,y-.05,z],s:[.7,hh,.7],r:[0,rnd()*6.28,0],c:vary(GRASS[s],.08)})}
-    for(const [x,y,z] of spots(40,3,55,(y,x,z)=>y>.4&&!pool(x,z))){const sc=.3+rnd()*.4;L.shrub.push({p:[x,y+sc*.3,z],s:[sc,sc*.6,sc],r:[0,rnd()*3,0],c:vary(w?'#6a6458':'#4a6a3a',.08)});if(s==='u'&&rnd()<.6)shrubFl(x,y+sc*.3,z,sc,sc*.6,sc,3,'#f6f4ec',[.05,.04,.05])}
-    farForest(1500,w?'#3f5a4c':'#284d3a',true);mountains(0,26,245,290)},
+    // ---- the knee-high shrub layer: leatherleaf everywhere, Labrador tea on the hummocks near the spruce, bog blueberry on hummock tops
+    const ok=(y,x,z)=>y>.42&&poolD(x,z)>.6&&bogIn(x,z)&&bogThk(x,z)<-.05;
+    for(const [x,y,z] of spots(N(1300),1,58,ok,true)){const hm=hum(x,z),q=rnd(),lab=nearSpruce(x,z,5)&&q<.5||q<.14,blu=!lab&&hm>.14&&q>.78;const yy=meshH(x,z);
+     if(lab){   // Labrador tea: dark leathery leaves, rusty underneath; domed white flower clusters in early summer
+      const sc=.34+rnd()*.22;BL.heath.push({p:[x,yy-.04,z],s:[sc,sc*1.2,sc],r:[0,rnd()*6,0],c:vary(w?'#4a5038':s==='f'?'#5a5e34':'#4a6a3a',.08)});
+      if(s==='u')for(let k=0;k<3+rnd()*3;k++){const a=rnd()*6.283,d=rnd()*sc*.7;BL.cap.push({p:[x+Math.cos(a)*d,yy+sc*1.0+rnd()*.05,z+Math.sin(a)*d],s:[.05,.035,.05],c:'#f6f4ea'})}}
+     else if(blu){   // bog blueberry: low and twiggy, blue-green; blue berries in summer, leaves turning red in fall
+      const sc=.2+rnd()*.14;BL.heath.push({p:[x,yy-.03,z],s:[sc*1.2,sc,sc*1.2],r:[0,rnd()*6,0],c:vary(w?'#6a5048':s==='f'?'#c0402e':'#7e9a6e',.08)});
+      if(s==='u')for(let k=0;k<6+rnd()*6;k++){const a=rnd()*6.283,d=rnd()*sc;BL.berry.push({p:[x+Math.cos(a)*d,yy+sc*(.35+rnd()*.5),z+Math.sin(a)*d],s:[.022,.022,.022],r:[rnd()*3,rnd()*3,0],c:vary('#3a4a8a',.1)})}
+      if(s==='s')shrubFl(x,yy+sc*.4,z,sc,sc*.6,sc,4,'#f4dede',[.025,.03,.025])}
+     else{   // leatherleaf: dull leathery leaves in dense low thickets, bronze in winter; rows of little white bells in spring
+      const sc=.3+rnd()*.3;BL.heath.push({p:[x,yy-.04,z],s:[sc,sc*.95,sc],r:[0,rnd()*6,0],c:vary(w?'#7a5440':s==='f'?'#8a6c3a':'#66703e',.09)});
+      if(s==='s')for(let k=0;k<8;k++){const a=rnd()*6.283,d=rnd()*sc*.8;BL.cott.push({p:[x+Math.cos(a)*d,yy+sc*(.5+rnd()*.35),z+Math.sin(a)*d],s:[.016,.022,.016],c:'#f8f6ee'})}}}
+    if(!w){
+     // ---- cranberries: tiny vines creeping over the hummocks: pink flowers in summer, red berries in fall
+     for(const [x,y,z] of spots(N(260),1,56,(y,x,z)=>ok(y,x,z)&&hum(x,z)>.06,true)){if(s==='s')continue;for(let k=0;k<6+rnd()*8;k++){const a=rnd()*6.283,d=rnd()*.5,bx=x+Math.cos(a)*d,bz=z+Math.sin(a)*d;
+      if(s==='f')BL.berry.push({p:[bx,meshH(bx,bz)+.025,bz],s:[.028,.026,.028],r:[rnd()*3,rnd()*3,0],c:vary('#b8141c',.08)});else BL.petal.push({p:[bx,meshH(bx,bz)+.03,bz],s:[.02,.006,.02],r:[rnd(),0,rnd()],c:'#f2a8be'})}}
+     // ---- cotton grass: tufts of fine sedge in the wet open places, with drifts of white cottony heads in summer
+     for(const [cx,,cz] of spots(N(46),3,56,(y,x,z)=>ok(y,x,z)&&!nearSpruce(x,z,3),true)){const n=10+rnd()*22;for(let k=0;k<n;k++){const a=rnd()*6.283,d=Math.sqrt(rnd())*2.4,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(poolD(x,z)<.3)continue;const yy=meshH(x,z);
+      L.gReed.push({p:[x,yy-.03,z],s:[.28,.32+rnd()*.2,.28],r:[0,rnd()*6,0],c:vary(s==='f'?'#a88a4a':'#7a8a4a',.1)});
+      if(s==='u'||s==='s'&&rnd()<.3||s==='f'&&rnd()<.15){const hh=.38+rnd()*.25,lean=(rnd()-.5)*.25;BL.stem.push({p:[x,yy,z],r:[lean,0,lean*.6],s:[.006,hh,.006],c:'#6a7a3a'});BL.cott.push({p:[x+Math.sin(lean*.6)*hh*-.1,yy+hh+.035,z+Math.sin(lean)*hh*.1],s:[.05,.045,.05],r:[0,rnd()*6,0],c:s==='f'?'#d8d2c2':'#fbfbf7'})}}}
+     // ---- showy lady's slippers, Minnesota's state flower: a few clumps in the dappled shade at the spruce edges. Pink-and-white flowers in summer
+     for(const [cx,,cz] of spots(9,8,52,(y,x,z)=>ok(y,x,z)&&nearSpruce(x,z,4)&&!nearSpruce(x,z,.9),true)){const n=3+(rnd()*5|0);for(let k=0;k<n;k++){const a=rnd()*6.283,d=.15+rnd()*.6,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d,yy=meshH(x,z),hh=.45+rnd()*.2,yaw=rnd()*6.283,lc=s==='f'?'#b8a24a':'#5e8a3a';
+      BL.stem.push({p:[x,yy,z],s:[.011,hh,.011],c:lc});
+      for(let l=0;l<3;l++){const ly=yy+hh*(.15+l*.22),la=yaw+l*2.1;BL.leaf.push({p:[x,ly,z],r:[0,la,0],s:[.09,.1,.2-.03*l],c:vary(lc,.06)})}
+      if(s==='u'){const fy=yy+hh+.01,fx=x+Math.cos(yaw)*.04,fz=z+Math.sin(yaw)*.04;BL.pouch.push({p:[fx,fy-.035,fz],s:[.038,.042,.046],c:'#e2668e'});
+       for(const [px,py,pz,sx,sy,sz] of[[0,.04,0,.045,.012,.03],[.03,-.01,0,.012,.05,.02],[-.03,-.01,0,.012,.05,.02],[0,.03,-.02,.03,.035,.008]])BL.petal.push({p:[fx+px*Math.cos(yaw)-pz*Math.sin(yaw),fy+py,fz+px*Math.sin(yaw)+pz*Math.cos(yaw)],r:[0,-yaw,0],s:[sx,sy,sz],c:'#fbf8f2'})}}}
+     // ---- carnivorous plants. Purple pitcher plants: rosettes of red-veined pitchers that hold rainwater and drown insects, with a nodding maroon flower on a tall stalk in spring and summer
+     for(const [x,y,z] of spots(N(130),1,56,(y,x,z)=>ok(y,x,z)&&(poolD(x,z)<4.5||hum(x,z)<.08)&&!nearSpruce(x,z,1.5),true)){const yy=meshH(x,z),sc=.8+rnd()*.6;
+      BL.pitch.push({p:[x,yy-.015,z],r:[0,rnd()*6.283,0],s:[sc,sc,sc],c:s==='f'?'#c8a0a0':'#ffffff'});
+      if(s!=='w'&&rnd()<.6){const hh=.32+rnd()*.18;BL.stem.push({p:[x,yy,z],s:[.007,hh,.007],c:'#6a3a34'});
+       if(s==='f')BL.cap.push({p:[x,yy+hh-.01,z],s:[.035,.03,.035],c:'#6a4a32'});else{BL.cap.push({p:[x,yy+hh-.035,z],s:[.034,.012,.034],c:'#c8c070'});BL.cap.push({p:[x,yy+hh-.02,z],s:[.042,.04,.042],c:'#7a1e2a'})}}}
+     // round-leaved sundews: tiny red rosettes on the moss, every leaf fringed with sticky, glistening drops
+     for(const [x,y,z] of spots(N(120),1,56,(y,x,z)=>ok(y,x,z)&&hum(x,z)<.2,true)){const yy=meshH(x,z)+.012;for(let k=0;k<6;k++){const a=k/6*6.283+rnd()*.3,lx=x+Math.cos(a)*.025,lz=z+Math.sin(a)*.025;
+      BL.petal.push({p:[lx,yy,lz],r:[0,-a,0],s:[.02,.004,.014],c:'#b8302a'});BL.dew.push({p:[lx+Math.cos(a)*.012,yy+.008,lz+Math.sin(a)*.012],s:[.006,.006,.006],c:'#ffffff'})}}
+     // sedges along the pool edges
+     for(const [x,y,z] of spots(N(90),1,55,(y,x,z)=>pool(x,z)&&y>-.4&&y<.3)){const hh=.5+rnd()*.45;L.gReed.push({p:[x,y-.05,z],s:[.6,hh,.6],r:[0,rnd()*6.28,0],c:vary(s==='f'?'#a8904a':'#6a8040',.08)})}}
+    // ---- the alder thicket: speckled alder grows in dense clumps of leaning, many-stemmed trunks, smooth grey-brown bark flecked with pale spots.
+    // Hanging catkins in early spring before the leaves, dark rounded leaves all summer, dull brownish-green in fall, bare with catkins and little woody cones in winter
+    {const bark2='#7c766a',lc=s==='s'?'#7aa652':s==='f'?'#6e7440':'#3c6a34',lc2=s==='f'?'#8a7442':'#4a7a3a';let n=0;
+     for(let g=0;g<2600&&n<N(190);g++){const x=22+rnd()*34,z=-46+rnd()*42;if(bogThk(x,z)<.02||bogDeckD(x,z)<1.2||poolD(x,z)<1)continue;
+      if(BL.ald&&BL.ald.some(q=>Math.hypot(q[0]-x,q[1]-z)<1.5))continue;(BL.ald=BL.ald||[]).push([x,z]);n++;
+      const y=meshH(x,z),ns=4+(rnd()*5|0),hh=3.4+rnd()*2.4,dd=bogDeckD(x,z);let ax=0,az=0;
+      if(dd<4.5){const e=.3;ax=bogDeckD(x+e,z)-bogDeckD(x-e,z);az=bogDeckD(x,z+e)-bogDeckD(x,z-e);const l=Math.hypot(ax,az)||1;ax/=l;az/=l}   // near the boardwalk the stems lean away from it, so they arch over rather than block it
+      for(let k=0;k<ns;k++){const a=dd<4.5?Math.atan2(az,ax)+(rnd()-.5)*2.2:rnd()*6.283,tl=.1+rnd()*.34,len=hh*(.65+rnd()*.4),r=.035+rnd()*.03,ox=(rnd()-.5)*.3,oz=(rnd()-.5)*.3,d=new V3(Math.cos(a)*Math.sin(tl),Math.cos(tl),Math.sin(a)*Math.sin(tl));
+       L.branch.push({p:[x+ox,y-.15,z+oz],q:Q.clone().setFromUnitVectors(UP,d),s:[r,len,r],c:vary(bark2,.06)});const tip=new V3(x+ox,y-.15,z+oz).addScaledVector(d,len);
+       if(k%2===0)Z.perch.push({p:tip.clone().addScaledVector(d,-.4),occ:null});
+       for(let q=0;q<3;q++){const f=.45+q*.17,o2=new V3(x+ox,y-.15,z+oz).addScaledVector(d,len*f),ta=a+(rnd()-.5)*2.6,d2=new V3(Math.cos(ta)*.8,.6+rnd()*.4,Math.sin(ta)*.8).normalize();L.branch.push({p:[o2.x,o2.y,o2.z],q:Q.clone().setFromUnitVectors(UP,d2),s:[r*.45,len*(.22-q*.04),r*.45],c:vary(bark2,.06)})}   // side twigs
+       if(!w)for(let b=0;b<3;b++){const f=.58+b*.17,c=new V3(x+ox,y-.15,z+oz).addScaledVector(d,len*f),rr=(.55+rnd()*.35)*(1.1-b*.15);if(dd<1.9&&c.y<y+2.5)continue;
+        BL.sh.push({p:[c.x+(rnd()-.5)*.4,c.y,c.z+(rnd()-.5)*.4],s:[rr,rr*.78,rr],r:[rnd(),rnd()*6,rnd()],c:vary(rnd()<.35?lc2:lc,.07),leaf:1})}
+       if(s==='s'||w)for(let q=0;q<3+rnd()*3;q++){const cx=tip.x+(rnd()-.5)*.9,cz=tip.z+(rnd()-.5)*.9,cy=tip.y-.3-rnd()*.9;BL.stem.push({p:[cx,cy-.09,cz],s:[.009,.09,.009],c:s==='s'?'#b89a3a':'#6a4a3a'})}   // catkins
+       if(w)for(let q=0;q<3;q++)BL.berry.push({p:[tip.x+(rnd()-.5)*.7,tip.y-.4-rnd()*.6,tip.z+(rnd()-.5)*.7],s:[.014,.02,.014],c:'#3a2a20'})}}   // last year's little cones
+     // under the alders: tussock sedge, ferns, and fallen stems
+     if(!w){for(let g=0;g<N(500);g++){const x=22+rnd()*34,z=-46+rnd()*42;if(bogThk(x,z)<.05||bogDeckD(x,z)<1.1||poolD(x,z)<.6)continue;const yy=meshH(x,z);
+       if(rnd()<.55)L.gReed.push({p:[x,yy-.03,z],s:[.5,.45+rnd()*.35,.5],r:[0,rnd()*6,0],c:vary(s==='f'?'#9a8a4a':'#5e7a3a',.1)});else fronds(x,yy+.05,z,6+(rnd()*3|0),.45+rnd()*.3,s==='f'?'#b0884a':'#5a9a46',-.2)}}
+     }
+    // ---- undergrowth everywhere: tussocks of sedge and bluejoint grass, thick right up to the edges of the boardwalk, and taller brush (bog birch and willow)
+    {const gc=w?'#b8a47a':s==='f'?'#b4924c':s==='s'?'#8a8a50':'#728a42',gc2=w?'#a89468':s==='f'?'#c8a85a':s==='s'?'#9e9a5e':'#9a9a58',k=w?.55:1;   // greens mixed with last year's straw
+     const tus=(x,z,big,wd0)=>{if(poolD(x,z)<.25)return;const hh=(big?.7+rnd()*.55:.45+rnd()*.45)*k,wd=wd0||.9+rnd()*.6;BL.grass.push({p:[x,meshH(x,z)-.04,z],s:[wd,hh,wd],r:[0,rnd()*6.28,0],c:vary(rnd()<.5?gc:gc2,.1)})};
+     for(const [x,,z] of spots(N(w?900:2600),1,62,(y,x,z)=>y>.4&&bogThk(x,z)<-.05,true))tus(x,z,false);
+     for(let g=0,n=0;g<6000&&n<N(w?450:1100);g++){const x=21+rnd()*36,z=-47+rnd()*44;if(bogThk(x,z)<-.05||bogDeckD(x,z)<.95)continue;n++;tus(x,z,true)}   // the thicket floor is thick with tall grass
+     for(const P of[BOG_MAIN,BOG_LOOP])for(let i=0;i<P.length-1;i++){const [ax,az]=P[i],[bx,bz]=P[i+1],L2=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/L2,uz=(bz-az)/L2;
+      for(let t=0;t<L2;t+=.55)for(const sd of[-1,1]){if(rnd()<.25)continue;const wd=.5+rnd()*.25,off=.74+wd*.75+rnd()*.35,x=ax+ux*t-uz*sd*off,z=az+uz*t+ux*sd*off;tus(x,z,bogThk(x,z)>0,wd)}}   // grass crowding both edges of the walk
+     // brush: bog birch and willow, waist to head high, twiggy stems with small leaves (bog birch turns orange-gold in fall)
+     for(const [x,,z] of spots(N(260),2,62,(y,x,z)=>y>.4&&poolD(x,z)>.8&&bogDeckD(x,z)>1.6,true)){const y=meshH(x,z),hh=.9+rnd()*.7,ns=3+(rnd()*3|0),bc=s==='f'?(rnd()<.5?'#c0862e':'#a89a3a'):s==='s'?'#7aa04e':'#4e7036';
+      for(let q=0;q<ns;q++){const a=rnd()*6.283,tl=.1+rnd()*.3,d=new V3(Math.cos(a)*Math.sin(tl),Math.cos(tl),Math.sin(a)*Math.sin(tl));L.branch.push({p:[x,y-.05,z],q:Q.clone().setFromUnitVectors(UP,d),s:[.012,hh*(.8+rnd()*.3),.012],c:'#5a4436'})}
+      if(!w){const sc=.38+rnd()*.25;BL.heath.push({p:[x,y+hh*.25,z],s:[sc,hh*.75,sc],r:[0,rnd()*6,0],c:vary(bc,.08)});BL.heath.push({p:[x+(rnd()-.5)*.3,y+hh*.05,z+(rnd()-.5)*.3],s:[sc*1.1,hh*.55,sc*1.1],r:[0,rnd()*6,0],c:vary(bc,.1)})}
+      if(rnd()<.4)Z.perch.push({p:new V3(x,y+hh,z),occ:null})}}
+    // put the bog's own plants into the scene
+    // nothing may grow up through the boardwalk: drop anything whose leaves would reach over the planks (tall alder foliage high overhead is fine)
+    {const clr=(e,r)=>bogDeckD(e.p[0],e.p[2])>.72+r,low=e=>e.p[1]<2.9;
+     BL.grass=BL.grass.filter(e=>clr(e,.75*e.s[0]));BL.heath=BL.heath.filter(e=>clr(e,1.15*e.s[0]));BL.pitch=BL.pitch.filter(e=>clr(e,.22*e.s[0]));BL.leaf=BL.leaf.filter(e=>clr(e,e.s[2]));
+     for(const k2 of['berry','cott','petal','dew','cap','pouch'])BL[k2]=BL[k2].filter(e=>clr(e,.03));BL.stem=BL.stem.filter(e=>!low(e)||clr(e,.03));BL.sh=BL.sh.filter(e=>e.p[1]-e.s[1]>2.6||clr(e,e.s[0]));
+     const sgn=bogSignSpots(),offS=(e,r)=>sgn.every(q=>Math.hypot(e.p[0]-q.x,e.p[2]-q.z)>1.3+r);BL.grass=BL.grass.filter(e=>offS(e,.6*e.s[0]));BL.heath=BL.heath.filter(e=>offS(e,e.s[0]));BL.pitch=BL.pitch.filter(e=>offS(e,.1));
+     L.gReed=L.gReed.filter(e=>clr(e,.5*e.s[0]));L.blob=L.blob.filter(e=>!low(e)||clr(e,e.s[0]*1.1));L.flower=L.flower.filter(e=>clr(e,.03))}
+    if(BL.grass.length)inst(clumpGeo(20,1.1,1.25,1),BL.grass,{mat:grassMat(),cast:false});   // fuller clumps than the ordinary grass, for thick bog undergrowth
+    const lt=leafTex();lt.repeat.set(3,3);inst(BG.shrub,BL.sh,{map:lt});inst(BG.heath,BL.heath,{vc:true,side:THREE.DoubleSide,shin:8});inst(BG.berry,BL.berry,{shin:40,cast:false});inst(BG.puff,BL.cott,{cast:false});inst(G.stick,BL.stem,{cast:false});
+    inst(BG.pitcher,BL.pitch,{vc:true,shin:25,side:THREE.DoubleSide,cast:false});inst(BG.leaf,BL.leaf,{side:THREE.DoubleSide,cast:false});inst(G.flat,BL.pouch,{shin:30,cast:false});inst(G.flat,BL.petal,{cast:false});inst(decoGeo().cap,BL.cap,{cast:false});
+    if(BL.dew.length)inst(BG.berry,BL.dew,{mat:own(new THREE.MeshPhongMaterial({color:0xffffff,emissive:0x8a5050,shininess:120,specular:0xffffff,transparent:true,opacity:.85})),cast:false});
+    farForest(1500,w?'#3f5a4c':'#284d3a',true)},   // no mountains: a Minnesota peatland is flat, ringed by spruce
    lake(){
     const shore=(x,z)=>z-lakeE(x);
     for(const [x,,z] of spots(130,5,90,(y,x,z)=>shore(x,z)>3&&y>.5))pine(x,z,6+rnd()*10);
@@ -2207,6 +2309,14 @@ function build(){
    if(d.rail){const m=(s0+s1)/2;for(const ry of(d.hang?[.45,.95,1.15]:[.5,.95]))put(L.dbox,d.a[0]+ux*m,d.y+ry,d.a[1]+uz*m,yaw,sx*d.w/2,0,0,d.hang?.035:.06,d.hang?.035:.07,L2,d.hang?'#5a4a36':pc)}}
   if(d.rail&&d.end)for(const ry of[.5,.95])put(L.dbox,d.b[0],d.y+ry,d.b[1],yaw,0,0,0,d.w,.07,.06,pc)};
  for(const d of Z.decks)if(!d.custom)deckBuild(d);
+ // the bog's curving boardwalks: planks laid one after another along the curve (each square to it), with continuous stringers and posts, so curves are smooth and gapless
+ const bogWalk=(P,w,y)=>{const S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=S[S.length-1];
+  const at=s2=>{s2=Math.max(0,Math.min(tot,s2));let i=1;while(i<S.length-1&&S[i]<s2)i++;const f=(s2-S[i-1])/((S[i]-S[i-1])||1);return[P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f]};
+  const yawAt=s2=>{const a=at(s2-.35),b=at(s2+.35);return Math.atan2(-(b[0]-a[0]),-(b[1]-a[1]))},pc='#6f5a44';
+  const n=Math.max(1,Math.round(tot/.27)),pl=tot/n;for(let k=0;k<n;k++){const s2=(k+.5)*pl,[x,z]=at(s2);put(L.dbox,x,y-.05,z,yawAt(s2),0,0,0,w,.05,pl-.03,vary(snowy?'#d8dde2':'#8f7a5e',.05))}
+  const ns=Math.max(1,Math.round(tot/.8));for(let k=0;k<ns;k++){const s0=k*tot/ns,s1=(k+1)*tot/ns,m=(s0+s1)/2,yw=yawAt(m),[mx,mz]=at(m);for(const sx of[-1,1]){const v=wpt(mx,0,mz,yw,sx*(w/2-.08),0,0);put(L.dbox,v.x,y-.2,v.z,yw,0,0,0,.08,.15,s1-s0+.04,pc)}}
+  const np=Math.max(2,Math.round(tot/2.2)+1);for(let k=0;k<np;k++){const s2=Math.min(tot-.1,Math.max(.1,k*tot/(np-1))),yw=yawAt(s2),[px,pz]=at(s2);for(const sx of[-1,1]){const v=wpt(px,0,pz,yw,sx*w/2,0,0),gy=Math.min(hAt(v.x,v.z),y)-.6;put(L.dbox,v.x,gy,v.z,yw,0,0,0,.1,y+.05-gy,.1,pc)}}};
+ if(A==='bog'){bogWalk(BOG_MAIN,1.4,.82);bogWalk(BOG_LOOP,1.4,.82)}
  if(deckFills.length){const P=[],C=[],col=new THREE.Color();
   for(const f of deckFills){col.set(snowy?'#d8dde2':'#8f7a5e');const q=f.pts,y=f.y;
    for(const [a,b,c] of [[0,1,2],[0,2,3]]){for(const k of[a,c,b]){P.push(q[k][0],y-.002,q[k][1]);C.push(col.r,col.g,col.b)}}}
@@ -2876,9 +2986,28 @@ IC.castShadow=IS.castShadow=true;world.add(IC,IS);Z.morels=list.length}
    mush(30,false);ferns(140,s==='f'?'#b78a3c':'#4e8a3a')},
   bog(){
    bench(-2,-32.6,0,.82);
-   if(!w)for(const [px,pz,r] of bogPools)for(let i=0;i<6;i++){const a=rnd()*6.283,d=r+.6+rnd()*1.2,x=px+Math.cos(a)*d,z=pz+Math.sin(a)*d,y=meshH(x,z);if(y<.05)continue;
-    for(let k=0;k<5;k++){const ka=k/5*6.283+rnd()*.4;put(L.dcone,x+Math.cos(ka)*.08,y+.12,z+Math.sin(ka)*.08,ka,0,0,0,.035,.24,.035,vary(s==='f'?'#8a2a2a':'#7a3a3a',.1),Math.cos(ka)*.35,Math.sin(ka)*.35)}}
-   for(const [x,,z] of spots(6,5,45,y=>y>.4))log(x,z,2+rnd()*2.5,.14+rnd()*.1,'#5a5048',w);
+   // ---- the Bog Walk signs: a routed wooden arch over the start of the boardwalk, and interpretive panels on black posts beside it
+   {const c=bogChainAt(BOG_MAIN,.35),nx=-c.uz,nz=c.ux,y0=.82,yaw=Math.atan2(c.ux,c.uz),wd='#5a3e28';
+    for(const sd of[-1,1]){const x=c.x+nx*sd*1.02,z=c.z+nz*sd*1.02,gy=hAt(x,z)-.4;put(L.dbox,x,gy,z,yaw,0,0,0,.16,y0+2.95-gy,.16,wd)}
+    put(L.dbox,c.x,y0+2.62,c.z,yaw,0,0,0,2.5,.14,.12,wd);perch(new V3(c.x,y0+2.98,c.z));
+    const cv=document.createElement('canvas');cv.width=1024;cv.height=200;const g=cv.getContext('2d');g.fillStyle='#6a4a30';g.fillRect(0,0,1024,200);
+    for(let i=0;i<60;i++){g.strokeStyle=`rgba(${Math.random()<.5?'40,26,14':'140,100,64'},.35)`;g.lineWidth=1+Math.random()*2;const yy=Math.random()*200;g.beginPath();g.moveTo(0,yy);g.bezierCurveTo(300,yy+Math.random()*10-5,700,yy+Math.random()*10-5,1024,yy+Math.random()*6-3);g.stroke()}
+    g.fillStyle='#2a1a0e';g.font='bold 118px Georgia,"Times New Roman",serif';g.textAlign='center';g.textBaseline='middle';g.fillText('BOG WALK',515,92);g.fillStyle='#efe4c8';g.fillText('BOG WALK',512,88);
+    g.font='italic 30px Georgia,serif';g.fillStyle='#e6d6ae';g.fillText('Tamarack Bog',512,170);
+    const tex=own(new THREE.CanvasTexture(cv)),bd=new THREE.Mesh(own(new THREE.BoxGeometry(2.3,.46,.07)),[own(new THREE.MeshLambertMaterial({color:wd})),own(new THREE.MeshLambertMaterial({color:wd})),own(new THREE.MeshLambertMaterial({color:snowy?'#eef2f4':wd})),own(new THREE.MeshLambertMaterial({color:wd})),own(new THREE.MeshLambertMaterial({map:tex})),own(new THREE.MeshLambertMaterial({map:tex}))]);
+    bd.position.set(c.x,y0+2.3,c.z);bd.rotation.y=yaw;world.add(bd);for(const sd of[-1,1])put(L.dbox,c.x+nx*sd*.9,y0+2.53,c.z+nz*sd*.9,yaw,0,0,0,.03,.1,.03,'#2a2a2a')}   // the sign board hangs from the crossbar
+   Z.signs=Z.signs||[];
+   for(const S of bogSignSpots()){const yaw=Math.atan2(S.fx,S.fz),gy=hAt(S.x,S.z),cy=.82+1.45,PW=1.8,PH=.9,BK='#1c1c1c';
+    const cv=bogPanel(S.d),tex=own(new THREE.CanvasTexture(cv));tex.anisotropy=4;
+    const face=new THREE.Mesh(own(new THREE.PlaneGeometry(PW,PH)),own(new THREE.MeshLambertMaterial({map:tex,emissive:'#ffffff',emissiveMap:tex,emissiveIntensity:.15})));face.position.set(S.x+S.fx*.03,cy,S.z+S.fz*.03);face.rotation.y=yaw;world.add(face);
+    const back=new THREE.Mesh(own(new THREE.PlaneGeometry(PW,PH)),own(new THREE.MeshLambertMaterial({color:'#2a2a28'})));back.position.set(S.x-S.fx*.03,cy,S.z-S.fz*.03);back.rotation.y=yaw+Math.PI;world.add(back);
+    for(const [lx,ly,sx,sy] of[[0,PH/2+.03,PW+.1,.06],[0,-PH/2-.06,PW+.1,.06],[-PW/2-.03,-PH/2-.03,.06,PH+.06],[PW/2+.03,-PH/2-.03,.06,PH+.06]])put(L.dbox,S.x,cy+ly,S.z,yaw,lx,0,0,sx,sy,.1,BK);   // black frame
+    for(const sd of[-1,1]){const v=wpt(S.x,0,S.z,yaw,sd*(PW/2+.1),0,0),b=hAt(v.x,v.z)-.35;put(L.dbox,v.x,b,v.z,yaw,0,0,0,.1,cy+PH/2+.12-b,.1,BK)}   // two posts
+    if(snowy)put(L.dbox,S.x,cy+PH/2+.06,S.z,yaw,0,0,0,PW+.14,.06,.16,'#f2f5f7');
+    perch(new V3(S.x,cy+PH/2+.1,S.z));
+    Z.signs.push({x:S.x+S.fx*1.4,z:S.z+S.fz*1.4,r:2.6,img:cv.toDataURL('image/jpeg',.85),html:bogSignHTML(S.d),txt:S.d.cols.flat().map(q=>q.h+'. '+q.p.join(' ')).join(' ')})}
+   for(let g=0;g<40;g++){const x=24+rnd()*30,z=-44+rnd()*38,ln=1.8+rnd()*2;if(bogThk(x,z)<.1||bogDeckD(x,z)<ln/2+1)continue;log(x,z,ln,.05+rnd()*.04,'#6e685c',w)}   // fallen alder stems in the thicket
+   for(const [x,,z] of spots(6,5,45,y=>y>.4)){const ln=2+rnd()*2.5;if(bogDeckD(x,z)>ln/2+1)log(x,z,ln,.14+rnd()*.1,'#5a5048',w)}
    mush(25,true)},
   lake(){
    {const x=-5,z=lakeE(-5)+4.5;bench(x,z,0)}
@@ -3510,7 +3639,7 @@ IC.castShadow=IS.castShadow=true;world.add(IC,IS);Z.morels=list.length}
     const GR=own(new THREE.MeshLambertMaterial({color:'#1a5a40'})),addM=(geo,mt,x,y,z,sx,sy,sz)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);o.scale.set(sx,sy,sz);grp.add(o);return o};
     addM(G.col,GR,0,-.2,0,.08,.2,.08);addM(G.sph,GR,0,-.2,0,.09,.05,.09);addM(G.col,GR,0,-.04,0,.15,.04,.05);addM(G.boxB||G.box,GR,0,-.045,0,.5,.045,.05);
     addM(G.col,own(new THREE.MeshLambertMaterial({color:'#b8bcbe'})),0,-B0-.05,0,.042,B0-.15,.042);
-    Z.sign={x:SX,z:SZ,img:cv.toDataURL('image/png'),txt:'Cinder Cave. '+TXT};
+    (Z.signs=Z.signs||[]).push({x:SX,z:SZ,r:3.2,img:cv.toDataURL('image/png'),txt:'Cinder Cave. '+TXT});
     perch(new V3(SX+Math.cos(YAW)*.12,gy+B0+H+.02,SZ-Math.sin(YAW)*.12));
     const pw=Z.walk;Z.walk=(x,z)=>(!pw||pw(x,z))&&Math.hypot(x-SX,z-SZ)>.45}
    // ---- the picnic shelter near the top of the gorge: an old CCC-style log-and-timber shelter with a green metal roof ----
@@ -4321,6 +4450,141 @@ const SANDST=new THREE.Color('#b48a5c'),REDROCK=new THREE.Color('#b8643c'),GRANI
 // shapes shared by the terrain, the scenery and the walking limits
 const creekZ=x=>-13+6*Math.sin(x*.05)+2*Math.sin(x*.13+1);
 const bogPools=[[-9,-17,5],[10,-24,6.5],[-15,-38,7],[7,-44,4.5],[22,-36,4],[-26,-22,3.5]];
+// real bog pools aren't circles: each one is stretched and lobed, with a ragged, scalloped edge where moss and sedge creep out over the water
+const BOGPS=bogPools.map(([px,pz,r],i)=>({px,pz,r,a:i*1.9+.4,e:1.25+.35*Math.abs(Math.sin(i*2.7)),p1:i*1.3,p2:i*2.9+1,p3:i*.7+2}));
+function bogPoolD(x,z){let m=1e9;for(const P of BOGPS){const dx=x-P.px,dz=z-P.pz;if(Math.abs(dx)>P.r*2.2+4||Math.abs(dz)>P.r*2.2+4)continue;
+  const c=Math.cos(P.a),sn=Math.sin(P.a),u=(dx*c+dz*sn)/Math.sqrt(P.e),v=(-dx*sn+dz*c)*Math.sqrt(P.e),th=Math.atan2(v,u),
+   rr=P.r*(1+.2*Math.sin(3*th+P.p1)+.12*Math.sin(5*th+P.p2)+.06*Math.sin(9*th+P.p3));
+  m=Math.min(m,Math.hypot(u,v)-rr+.38*nzf(x*1.6+P.p1,z*1.6-P.p2))}return m}
+// the bog's plants: shared geometries, built once
+function bogGeo(){   // (made fresh for each visit: the scene disposes its geometry when you leave)
+ // a purple pitcher plant rosette: six long, curving pitchers that start almost flat on the moss and sweep up toward their open mouths, each with an
+ // upright wavy hood on its outer side. Yellow-green at the base, flushed and veined with red-purple toward the top, dark inside
+ const P=[],C=[],I=[],gB=new THREE.Color('#8a9a3a'),rT=new THREE.Color('#8a2232'),vn=new THREE.Color('#4a0e1a'),dk=new THREE.Color('#3a1418'),tc2=new THREE.Color(),NR=6,NS=7;
+ for(let k=0;k<6;k++){const a=k/6*6.283+(k%2)*.25,Lp=.2*(.8+((k*37)%10)/22),ca=Math.cos(a),sa=Math.sin(a),b0=P.length/3;
+  const ax=t=>{const ph=.18+t*t*1.05,d=Lp*(t*.95),hgt=Lp*(.08*t+.62*t*t*t);return[d*Math.cos(ph*.35),hgt]};   // distance out, height
+  for(let si=0;si<=NS;si++){const t=si/NS,[d,y]=ax(t),[d2,y2]=ax(Math.min(1,t+.02)),tx=d2-d,ty=y2-y,tl=Math.hypot(tx,ty)||1,nx=-ty/tl,ny=tx/tl,r=.006+.03*Math.pow(t,1.2)+(t>.85?.008*(t-.85)/.15:0);
+   for(let ri=0;ri<NR;ri++){const an=ri/NR*6.283,cs2=Math.cos(an),sn2=Math.sin(an),lx=d+nx*cs2*r,ly=y+ny*cs2*r+.004,lz=sn2*r;P.push(lx*ca-lz*sa,ly,lx*sa+lz*ca);
+    tc2.copy(gB).lerp(rT,Math.min(1,t*t*1.6));if(Math.sin(an*5+t*14)>.55&&t>.35)tc2.lerp(vn,.55);if(si===NS)tc2.lerp(dk,.5);C.push(tc2.r,tc2.g,tc2.b)}
+   if(si)for(let ri=0;ri<NR;ri++){const q=b0+(si-1)*NR+ri,q2=b0+(si-1)*NR+(ri+1)%NR;I.push(q,q2,q+NR,q2,q2+NR,q+NR)}}
+  // the hood: a wavy, upright flap at the outer rim of the mouth
+  const [dm,ym]=ax(1),rm=.044,hb=P.length/3;P.push((dm+rm*.7)*ca,ym-.005,(dm+rm*.7)*sa);C.push(rT.r,rT.g,rT.b);
+  for(let h=0;h<=5;h++){const an=-1.2+h*.48,rr=.045+.01*Math.sin(h*2.3),hx=dm+rm*.9+Math.cos(an)*.012,hy=ym+.012+Math.cos(an)*rr*.9,hz=Math.sin(an)*rr;P.push(hx*ca-hz*sa,hy,hx*sa+hz*ca);tc2.copy(rT).lerp(vn,h%2?.45:.15);C.push(tc2.r,tc2.g,tc2.b);if(h)I.push(hb,hb+h,hb+h+1)}}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));pg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));pg.setIndex(I);pg.computeVertexNormals();
+ // a broad, pleated lady's-slipper leaf: a long oval, folded along the midrib and arching out from the stem
+ const lf=new THREE.PlaneGeometry(1,1,2,6),lp=lf.attributes.position;for(let i=0;i<lp.count;i++){const u=lp.getX(i),v=lp.getY(i)+.5,w2=Math.sin(Math.PI*Math.min(1,v*1.05))*.5;lp.setXYZ(i,u*2*w2,v*.35+Math.sin(v*2.2)*.35-Math.abs(u)*.12,v)}lf.computeVertexNormals();
+ // a low heath shrub (leatherleaf, Labrador tea, blueberry): a loose dome of small oblique leaves, darker inside
+ const SP=[],SC=[],SI=[],R=rng(77);for(let i=0;i<84;i++){const a=R()*6.283,el=R()*1.3,rr=.25+R()*.75,cx=Math.cos(a)*Math.cos(el)*rr,cz=Math.sin(a)*Math.cos(el)*rr,cy=.08+Math.sin(el)*rr*.85+R()*.08;
+  const la=a+(R()-.5)*1.4,up=.4+R()*.7,L2=.2+R()*.08,W2=.085,dx=Math.cos(la)*Math.cos(up),dy=Math.sin(up),dz=Math.sin(la)*Math.cos(up),px=-Math.sin(la),pz=Math.cos(la),b=SP.length/3,sh=.5+.5*Math.min(1,rr*(.4+cy));
+  SP.push(cx,cy,cz, cx+dx*L2*.45+px*W2,cy+dy*L2*.45,cz+dz*L2*.45+pz*W2, cx+dx*L2,cy+dy*L2,cz+dz*L2, cx+dx*L2*.45-px*W2,cy+dy*L2*.45,cz+dz*L2*.45-pz*W2);for(let k=0;k<4;k++)SC.push(sh,sh,sh*.95);SI.push(b,b+1,b+2,b,b+2,b+3)}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(SP,3));sg.setAttribute('color',new THREE.Float32BufferAttribute(SC,3));sg.setIndex(SI);sg.computeVertexNormals();
+ return{pitcher:own(pg),heath:own(sg),shrub:own((()=>{const g=new THREE.IcosahedronGeometry(1,0),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){const l=Math.hypot(p.getX(i),p.getY(i),p.getZ(i));n.setXYZ(i,p.getX(i)/l,p.getY(i)/l,p.getZ(i)/l)}return g})()),   // rounded shading, so leafy clumps don't look like rocks
+ berry:own(new THREE.OctahedronGeometry(1,0)),puff:own(new THREE.IcosahedronGeometry(1,0)),leaf:own(lf)}}
+// ---- Tamarack Bog: a Minnesota-style peatland. The ground is a carpet of sphagnum moss heaped into hummocks with wet hollows between ----
+const BOG_P=[-52,60,-68,18];   // the finely-built patch of ground where the hummocks are
+const bogIn=(x,z)=>x>BOG_P[0]&&x<BOG_P[1]&&z>BOG_P[2]&&z<BOG_P[3];
+let bogG=null;
+function bogMeshH(x,z){const G2=bogG;if(!G2)return hAt(x,z);const fx=(x-G2.x0)/G2.dx,fz=(z-G2.z0)/G2.dz,i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,X0=G2.x0+i*G2.dx,Z0=G2.z0+j*G2.dz;
+ const h00=hAt(X0,Z0),h10=hAt(X0+G2.dx,Z0),h01=hAt(X0,Z0+G2.dz),h11=hAt(X0+G2.dx,Z0+G2.dz);return u+v<=1?h00+(h10-h00)*u+(h01-h00)*v:h11+(h01-h11)*(1-u)+(h10-h11)*(1-v)}
+const bogH2=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
+// the boardwalk loop: from the bench platform it winds east past the pools, wanders through the alder thicket, and curves back to the entrance
+// a smooth curve through control points, as a list of points about 'st' meters apart
+const bogSmooth=(CP,st)=>{const out=[];for(let i=0;i<CP.length-1;i++){const p0=CP[Math.max(0,i-1)],p1=CP[i],p2=CP[i+1],p3=CP[Math.min(CP.length-1,i+2)],L=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),n=Math.max(1,Math.round(L/st));
+  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t,f=(a,b,c,d)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);out.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])])}}
+ out.push(CP[CP.length-1]);return out};
+// the main boardwalk from the entrance out to the bench platform, gently curving
+const BOG_MAIN=bogSmooth([[0,2],[1.5,-5],[1.9,-12],[-.4,-22],[-2,-27.3],[-2,-28.6],[-2,-30]],1.1);
+// the boardwalk loop: from the bench platform it winds east past the pools, wanders through the alder thicket, and curves back toward the entrance, ending in the open bog about 20 m short of it
+const BOG_LOOP=bogSmooth([[-.5,-32.2],[1.8,-32.2],[5,-33.4],[9,-35.2],[14,-32.8],[19,-28.6],[25,-28.6],[30,-31],[35,-35],[41,-35.8],[46,-31.5],[48.2,-24.5],[45.5,-18],[39.5,-15.5],[34.5,-18.5],[30.5,-14.5],[30,-8.5],[26.5,-3.2],[21.5,-.6]],1.1);
+const bogPairs=P=>P.slice(1).map((p,i)=>[P[i],p]);
+const BOG_SEGS=[...bogPairs(BOG_MAIN),[[-2,-30],[-2,-34]],...bogPairs(BOG_LOOP)];
+// ---- Tamarack Bog: the Bog Walk's interpretive signs ----
+// a point and direction a given distance along one of the boardwalk curves
+function bogChainAt(P,s){let acc=0;for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(acc+l>=s||i===P.length-1){const f=Math.min(1,(s-acc)/(l||1));return{x:P[i-1][0]+(P[i][0]-P[i-1][0])*f,z:P[i-1][1]+(P[i][1]-P[i-1][1])*f,ux:(P[i][0]-P[i-1][0])/l,uz:(P[i][1]-P[i-1][1])/l}}acc+=l}}
+const BOG_SIGNS=[
+ {id:'moss',chain:'main',s:8.5,side:-1,cols:[
+  [{h:'Walking on a Sponge',p:['Step out onto the moss and the ground sags and springs back with every footstep. That spongy carpet is sphagnum moss, and it is mostly water.','Each tiny sphagnum leaf is built around big, empty, see-through cells that soak up water like a sponge. A handful of living moss can hold many times its own dry weight in water, more than almost any other plant.'],fig:{k:'sphag',cap:'Sphagnum moss'}}],
+  [{h:'Hummocks and Hollows',p:['Look across the bog and you will see it is not flat. Rounded mounds called hummocks rise between wet, sunken hollows.','Different kinds of sphagnum build each one. Reddish species pile up the drier hummock tops, while bright green ones fill the wet hollows. The colors change through the year, turning deep red and gold in fall.'],fig:{k:'section',cap:'Living moss on top, peat below'}}],
+  [{h:'A Bog That Builds Itself',box:1,p:['Only the top few inches of moss are alive. Below, old moss packs down into peat. In this cold, soggy, acidic ground there is so little oxygen that dead plants hardly rot at all.','Peat grows only about a millimeter a year, so the peat under your feet took thousands of years to build. Near the open pools the moss mat can actually float on the water, and it quakes when you walk on it. That is why places like this are called quaking bogs.','During World War I, dried sphagnum was packed into bandages because it soaks up so much and keeps wounds clean.']}]]},
+ {id:'carn',chain:'main',s:21,side:-1,cols:[
+  [{h:'Meat on the Menu',p:['Almost all of the water in a bog falls as rain and snow, so very few nutrients wash in. Nitrogen is especially scarce. Some bog plants make up for it by catching and digesting insects.'],fig:{k:'pitcher',cap:'Purple pitcher plant'}}],
+  [{h:'Pitcher Plants',p:['Each leaf of the purple pitcher plant is a curved tube that fills with rainwater. Red veins and a little nectar lure insects to the rim. Stiff hairs pointing down keep them from climbing back out, and they drown in the pool below.','A whole tiny community lives in that water, including the larvae of a mosquito found nowhere else. In early summer a single nodding, maroon flower rises above the leaves on a tall stalk.']}],
+  [{h:'Sundews',p:['Look closely at the moss for round-leaved sundews: tiny red rosettes no bigger than a coin. Every leaf is fringed with hairs tipped in sticky droplets that glisten like dew. When a gnat lands, the hairs slowly curl around it.'],fig:{k:'sundew',cap:'Round-leaved sundew'}},{h:'Why Is the Water Brown?',box:1,p:['The pools are colored like tea by tannins and other natural compounds seeping out of the peat. The water is not dirty. It is just very acidic.']}]]},
+ {id:'trees',chain:'loop',s:17,side:-1,cols:[
+  [{h:'Small Trees, Old Trees',p:['The scraggly black spruce out on the open bog may be only head high, but some are older than your grandparents. In cold, waterlogged, nutrient-poor peat they grow very slowly.','Watch for the dense "club" of branches near the top of each spire. Where a black spruce\u2019s low branches touch the moss, they can take root and grow into new trees.'],fig:{k:'spruce',cap:'Black spruce'}}],
+  [{h:'The Needles That Fall',p:['Tamarack, also called eastern larch, looks like an evergreen but is not one. Its soft needles grow in little tufts, turn bright gold in autumn, and drop for the winter. In spring a fresh coat of pale green needles appears.','Tamaracks are among the most cold-hardy trees on Earth, growing all the way north to the edge of the Arctic tundra.'],fig:{k:'tamarack',cap:'Tamarack twig and cones'}}],
+  [{h:'Who Lives Here?',box:1,p:['Listen for the soft whistles of Canada jays, the wheezy chick-a-dee-dee of boreal chickadees, and the wingbeats of spruce grouse among the spruce.','In winter, snowshoe hares and moose wander the bog, and their tracks crisscross the snow.']}]]},
+ {id:'alder',chain:'loop',s:'thicket',side:1,cols:[
+  [{h:'Where the Water Moves',p:['Just ahead, the open bog gives way to a dense alder thicket. Here, water seeps and flows through the ground on its way to lower land, carrying minerals that the rain-fed bog never gets.','With richer soil, shrubs and trees grow taller and thicker, and grasses and sedges crowd in underneath.'],fig:{k:'alder',cap:'Speckled alder leaves, catkins and cones'}}],
+  [{h:'The Alder Thicket',p:['Speckled alder grows in clumps of many leaning, tangled stems, so thick that walking through a thicket off the boardwalk is a real struggle. Its gray bark is flecked with pale spots.','Alder roots carry little lumps full of bacteria that pull nitrogen out of the air. That feeds the alder and enriches the soil for everything around it.','Woodcock probe the soft ground for earthworms, alder flycatchers sing their burry "fee-BEE-o," and moose and hares browse the twigs.']}],
+  [{h:'Bog Tea, Anyone?',box:1,p:['Labrador tea is a common bog shrub with leathery leaves that curl under at the edges and are fuzzy and rust-colored underneath. In early summer it bears round clusters of small white flowers.','People have brewed tea from its leaves for centuries, but the plant also contains compounds that can be harmful in larger amounts. Enjoy it with your eyes!'],fig:{k:'labtea',cap:'Labrador tea'}}]]}];
+function bogSignSpots(){if(bogSignSpots.c)return bogSignSpots.c;let tk=30;for(let s2=0;s2<100;s2+=.5){const p=bogChainAt(BOG_LOOP,s2);if(bogThk(p.x,p.z)>-.05){tk=s2;break}}
+ return bogSignSpots.c=BOG_SIGNS.map(d=>{const P=d.chain==='main'?BOG_MAIN:BOG_LOOP,c=bogChainAt(P,d.s==='thicket'?tk-4:d.s),nx=-c.uz*d.side,nz=c.ux*d.side;return{d,x:c.x+nx*1.55,z:c.z+nz*1.55,fx:-nx,fz:-nz}})}
+// pen-and-ink style drawings for the panels
+function bogFig(g,k,x,y,w,h){g.save();g.translate(x,y);g.strokeStyle='#3a2e22';g.fillStyle='#3a2e22';g.lineWidth=2;g.lineCap='round';g.lineJoin='round';const L=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+ const R=rng(k.length*97);
+ if(k==='sphag'){const cx=w/2;L(cx,h*.95,cx+6,h*.25);for(let i=0;i<9;i++){const yy=h*.32+i*h*.07,len=w*.16*(1-i*.04),sd=i%2?1:-1;g.beginPath();g.moveTo(cx+3,yy);g.quadraticCurveTo(cx+sd*len*.6,yy-4,cx+sd*len,yy+h*.08);g.stroke();for(let t=.2;t<1;t+=.2){const px=cx+sd*len*t,py=yy+h*.08*t*t;L(px,py,px+sd*5,py+5);L(px,py,px-sd*2,py+6)}}
+  for(let i=0;i<12;i++){const a=i/12*6.283;g.beginPath();g.ellipse(cx+6+Math.cos(a)*w*.07,h*.22+Math.sin(a)*h*.06,w*.05,h*.022,a,0,7);g.stroke()}g.beginPath();g.arc(cx+6,h*.22,w*.03,0,7);g.fill()}
+ else if(k==='section'){const bands=[[0,.2,'Living moss'],[.2,.42,'Dead moss'],[.42,.8,'Peat'],[.8,1,'Water']];g.lineWidth=1.6;
+  for(const [a,b,t] of bands){g.strokeRect(w*.08,h*(.08+a*.84),w*.56,h*b*.84-h*a*.84);g.font='italic 17px Georgia,serif';g.fillText(t,w*.68,h*(.08+(a+b)/2*.84)+5)}
+  for(let i=0;i<14;i++){const px=w*.1+i*w*.038;L(px,h*.08,px,h*.03);L(px,h*.03,px-4,h*.01);L(px,h*.03,px+4,h*.01)}
+  for(let i=0;i<70;i++){const px=w*.1+R()*w*.52,py=h*(.27+R()*.14);L(px,py,px+3,py+1)}for(let i=0;i<120;i++){const px=w*.1+R()*w*.52,py=h*(.46+R()*.3);g.fillRect(px,py,1.6,1.6)}
+  for(let i=0;i<6;i++){const py=h*(.85+i*.022);g.beginPath();for(let px=w*.1;px<w*.62;px+=8)g.lineTo(px,py+Math.sin(px*.2)*1.5);g.stroke()}}
+ else if(k==='pitcher'){const bx=w*.5,by=h*.92;for(let i=0;i<5;i++){const a=-1.2+i*.6,ex=bx+Math.sin(a)*w*.34,ey=by-h*.32-Math.cos(a)*h*.1;g.beginPath();g.moveTo(bx,by);g.quadraticCurveTo(bx+Math.sin(a)*w*.3,by-4,ex,ey);g.stroke();
+   g.beginPath();g.moveTo(bx+6,by);g.quadraticCurveTo(bx+Math.sin(a)*w*.3+10,by-14,ex+12,ey+4);g.stroke();g.beginPath();g.ellipse(ex+6,ey+1,10,5,a*.4,0,7);g.stroke();g.beginPath();g.moveTo(ex+12,ey);g.quadraticCurveTo(ex+24,ey-16,ex+14,ey-24);g.stroke();for(let t=.3;t<.9;t+=.15){const px=bx+(ex-bx)*t,py=by+(ey-by)*t*t;L(px,py,px+4,py-5)}}
+  L(bx,by,bx-6,h*.12);g.beginPath();g.ellipse(bx-6,h*.14,w*.07,h*.035,0,0,Math.PI);g.stroke();for(let i=0;i<5;i++)L(bx-6+(i-2)*w*.03,h*.14,bx-6+(i-2)*w*.04,h*.22)}
+ else if(k==='sundew'){const cx=w/2,cy=h*.6;for(let i=0;i<9;i++){const a=i/9*6.283,ex=cx+Math.cos(a)*w*.28,ey=cy+Math.sin(a)*h*.2;L(cx,cy,cx+Math.cos(a)*w*.18,cy+Math.sin(a)*h*.13);g.beginPath();g.ellipse(ex,ey,w*.07,h*.06,a,0,7);g.stroke();
+   for(let t=0;t<14;t++){const b=t/14*6.283,hx=ex+Math.cos(b)*w*.07,hy=ey+Math.sin(b)*h*.06,ox=hx+Math.cos(b)*9,oy=hy+Math.sin(b)*8;L(hx,hy,ox,oy);g.beginPath();g.arc(ox,oy,2.2,0,7);g.fill()}}}
+ else if(k==='spruce'){const cx=w/2;L(cx,h*.96,cx,h*.04);for(let i=0;i<16;i++){const yy=h*(.9-i*.05),len=w*(.06+.1*Math.sin(i*1.3)**2)*(i>10&&i<14?1.8:1)*(1-i*.03);for(const sd of[-1,1]){g.beginPath();g.moveTo(cx,yy);g.quadraticCurveTo(cx+sd*len*.6,yy+2,cx+sd*len,yy+h*.03);g.stroke();for(let t=.2;t<1;t+=.25)L(cx+sd*len*t,yy+2+h*.02*t,cx+sd*len*t,yy+h*.045)}}}
+ else if(k==='tamarack'){L(w*.05,h*.7,w*.95,h*.35);for(let i=0;i<7;i++){const px=w*(.12+i*.12),py=h*(.67-i*.047);for(let n=0;n<11;n++){const a=-2.6+n*.26;L(px,py,px+Math.cos(a)*22,py+Math.sin(a)*22)}}
+  for(const [px,py] of[[w*.35,h*.62],[w*.72,h*.47]]){g.beginPath();g.ellipse(px,py+24,11,16,0,0,7);g.stroke();for(let r=0;r<3;r++)L(px-9,py+14+r*9,px+9,py+18+r*9)}}
+ else if(k==='alder'){g.beginPath();g.moveTo(w*.1,h*.15);g.quadraticCurveTo(w*.5,h*.3,w*.9,h*.2);g.stroke();
+  const leaf=(cx,cy,a,sz)=>{g.save();g.translate(cx,cy);g.rotate(a);g.beginPath();for(let t=0;t<=20;t++){const u=t/20*Math.PI,r=sz*(1+.06*Math.sin(t*3.2));g.lineTo(Math.cos(u)*r*.75,Math.sin(u)*r)}for(let t=0;t<=20;t++){const u=Math.PI+t/20*Math.PI,r=sz*(1+.06*Math.sin(t*3.2));g.lineTo(Math.cos(u)*r*.75,Math.sin(u)*r)}g.stroke();L(0,-sz,0,sz);for(let v=-.6;v<.8;v+=.3){L(0,sz*v,sz*.6,sz*(v+.25));L(0,sz*v,-sz*.6,sz*(v+.25))}g.restore()};
+  leaf(w*.3,h*.55,.3,h*.22);leaf(w*.62,h*.6,-.25,h*.2);for(let i=0;i<3;i++){const px=w*(.75+i*.05),py=h*.22;L(px,py,px+2,py+h*.12);for(let t=0;t<6;t++)g.fillRect(px-3,py+h*.12+t*6,6,4)}
+  for(let i=0;i<2;i++){const px=w*(.15+i*.08),py=h*.18;g.beginPath();g.ellipse(px,py+14,8,12,0,0,7);g.stroke();L(px-6,py+10,px+6,py+12);L(px-6,py+18,px+6,py+20)}}
+ else if(k==='labtea'){const cx=w/2;L(cx,h*.95,cx,h*.38);for(let i=0;i<6;i++){const sd=i%2?1:-1,yy=h*(.5+i*.07);g.beginPath();g.ellipse(cx+sd*w*.12,yy,w*.11,h*.022,sd*.4,0,7);g.stroke()}
+  for(let i=0;i<22;i++){const a=R()*6.283,r=Math.sqrt(R())*w*.17,px=cx+Math.cos(a)*r,py=h*.25+Math.sin(a)*r*.55;L(cx,h*.38,px,py+8);g.beginPath();for(let p=0;p<5;p++){const b=p/5*6.283;g.moveTo(px,py);g.arc(px+Math.cos(b)*4,py+Math.sin(b)*4,3,0,7)}g.stroke()}}
+ g.restore()}
+// a whole panel: cream, weathered, in columns, with titled sections, a boxed sidebar, drawings and captions
+function bogPanel(def){const W=1600,H=800,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),R=rng(def.id.length*131);
+ g.fillStyle='#e9e2cb';g.fillRect(0,0,W,H);for(let i=0;i<40;i++){const gr=g.createRadialGradient(0,0,1,0,0,1),px=R()*W,py=R()*H,r=40+R()*140;g.save();g.translate(px,py);g.scale(r,r*(.5+R()*.6));gr.addColorStop(0,`rgba(${150+R()*40|0},${130+R()*30|0},${90},${.05+R()*.07})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()}
+ for(let i=0;i<1500;i++){g.fillStyle=`rgba(${R()<.5?'60,50,30':'255,255,250'},${.03+R()*.05})`;g.fillRect(R()*W,R()*H,1+R()*2,1+R()*2)}
+ const cols=def.cols,M=34,gap=28,cw=(W-2*M-gap*(cols.length-1))/cols.length,wrap=(t,mw)=>{const ws=t.split(' '),out=[];let ln='';for(const w2 of ws){const tt=ln?ln+' '+w2:w2;if(g.measureText(tt).width>mw&&ln){out.push(ln);ln=w2}else ln=tt}out.push(ln);return out};
+ // lay the columns out at the largest type size that fits (draw=false only measures)
+ const lay=(fs,draw)=>{let ymax=0;const lh=Math.round(fs*1.3),hs=Math.round(fs*1.55);
+  cols.forEach((col,ci)=>{const x0=M+ci*(cw+gap);let y=M+6;
+   for(const sec of col){const bx=x0+(sec.box?12:0),bw=cw-(sec.box?24:0);let y0=y;if(sec.box){y+=14}
+    g.font=`bold ${hs}px Georgia,"Times New Roman",serif`;if(draw){g.fillStyle='#1e3a2a';g.textBaseline='top';g.fillText(sec.h,bx,y)}y+=hs+12;
+    g.font=`${fs}px Georgia,"Times New Roman",serif`;if(draw)g.fillStyle='#2e2618';
+    for(const para of sec.p){for(const ln of wrap(para,bw)){if(draw)g.fillText(ln,bx,y);y+=lh}y+=Math.round(fs*.5)}
+    if(sec.fig){const fh=Math.min(250,H-M-y-40);if(fh>100){const fw=Math.min(bw,fh*1.35),fx=bx+(bw-fw)/2;if(draw){g.fillStyle='#f4efdd';g.fillRect(fx,y,fw,fh);g.strokeStyle='#6a5a40';g.lineWidth=1.5;g.strokeRect(fx,y,fw,fh);bogFig(g,sec.fig.k,fx,y,fw,fh)}y+=fh+6;
+      if(draw){g.font=`italic ${Math.round(fs*.85)}px Georgia,serif`;g.fillStyle='#4a3e2a';g.fillText(sec.fig.cap,fx,y)}y+=Math.round(fs*1.4)}else if(!draw)y+=200}
+    if(sec.box){if(draw){g.strokeStyle='#3a5a44';g.lineWidth=3;g.strokeRect(x0,y0,cw,y-y0+4)}y+=18}}ymax=Math.max(ymax,y)});return ymax};
+ let fs=27;while(fs>17&&lay(fs,false)>H-40)fs--;lay(fs,true);
+ g.font='bold 16px Georgia,serif';g.fillStyle='#4a5e4a';g.textBaseline='alphabetic';g.textAlign='right';g.fillText('TAMARACK BOG  \u00b7  WIDE SKIES NATURE PRESERVES',W-M,H-14);g.textAlign='left';
+ return c}
+// the readable version for the "Read the sign" card
+const bogSignHTML=def=>def.cols.flat().map(sec=>`<h3 style="margin:14px 0 4px;color:#1e3a2a;font:700 19px Georgia,serif">${sec.h}</h3>`+sec.p.map(t=>`<p style="margin:0 0 8px;font:16px/1.45 Georgia,serif;color:#2e2618">${t}</p>`).join('')).join('');
+// the alder thicket: a dense stand of speckled alder on the wetter ground east of the pools
+const bogThk=(x,z)=>{const u=(x-38.5)/12.5,v=(z+25)/15.5;return 1-Math.hypot(u,v)+.12*Math.sin(x*.45+z*.2)+.08*Math.sin(z*.6-x*.3)};
+const bogDeckD=(x,z)=>{let m=1e9;for(const [a,b] of BOG_SEGS){if(Math.abs(x-a[0])>12&&Math.abs(x-b[0])>12)continue;const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));m=Math.min(m,Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return m};
+// how strongly hummocks grow at a spot: none on the open water, under the boardwalk, or near the edge of the fine patch
+// walking on the sphagnum is springy: each step sinks in a little and the moss bounces you back up (not on the boardwalk, and not when it's frozen in winter)
+const MB={z:0,v:0,d:0,s:0};
+function mossBounce(dt,mv){const on=!!Z&&Z.area==='bog'&&!boating&&!sitting&&st.season!=='w'&&hAt(player.x,player.z)>.3&&!Z.decks.some(d=>segD(player.x,player.z,d)<d.w/2+.05);
+ MB.s+=((on?-.05:0)-MB.s)*Math.min(1,dt*3);   // you stand a little lower, sunk into the moss
+ if(on&&mv>.001){MB.d+=mv;if(MB.d>1.1){MB.d=0;MB.v-=crouch?.45:.9}}else MB.d=Math.min(MB.d,.8);
+ for(let t=0;t<dt;t+=.01){const h=Math.min(.01,dt-t);MB.v+=(-300*MB.z-9*MB.v)*h;MB.z+=MB.v*h}MB.z=Math.max(-.14,Math.min(.07,MB.z));
+ return{y:MB.z+MB.s,on}}
+function bogHumK(x,z){const [x0,x1,z0,z1]=BOG_P,e=Math.min(x-x0,x1-x,z-z0,z1-z);if(e<=1)return 0;let k=sstep(1,6,e);
+ {const pd=bogPoolD(x,z);if(pd<2.6)k*=sstep(.4,2.6,pd)}
+ const dd=bogDeckD(x,z);if(dd<2.2)k*=sstep(1.05,2.2,dd);if(z>4)k*=sstep(11,5,z);const th=bogThk(x,z);if(th>-.15)k*=1-.8*sstep(-.15,.15,th);return k}
+// the hummocks themselves: rounded cushions of moss 1.5-3 m across, with a few low ridges between
+function bogHum(x,z){const C=2.4,ix=Math.floor(x/C),iz=Math.floor(z/C);let h=0;
+ for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const i=ix+a,j=iz+b,r3=bogH2(i*3+1,j*7-2);if(r3<.16)continue;
+  const cx=(i+.15+.7*bogH2(i,j))*C,cz=(j+.15+.7*bogH2(j+17,i-5))*C,R=.75+.85*r3,H=.12+.3*bogH2(i-9,j+4),d2=((x-cx)*(x-cx)+(z-cz)*(z-cz))/(R*R);
+  if(d2<1){const k=1-d2;h=Math.max(h,H*k*Math.sqrt(k)*(1.15-.15*k))}}
+ return h}
 const lakeE=x=>-7+3*Math.sin(x*.05)+1.5*Math.sin(x*.13);
 const cliffE=x=>-9+2.5*Math.sin(x*.06)+1.2*Math.sin(x*.17+2);
 const STACKS=[[-16,-32,3.2,11],[19,-41,4.2,14],[3,-58,3,9],[-34,-55,5,12]];
@@ -4336,7 +4600,9 @@ function areaH(h,a){
   case 'bluff':return cyH;
   case 'school':return(x,z)=>.35+nz(x,z)*.2+nzf(x,z)*.03+hills(x,z,8)*.6;
   case 'creek':return(x,z)=>{const base=Math.max(.5,f(x,z)+.45),d=Math.abs(z-creekZ(x)),t=sstep(3.8,1.2,d);return base-(base+.75)*t};
-  case 'bog':return(x,z)=>{let y=.7+nz(x,z)*.25+nzf(x,z)*.05+hills(x,z,16)*.5;for(const [px,pz,r] of bogPools){const d=Math.hypot(x-px,z-pz);if(d<r+2.5)y=Math.min(y,.7-(1.6)*sstep(r+2.5,r-1,d))}return y};
+  case 'bog':return(x,z)=>{let y=.6+nz(x,z)*.1+nzf(x,z)*.03+hills(x,z,16)*.35;const dd=bogDeckD(x,z);if(dd<1.3)y=Math.min(y,.62+(dd-.9)*.2);   // a flat peatland, kept just under the boardwalk
+   {const pd=bogPoolD(x,z);if(pd<2.5)y=Math.min(y,.6-(1.5)*sstep(2.5,-1,pd))}
+   const k=bogHumK(x,z);return k>0?y+bogHum(x,z)*k:y};
   case 'lake':return(x,z)=>{const e=lakeE(x),base=1+nz(x,z)*.8+nzf(x,z)*.07+hills(x,z,18);let y=z>e?Math.max(.4,base):Math.max(.4,base)-(Math.max(.4,base)+3.2)*sstep(0,10,e-z);
    for(const [ix,iz,r,hh,pl] of [[-34,-72,9,3,.3],[28,-98,18,3,.55],[60,-60,7,2.5,.3]]){const d=Math.hypot(x-ix,z-iz);if(d<r){let n=nz(x,z)*.4;if(pl>.5)n*=sstep(5.5,9.5,Math.hypot(x-CAMP[0],z-CAMP[1]));y=Math.max(y,hh*sstep(r,r*pl,d)+n)}}return y};
   case 'lek':return(x,z)=>f(x,z)+1.6*Math.exp(-((x)**2+(z+22)**2)/520);
@@ -4376,10 +4642,17 @@ const AREA_INIT={
  cypress(){Z.keep.push({x:BG.x,z:BG.z,cs:1,sn:0,hw:BG.rx+.3,hd:BG.rz+.3},{x:-5.8,z:11.75,cs:-.653,sn:-.758,hw:4.4,hd:.9});Z.decks.push({a:[0,2],b:[0,-12],w:1.7,y:.6,rail:1},{a:[0,-12],b:[-9,-24],w:1.7,y:.6,rail:1},{a:[-9,-24],b:[4,-32],w:1.7,y:.6,rail:1},{a:[4,-32],b:[4,-34.5],w:1.7,y:.6,rail:1},{a:[4,-34.5],b:[4,-40.5],w:3.8,y:.6,rail:1,end:1})},
  creek(){const z0=creekZ(6);Z.decks.push({a:[6,z0+4.4],b:[6,z0-4.4],w:1.6,y:.95,rail:1})},
  lake(){Z.far=128;Z.keep.push({x:CAMP[0],z:CAMP[1],cs:1,sn:0,hw:3.6,hd:3.6});const z0=lakeE(6);Z.decks.push({a:[6,z0+2.5],b:[6,z0-7],w:1.5,y:.75,rail:0},{a:[6,z0-7],b:[6,z0-9.5],w:3,y:.75,rail:0})},
- bog(){Z.decks.push({a:[0,2],b:[2,-12],w:1.4,y:.82,rail:0},{a:[2,-12],b:[-2,-30],w:1.4,y:.82,rail:0},{a:[-2,-30],b:[-2,-34],w:3,y:.82,rail:0})}
+ bog(){for(const [a,b] of bogPairs(BOG_MAIN))Z.decks.push({a,b,w:1.4,y:.82,rail:0,custom:1});Z.decks.push({a:[-2,-30],b:[-2,-34],w:3,y:.82,rail:0});
+  for(const [a,b] of bogPairs(BOG_LOOP))Z.decks.push({a,b,w:1.4,y:.82,rail:0,custom:1})}   // (the curving walks are built plank by plank along the curve: see bogWalk)
 };
 // ground colours for the hidden places
 const AREA_COL={
+ bog(tc,x,z,y,n1,n2){const s=st.season;if(s==='w')return;const k=bogHumK(x,z),hm=k>0?bogHum(x,z)*k:0,top=Math.min(1,hm/.28),pat=.5+.5*Math.sin(x*.37+z*.21+n1*3)*Math.cos(z*.29-x*.13);
+  const lo=new THREE.Color(s==='f'?'#8a7e40':s==='s'?'#707a44':'#6e7e40'),hi=new THREE.Color(pat>.42?(s==='f'?'#8a2a26':'#963a30'):(s==='f'?'#b06a2a':'#a8963c'));   // red Sphagnum and golden Sphagnum on the hummock tops
+  tc.copy(lo).lerp(hi,Math.min(1,top*1.15)*(.55+.45*pat)).offsetHSL(n2*.015,0,n2*.04+(top-.5)*.03);
+  let wet=1-sstep(0,2.8,bogPoolD(x,z));if(y<.62&&wet<.05)wet=Math.max(wet,(.62-y)*1.2);
+  if(wet>0)tc.lerp(new THREE.Color(s==='f'?'#6a5a2c':'#4e5e26'),Math.min(.75,wet));
+  {const th=bogThk(x,z);if(th>-.2)tc.lerp(new THREE.Color(s==='f'?'#6e5a34':s==='s'?'#5a5e34':'#4a5a2e'),.8*sstep(-.2,.15,th)).offsetHSL(0,0,n2*.03)}},
  bluff(tc,x,z,y,n1,n2){if(!cyIn(x,z))return;const u=cyU(x,z),lg=cyLedge(x,z),onSt=x>=ST.x0-5&&x<=ST.x1&&z>cynZ(x);
   if(lg<-.05){tc.lerp(new THREE.Color('#8a7052'),.65);return}   // the worn sandstone of the stair ledge
   const wl=onSt?(u>-.15&&u<CY.WW+.15)||(u>CY.WW+cyLW(x)-.15&&u<2*CY.WW+cyLW(x)+.15):u<CY.WW+.15&&u>-.15;
@@ -4745,7 +5018,7 @@ function frame(ts){
  if(Math.abs(camera.fov-fovNow)>.01){camera.fov=fovNow;camera.updateProjectionMatrix()}
  const wd=Z&&Z.stream?Z.stream(player.x,player.z):null,gy=wd!==null?wd:Math.max(groundY(player.x,player.z),Z&&Z.water?-.2:-99);
  if(!isFinite(eyeH))eyeH=1.65;if(!isFinite(player.x)||!isFinite(player.z)){player.x=0;player.z=5;boating=null}
- eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();actUI();campTick(dt);playTick(dt);kiteTick(dt);ballTick(dt);nbTick(dt);broodTick(dt);clueTick(dt);camera.position.set(player.x,gy+eyeH+(walk||keys.f||keys.b?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);
+ eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();actUI();campTick(dt);playTick(dt);kiteTick(dt);ballTick(dt);nbTick(dt);broodTick(dt);clueTick(dt);const MBo=mossBounce(dt,Math.hypot(player.x-prevPX,player.z-prevPZ));camera.position.set(player.x,gy+eyeH+MBo.y+(!MBo.on&&(walk||keys.f||keys.b)?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);
  const angV=Math.abs(player.yaw-prevYaw)/Math.max(dt,1e-3)*(fovNow/62),linV=Math.hypot(player.x-prevPX,player.z-prevPZ)/Math.max(dt,1e-3);prevYaw=player.yaw;prevPX=player.x;prevPZ=player.z;
  const moving=angV>(stealth()?2.2:1.2)||linV>.5&&!stealth();walkingNow=linV>.4;
  pat=moving?Math.max(0,pat-dt*.8):Math.min(1,pat+dt/35*patK());
@@ -6399,7 +6672,7 @@ function meltTick(dt){const M=Z&&Z.shMelt,F=Z&&Z.chimney2;if(!M||!M.L.length||!F
   l.x.putImageData(l.out,0,0);l.tex.needsUpdate=true}
  if(M.m>=1)toast('The fire has melted the snow off the shelter.',true)}
 let signNear=false;
-function cyTick(dt){meltTick(dt);{const g=Z&&Z.sign,n=!!g&&!boating&&Math.hypot(player.x-g.x,player.z-g.z)<3.2;if(n!==signNear){signNear=n;$('signBtn').hidden=!n}}const CH=Z&&Z.chimney2;if(CH){const on=CH.fire.lit;for(const p of CH.sm){if(!on&&!p.m.visible)continue;p.t+=dt;if(p.t>4){p.t=0;p.m.visible=on}const k=p.t/4;
+function cyTick(dt){meltTick(dt);{let g=null,bd=1e9;if(Z&&Z.signs&&!boating)for(const q of Z.signs){const d=Math.hypot(player.x-q.x,player.z-q.z);if(d<(q.r||3.2)&&d<bd){bd=d;g=q}}if(Z)Z.signCur=g;const n=!!g;if(n!==signNear){signNear=n;$('signBtn').hidden=!n}}const CH=Z&&Z.chimney2;if(CH){const on=CH.fire.lit;for(const p of CH.sm){if(!on&&!p.m.visible)continue;p.t+=dt;if(p.t>4){p.t=0;p.m.visible=on}const k=p.t/4;
   p.m.position.set(CH.top.x+Math.sin(p.t*1.3+k*5)*.25+k*1.2,CH.top.y+k*5,CH.top.z+k*.8);p.m.scale.setScalar(.25+k*1.1);p.m.material.opacity=on||p.t>0?.32*(1-k)*Math.min(1,k*6):0}}
  const F=Z&&Z.cyFall;if(!F)return;if(!F.msg&&Math.hypot(player.x-F.fx,player.z-F.fz)<1.3){F.msg=1;toast(F.frozen?'You stand beside the frozen falls: a column of blue-white ice reaching all the way up to the lip of the overhang.':'You step right under the falls! Cold spring water patters on your head and shoulders, falling from the lip of the overhang high above.',true)}if(!F.frozen)F.ft.offset.y=(F.ft.offset.y+dt*1.4)%1;for(const p of F.pools)p.m.rotation.y+=dt*.4*p.k;
  const t=performance.now()/1000;F.mist.material.opacity=.1+.04*Math.sin(t*1.3);if(F.st)F.st.offset.y=(F.st.offset.y-dt*.25)%1;if(F.pt)F.pt.offset.x=(F.pt.offset.x+dt*.01)%1;if(F.ct&&!F.frozen)F.ct.offset.y=(F.ct.offset.y+dt*.3)%1}
@@ -6496,7 +6769,7 @@ for(const [id,d] of [['wf',1],['wb',-1]]){const el=$(id);
 const setCrouch=v=>{if(v&&sitting){sitting=null;sitUI(true)}crouch=v;$('crouch').setAttribute('aria-pressed',crouch);whereUI()};
 $('crouch').onclick=()=>setCrouch(!crouch);
 $('goBtn').onclick=()=>{const e=nearExit();if(e)goTo(st.hab,e.to)};
-$('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openNb').onclick=()=>showPanel('pNb');$('nbBtn').onclick=nbPickUp;$('signBtn').onclick=()=>{if(Z&&Z.sign){$('signImg').src=Z.sign.img;$('signImg').alt=Z.sign.txt;$('signTxt').textContent=Z.sign.txt;showPanel('pSign')}};$('openTasks').onclick=()=>showPanel('pTasks');document.querySelector('.tr .cc').onclick=()=>showPanel('pGear');
+$('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openNb').onclick=()=>showPanel('pNb');$('nbBtn').onclick=nbPickUp;$('signBtn').onclick=()=>{const g=Z&&Z.signCur;if(g){$('signImg').src=g.img;$('signImg').alt=g.txt;$('signTxt').textContent=g.txt;$('signBody').innerHTML=g.html||'';showPanel('pSign')}};$('openTasks').onclick=()=>showPanel('pTasks');document.querySelector('.tr .cc').onclick=()=>showPanel('pGear');
 $('shopList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buy(b.dataset.buy);else if(b.dataset.put)putOut(b.dataset.put)};$('openCase').onclick=()=>showPanel('pCase');document.querySelector('.tr .fc').onclick=()=>showPanel('pCase');$('cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cf=b.dataset.k;renderCase();save()};$('openGuide').onclick=()=>showPanel('pGuide');$('openHab').onclick=()=>showPanel('pHab');$('openSet').onclick=()=>showPanel('pSet');$('uiDn').onclick=()=>{const i=UISTEPS.indexOf(uiScale);if(i>0){uiScale=UISTEPS[i-1];try{localStorage.setItem(KEY+'.ui',uiScale)}catch(e){}applyUi()}};$('uiUp').onclick=()=>{const i=UISTEPS.indexOf(uiScale);if(i<UISTEPS.length-1){uiScale=UISTEPS[i+1];try{localStorage.setItem(KEY+'.ui',uiScale)}catch(e){}applyUi()}};
 // back up / restore: the whole save as a text code the player can keep anywhere
 $('setBak').onclick=()=>{save();let code='';try{code='WS1:'+btoa(unescape(encodeURIComponent(JSON.stringify(snap()))))}catch(e){}const box=$('saveBox'),ta=$('saveCode');box.hidden=false;$('saveDo').hidden=true;ta.value=code;ta.readOnly=true;
