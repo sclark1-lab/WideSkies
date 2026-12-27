@@ -250,7 +250,7 @@ dt{color:var(--mute)}dd{margin:0}
       </div>
       <button class="bino" id="bino" aria-pressed="false">Binoculars</button>
       <div class="zdial" id="zdial" hidden><button id="zin" aria-label="Zoom in">+</button><div class="ztrack"><input type="range" id="zr" min="0" max="100" step="1" value="100" aria-label="Binocular zoom"></div><button id="zout" aria-label="Zoom out">−</button><b id="zmag">4×</b></div>
-      <button class="bino crouch" id="crouch" aria-pressed="false">Crouch</button>
+      <button class="bino crouch" id="crouch" aria-label="Movement: walking. Tap to run.">Walk</button>
       <button class="bino sit" id="sit" aria-pressed="false" hidden>Sit</button>
       <button class="gobtn" id="goBtn" hidden>Follow the path</button>
       <button class="gobtn" id="boatBtn" hidden>Board the swan boat</button>
@@ -293,7 +293,6 @@ dt{color:var(--mute)}dd{margin:0}
   <p class="mnote" id="mbonus"></p>
   <div class="tiers" id="mbadges"></div>
   <div class="grid" id="mgrid"></div>
-  <button class="reset" id="reset">Reset field guide</button>
 </section>
 </div>
 </div>
@@ -405,7 +404,7 @@ dt{color:var(--mute)}dd{margin:0}
 <li><b>Look around:</b> drag across the scene.</li>
 <li><b>Walk:</b> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys. On a phone or tablet, use the ▲ ▼ buttons.</li>
 <li><b>Identify:</b> press and hold on a bird or mammal until the ring fills. You need a clear view of it, and with the naked eye you can make out a small songbird within about 25 feet. Bigger animals can be made out from farther away: a gull from about 70 feet, a turkey or heron from over 100. Farther off, raise your binoculars: the more you zoom in, the farther you can identify.</li>
-<li><b>Binoculars</b> (<kbd>B</kbd>) zoom in. While they're up, use the zoom dial on the left (or the mouse wheel, or <kbd>+</kbd> and <kbd>−</kbd>) to zoom anywhere from a wide 2× view up to the full power of your binoculars. <b>Crouch</b> (<kbd>C</kbd>) lets you sneak up slowly, because walking right up to animals scares them off.</li>
+<li><b>Binoculars</b> (<kbd>B</kbd>) zoom in. While they're up, use the zoom dial on the left (or the mouse wheel, or <kbd>+</kbd> and <kbd>−</kbd>) to zoom anywhere from a wide 2× view up to the full power of your binoculars. The <b>Walk</b> button switches how you move: <b>Walk</b>, <b>Run</b> (twice as fast, <kbd>R</kbd>, but animals spook from farther away) and <b>Crouch</b> (<kbd>C</kbd>) to sneak up slowly, because walking right up to animals scares them off.</li>
 <li><b>Listen:</b> every bird has its own song, and you will often hear one before you see it. Sounds come from the bird's direction, so headphones help. Each habitat also has its own sounds, like wind, waves, crickets and frogs, which change with the season and time of day. In the field guide, tap Hear its call to learn each song. Tap the speaker button (or press <kbd>M</kbd>) to turn sound off.</li>
 <li><b>Weather</b> changes every 2 to 4 hours of real time. Rain and storms send most songbirds and hawks into cover, but ducks, herons and gulls carry on. Windy days bring out soaring hawks, snow keeps winter finches feeding, and fog hides distant birds, so listen for them. The clock panel shows what is coming next.</li>
 <li><b>Challenges:</b> new daily and weekly challenges earn coins (tap Challenges or press <kbd>T</kbd>). Each individual bird only counts once. Spend coins in <b>Gear &amp; shop</b> on feeder food, which draws birds to you for 10 minutes, and on handy tools.</li>
@@ -817,7 +816,7 @@ function cycle(d){const lh=d.getTime()/36e5-d.getTimezoneOffset()/60,dn=Math.flo
 const fmtH=h=>{const t=Math.max(1,Math.round(h*60)),H=Math.floor(t/60),m=t%60;return H?`${H} h ${m} min`:`${m} min`};
 const fmtT=h=>{h=((h%24)+24)%24;const H=Math.floor(h),m=Math.round((h-H)*60)%60,ap=H<12?'AM':'PM';return`${H%12||12}:${String(m).padStart(2,'0')} ${ap}`};
 {const d=new Date(),c=cycle(d);st.season=c.s;st.month=c.m;st.tod=realTod(d)}
-let crouch=false,walkingNow=false,eyeH=1.65;
+let crouch=false,running=false,walkingNow=false,eyeH=1.65;
 const stage=$('stage'),glc=$('gl'),ovc=$('ov'),oc=ovc.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
 const V3=THREE.Vector3,UP=new V3(0,1,0);
@@ -2801,7 +2800,10 @@ void main(){vec2 fp=vec2(vS*.9,vO*1.3);float foam=.85*sm(.4,.66,bub(fp+vec2(uTim
    const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),hsh=d=>{let h=(d*2654435761)>>>0;h^=h>>>13;h=Math.imul(h,1274126177)>>>0;return(h^(h>>>16))>>>0};
    let k=hsh(day)%spots.length;if(k===hsh(day-1)%spots.length)k=(k+1+hsh(day+7)%(spots.length-1))%spots.length;
    const sp=spots[k],g=new THREE.Group(),M=c=>own(new THREE.MeshLambertMaterial({color:c})),add=(geo,m,x,y,z,sx,sy,sz)=>{const o=new THREE.Mesh(own(geo),m);o.position.set(x,y,z);if(sx)o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o};
-   const boot=M('#4a3220'),shirt=M('#2f5aa0'),skin=M('#f0c8a0'),beard=M('#f4f2ee'),hat=M('#b8302a');
+   // a different outfit each season: spring green with a flower in the hat and yellow rain boots; summer sky blue with sunglasses;
+   // fall a plaid flannel and scarf with a little pumpkin; winter a striped scarf and mittens (and snow on the hat)
+   const se=st.season,OF={s:{sh:'#4a9a48',bt:'#f2c020',ht:'#c83a3a'},u:{sh:'#5aa8d8',bt:'#6a4a30',ht:'#d8402a'},f:{sh:'#b8502a',bt:'#4a3220',ht:'#7a2a2a'},w:{sh:'#2f5aa0',bt:'#3a2a1e',ht:'#b8302a'}}[se]||{sh:'#2f5aa0',bt:'#4a3220',ht:'#b8302a'};
+   const boot=M(OF.bt),shirt=M(OF.sh),skin=M('#f0c8a0'),beard=M('#f4f2ee'),hat=M(OF.ht);
    for(const e of[-1,1])add(new THREE.SphereGeometry(1,10,8),boot,e*.05,.03,.025,.05,.035,.075);
    add(new THREE.CylinderGeometry(.07,.1,.18,14),shirt,0,.14,0);add(new THREE.CylinderGeometry(.088,.092,.03,14),M('#3a2a1a'),0,.12,0);add(new THREE.BoxGeometry(.035,.03,.012),M('#d8b040'),0,.12,.09);
    for(const e of[-1,1]){const a=add(new THREE.CylinderGeometry(.025,.03,.12,8),shirt,e*.085,.17,.03);a.rotation.set(-.6,0,e*.35);add(new THREE.SphereGeometry(.025,8,6),skin,e*.1,.12,.07)}
@@ -2812,7 +2814,16 @@ void main(){vec2 fp=vec2(vS*.9,vO*1.3);float foam=.85*sm(.4,.66,bub(fp+vec2(uTim
    // a soft, rounded beard made of overlapping puffs, with a little mustache
    for(const [x,y,z,sx,sy,sz] of[[0,.205,.045,.07,.095,.045],[-.042,.24,.042,.04,.05,.035],[.042,.24,.042,.04,.05,.035],[0,.135,.04,.045,.05,.035],[-.025,.165,.05,.035,.045,.03],[.025,.165,.05,.035,.045,.03],[-.022,.27,.063,.026,.013,.016],[.022,.27,.063,.026,.013,.016]])add(SG,beard,x,y,z,sx,sy,sz);
    const ht=add(new THREE.ConeGeometry(.072,.27,16),hat,0,.462,-.018);ht.rotation.x=-.24;const br=add(new THREE.TorusGeometry(.064,.013,6,16),hat,0,.336,.012);br.rotation.x=Math.PI/2-.24;
-   if(w)add(new THREE.ConeGeometry(.05,.1,12),beard,0,.565,-.06).rotation.x=-.24;
+   if(se==='s'){for(let k=0;k<6;k++){const a=k/6*6.283;add(SG,M('#fafafa'),.055+Math.cos(a)*.016,.352+Math.sin(a)*.016,.035,.012,.012,.005)}add(SG,M('#f2c020'),.055,.352,.04,.01,.01,.006)}   // a daisy tucked in the hat brim
+   if(se==='u'){for(const e of[-1,1])add(SG,M('#151515'),e*.026,.312,.062,.021,.016,.006);add(new THREE.BoxGeometry(.012,.005,.004),M('#151515'),0,.316,.064)}   // sunglasses
+   if(se==='f'){const pl=M('#2a2018');for(const y of[.1,.155,.2])add(new THREE.CylinderGeometry(.087-(y-.1)*.08,.09,.008,14),pl,0,y,0);for(let k=0;k<6;k++){const a=k/6*6.283;add(new THREE.BoxGeometry(.008,.17,.004),pl,Math.sin(a)*.082,.15,Math.cos(a)*.082).rotation.y=a}   // plaid lines on the flannel
+    const sc=M('#d8a030');add(new THREE.TorusGeometry(.062,.018,6,16),sc,0,.235,0).rotation.x=Math.PI/2;add(new THREE.BoxGeometry(.03,.08,.012),sc,.035,.19,.07);   // a mustard scarf
+    const pk=M('#e8781a');add(SG,pk,0,.11,.115,.05,.04,.045);add(new THREE.CylinderGeometry(.006,.008,.025,6),M('#4a6a2a'),0,.155,.115)}   // holding a little pumpkin
+   if(se==='w'){const r=M('#d83030'),wh=M('#f4f2ee');for(let k=0;k<3;k++)add(new THREE.TorusGeometry(.062,.016,6,16),k%2?wh:r,0,.225+k*.012,0).rotation.x=Math.PI/2;add(new THREE.BoxGeometry(.03,.09,.014),r,-.04,.18,.07);add(new THREE.BoxGeometry(.03,.02,.015),wh,-.04,.15,.071);   // a striped scarf
+    for(const e of[-1,1])add(SG,M('#2a7a3a'),e*.1,.12,.07,.032,.03,.03)}   // green mittens
+   if(w){const dy=Math.cos(.24),dz=-Math.sin(.24),hs=.12,tipY=.462+dy*.135,tipZ=-.018+dz*.135,cy=tipY-dy*(hs/2-.006),cz=tipZ-dz*(hs/2-.006);   // snow sitting right on the tip of the hat, following its slant
+    add(new THREE.ConeGeometry(.072*hs/.27*1.15,hs,14),beard,0,cy,cz).rotation.x=-.24;
+    const sb=add(new THREE.TorusGeometry(.064,.009,6,16),beard,0,.346,.012);sb.rotation.x=Math.PI/2-.24}   // and a little along the brim
    g.scale.setScalar(1.15);g.position.set(sp[0],sp[1],sp[2]);g.rotation.y=(hsh(day+3)%628)/100;world.add(g);
   }
   // ---- a forgotten kite caught high in a tree behind house 2, on the side away from the street; its tail flutters in the wind ----
@@ -5385,7 +5396,7 @@ function whereUI(){clockUI()}
 function clockUI(){const d=new Date(),c=cycle(d),[r,s2]=sunTimes(d),h=d.getHours()+d.getMinutes()/60;
  const up=[1,2,3].map(n=>{const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),mm=(c.m+n)%12;
   return`<li><span>${MONTHS[mm]} <i style="opacity:.7;font-style:normal">${SEAS[MSEA[mm]].toLowerCase()}</i></span><span>${n===1?'midnight tonight':t.toLocaleDateString(undefined,{weekday:'short'})+' 12 AM'}</span></li>`}).join('');
- $('where').innerHTML=`<b class="hn">${habName()}${sitting?'<span class="cr">Sitting</span>':crouch?'<span class="cr">Crouching</span>':''}<svg class="chev" viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></b>
+ $('where').innerHTML=`<b class="hn">${habName()}${sitting?'<span class="cr">Sitting</span>':crouch?'<span class="cr">Crouching</span>':running?'<span class="cr">Running</span>':''}<svg class="chev" viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></b>
 <div class="tm"><b>${fmtT(h)}</b><span>${TODS[st.tod]}</span></div>
 <div class="sun"><span>Sunrise ${fmtT(r)}</span><span>Sunset ${fmtT(s2)}</span></div>
 <div class="wxl">${wxIcon(wx.ty)}<b>${WXT[wx.ty].n}</b><span>${wx.next!==wx.ty?`${WXT[wx.next].n.toLowerCase()} at ${fmtT(wx.end.getHours()+wx.end.getMinutes()/60)}`:`until ${fmtT(wx.end.getHours()+wx.end.getMinutes()/60)}`}</span></div>
@@ -6277,7 +6288,7 @@ function updateBird(b,dt,moving){
   if(singTick(b,dt,b.pos)&&!b.act&&!b.M.owl&&(b.z==='perch'||b.z==='ground'||b.z==='shore')&&SINGERS.has(sp.look))actStart(b,'sing');
   const dist=b.pos.distanceTo(camera.position);
   const hd=Math.hypot(b.pos.x-player.x,b.pos.z-player.z);
-  if(!b.tame&&b.z!=='soar'&&b.z!=='swim'&&!stealth()&&walkingNow&&hd<(gear.boots?5.5:7)*scareK()&&ptr.b!==b){leave(b);if(!closeWarned){closeWarned=true;toast('Too close! Tap Crouch to sneak up on animals.')}}
+  if(!b.tame&&b.z!=='soar'&&b.z!=='swim'&&!stealth()&&walkingNow&&hd<(gear.boots?5.5:7)*scareK()*(running?1.6:1)&&ptr.b!==b){leave(b);if(!closeWarned){closeWarned=true;toast(running?'Too close! Running scares animals off from farther away. Switch to Walk or Crouch.':'Too close! Switch to Crouch to sneak up on animals.')}}
   else if(!b.tame&&moving&&sp.r>=3&&!(b.act&&b.act.k==='dive')&&dist<28*scareK()&&Math.random()<dt*1.1*flushK()&&ptr.b!==b){leave(b);toast(st.found[sp.id]?`The ${sp.n} flushed. Move slowly near shy birds.`:'A shy bird flushed. Move slowly to keep rare birds around.')}
   else if(b.life<=0&&!(b.act&&b.act.k==='dive'))leave(b);
   else if(b.act)actTick(b,dt);
@@ -6363,13 +6374,13 @@ function frame(ts){
   const mv=zipRide?0:(keys.f-keys.b)+walk;
   if(mv&&sitting)setSit(false);
   if(mv&&boating)boatMove(mv,dt);
-  else if(mv){const sp=(crouch?(gear.boots?1.5:1.05):3.2)*mv*dt,nx=player.x-Math.sin(player.yaw)*sp,nz2=player.z-Math.cos(player.yaw)*sp;if(Math.hypot(nx,nz2)<(Z.far||70)&&(groundY(nx,nz2)>-.3||Z.stream&&Z.stream(nx,nz2)!==null)&&playerWalk(nx,nz2)){player.x=nx;player.z=nz2}}
+  else if(mv){const sp=(crouch?(gear.boots?1.5:1.05):running?6.4:3.2)*mv*dt,nx=player.x-Math.sin(player.yaw)*sp,nz2=player.z-Math.cos(player.yaw)*sp;if(Math.hypot(nx,nz2)<(Z.far||70)&&(groundY(nx,nz2)>-.3||Z.stream&&Z.stream(nx,nz2)!==null)&&playerWalk(nx,nz2)){player.x=nx;player.z=nz2}}
  }
  fovNow+=((zoom?zoomFov():62)-fovNow)*Math.min(1,dt*6);
  if(Math.abs(camera.fov-fovNow)>.01){camera.fov=fovNow;camera.updateProjectionMatrix()}
  const wd=Z&&Z.stream?Z.stream(player.x,player.z):null,gy=wd!==null?wd:Math.max(groundY(player.x,player.z),Z&&Z.water?-.2:-99);
  if(!isFinite(eyeH))eyeH=1.65;if(!isFinite(player.x)||!isFinite(player.z)){player.x=0;player.z=5;boating=null}
- eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();actUI();campTick(dt);playTick(dt);kiteTick(dt);ballTick(dt);nbTick(dt);broodTick(dt);clueTick(dt);const MBo=mossBounce(dt,Math.hypot(player.x-prevPX,player.z-prevPZ));camera.position.set(player.x,gy+eyeH+MBo.y+(!MBo.on&&(walk||keys.f||keys.b)?Math.sin(T*(crouch?5:9))*(crouch?.012:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);if(zipRide&&zipRide.y!=null)camera.position.y=zipRide.y;
+ eyeH+=((boating?Z.boat.eye-gy:sitting?sitting.eye-gy:crouch?.95:1.65)-eyeH)*Math.min(1,dt*8);sitUI();goUI();boatUI();campUI();actUI();campTick(dt);playTick(dt);kiteTick(dt);ballTick(dt);nbTick(dt);broodTick(dt);clueTick(dt);const MBo=mossBounce(dt,Math.hypot(player.x-prevPX,player.z-prevPZ));camera.position.set(player.x,gy+eyeH+MBo.y+(!MBo.on&&(walk||keys.f||keys.b)?Math.sin(T*(crouch?5:running?13:9))*(crouch?.012:running?.05:.03):0),player.z);camera.rotation.set(player.pitch,player.yaw,0);if(zipRide&&zipRide.y!=null)camera.position.y=zipRide.y;
  const angV=Math.abs(player.yaw-prevYaw)/Math.max(dt,1e-3)*(fovNow/62),linV=Math.hypot(player.x-prevPX,player.z-prevPZ)/Math.max(dt,1e-3);prevYaw=player.yaw;prevPX=player.x;prevPZ=player.z;
  const moving=angV>(stealth()?2.2:1.2)||linV>.5&&!stealth();walkingNow=linV>.4;
  pat=moving?Math.max(0,pat-dt*.8):Math.min(1,pat+dt/35*patK());
@@ -7450,7 +7461,7 @@ function updHerd(o,dt,walking){
  const M=o.M,H=o.herd,dist=Math.hypot(o.pos.x-player.x,o.pos.z-player.z);o.it+=dt;
  if(o.st==='herd'){
   // rushing the herd, or getting very close, sets off a stampede
-  if(ptr.b!==o&&((walking&&!stealth()&&dist<18*scareK())||dist<(stealth()?4:7)*scareK())){let cx=0,cz=0;for(const h of H){cx+=h.pos.x;cz+=h.pos.z}cx/=H.length;cz/=H.length;
+  if(ptr.b!==o&&((walking&&!stealth()&&dist<18*scareK()*(running?1.4:1))||dist<(stealth()?4:7)*scareK())){let cx=0,cz=0;for(const h of H){cx+=h.pos.x;cz+=h.pos.z}cx/=H.length;cz/=H.length;
    const dx=cx-player.x,dz=cz-player.z,l=Math.hypot(dx,dz)||1;for(const h of H)if(h.st==='herd'){h.st='flee';h.fx=dx/l;h.fz=dz/l;h.sp=8.5+Math.random()*2;if(ptr.b===h){ptr.b=null;ptr.mode=null}}
    if(soundOn&&typeof playEvt==='function')playEvt('thunder',o.pos.clone());toast('The bison herd stampedes away!',true)}
   else{const graze=Math.sin(T*.2+o.ph)>.3;if(!graze)o.pos.x+=o.v*dt;if(o.pos.x>75)o.pos.x=-75;mFace(o,1,0);
@@ -7475,7 +7486,7 @@ function updMammal(o,dt,walking){
  if(o.st!=='flee'&&SONG.VOC[m.id])singTick(o,dt,o.pos);
  const dist=Math.hypot(o.pos.x-player.x,o.pos.z-player.z);
  if(ptr.b!==o)o.life-=dt;
- if(!o.mom&&o.st!=='flee'&&m.beh!=='sea'&&ptr.b!==o){if((walking&&!stealth()&&dist<(m.len>1.2?16:10)*scareK())||dist<(stealth()?2.5:4)*scareK())mFlee(o);else if(o.life<=0)mFlee(o)}
+ if(!o.mom&&o.st!=='flee'&&m.beh!=='sea'&&ptr.b!==o){if((walking&&!stealth()&&dist<(m.len>1.2?16:10)*scareK()*(running?1.5:1))||dist<(stealth()?2.5:4)*scareK())mFlee(o);else if(o.life<=0)mFlee(o)}
  if(m.beh==='sea'){
   o.sa+=dt*(m.kind==='whale'?.35:.9);const sp=m.kind==='whale'?2.2:3.5;o.pos.x+=o.dir.x*sp*dt;o.pos.z+=o.dir.z*sp*dt;
   if(hAt(o.pos.x,o.pos.z)>-1.5||Math.random()<dt*.05){const a=Math.atan2(o.dir.z,o.dir.x)+2+Math.random()*2;o.dir.set(Math.cos(a),0,Math.sin(a))}
@@ -7823,10 +7834,11 @@ function broodTick(dt){
   c.ride=false;
   // swimmers trail behind in a little line; ground chicks wander loosely around her
   c.ot-=dt;if(c.ot<=0){c.ot=1.5+Math.random()*2.5;c.off.set((Math.random()-.5)*1.6,0,(Math.random()-.5)*1.6)}
-  let tx,tz;if(sw){const back=R*2.2*(c.i+1.2),wig=Math.sin(T*1.3+c.ph)*R*.8;tx=m.pos.x-dir.x*back-dir.z*wig;tz=m.pos.z-dir.z*back+dir.x*wig}else{tx=m.pos.x+c.off.x*R*3;tz=m.pos.z+c.off.z*R*3}
+  let tx,tz;if(sw){const back=R*2.2*(c.i+1.2),wig=Math.sin(T*.6+c.ph)*R*.6;tx=m.pos.x-dir.x*back-dir.z*wig;tz=m.pos.z-dir.z*back+dir.x*wig}else{tx=m.pos.x+c.off.x*R*3;tz=m.pos.z+c.off.z*R*3}
   if(diving){tx=c.pos.x;tz=c.pos.z}
   const dx=tx-c.pos.x,dz=tz-c.pos.z,l=Math.hypot(dx,dz),mv=l>.05?Math.min(l,(sw?1.1:m.z==='shore'?3:1.4)*dt*(l>2?2:1)):0;
-  if(mv){const nx=c.pos.x+dx/l*mv,nz=c.pos.z+dz/l*mv,y=hAt(nx,nz);if(sw?Z.swim&&Z.swim(y):!(Z.swim&&Z.swim(y))){c.pos.x=nx;c.pos.z=nz}M.root.quaternion.setFromAxisAngle(UP,Math.atan2(-dz,dx))}
+  if(mv){const nx=c.pos.x+dx/l*mv,nz=c.pos.z+dz/l*mv,y=hAt(nx,nz);if(sw?Z.swim&&Z.swim(y):!(Z.swim&&Z.swim(y))){c.pos.x=nx;c.pos.z=nz}}
+  {if(c.yaw==null)c.yaw=Math.atan2(-dz,dx);if(l>.15){let d=Math.atan2(-dz,dx)-c.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));c.yaw+=d*Math.min(1,dt*3)}M.root.quaternion.setFromAxisAngle(UP,c.yaw)}   // turn smoothly, and only toward a target that's really ahead
   c.pos.y=sw?Math.sin(T*1.6+c.ph)*.015:hAt(c.pos.x,c.pos.z);M.pose.rotation.x=mv?Math.sin(T*14+c.ph)*.12:0;
   M.root.position.copy(c.pos);return true})}
 // white fawn spots, each found by aiming at the body from outside and laid flat right on the surface it hits
@@ -8175,7 +8187,7 @@ const GEAR=[
  {id:'boots',e:'You sneak about 40% faster while crouching, and birds let you walk about 1.5 meters closer before flying off.',n:'Quiet boots',need:5,d:'Sneak faster while crouching, and birds let you walk a little closer.',ic:'<path d="M7 3h6v9l6 3c1.5.8 2 2 2 3.5V20H4V3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 16h17" stroke="currentColor" stroke-width="2"/>'},
  {id:'bino8',e:'Zooms in a third closer than your starter binoculars, and you identify animals 20% faster while looking through them.',n:'Super Binoculars',need:12,d:'Zoom in further, and identify animals faster through your binoculars.',ic:'<circle cx="7" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11l2-7h3l1 7M19 11l-2-7h-3l-1 7M11 13h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
  {id:'camo',e:'Birds and mammals let you get 30% closer before they flee, and shy rare birds flush half as often when you move.',n:'Camouflage jacket',need:20,d:'Birds and mammals let you get closer before they leave, and shy birds flush less often.',ic:'<path d="M8 3l4 2 4-2 5 4-2 4-2-1v11H7V10l-2 1-2-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="12" r="1.4" fill="currentColor"/><circle cx="14" cy="16" r="1.4" fill="currentColor"/>'},
- {id:'stool',e:'Tap Sit (or press E) anywhere to sit down, and sitting builds patience twice as fast as standing.',n:'Folding stool',need:30,d:'Sit down anywhere, not just on benches. Sitting builds patience twice as fast.',ic:'<path d="M4 8h16M6 8l12 13M18 8L6 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
+ {id:'stool',e:'Tap the Walk/Run/Crouch button until it says Sit (or press E) to sit down anywhere on your stool, and sitting builds patience twice as fast as standing.',n:'Folding stool',need:30,d:'Sit down anywhere, not just on benches. Sitting builds patience twice as fast.',ic:'<path d="M4 8h16M6 8l12 13M18 8L6 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
  {id:'bino10',e:'Zooms in almost twice as close as your starter binoculars, and you identify animals about 50% faster while looking through them.',n:'Ultimate Binoculars',need:45,d:'Your strongest binoculars: the closest zoom and the fastest identification.',ic:'<circle cx="7" cy="15" r="5" fill="currentColor" opacity=".25"/><circle cx="17" cy="15" r="5" fill="currentColor" opacity=".25"/><circle cx="7" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 10.5 6 3h4l1.5 8M19.5 10.5 18 3h-4l-1.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
  {id:'ghillie',e:'Animals let you get twice as close before they flee, shy rare birds rarely flush, and patience builds 40% faster.',n:'Ghillie suit',need:60,d:'Leafy camouflage that makes you nearly invisible. Animals let you get very close, and patience builds faster.',ic:'<path d="M12 2c-3 3-7 4-7 10 0 4 3 8 7 10 4-2 7-6 7-10 0-6-4-7-7-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v14M12 11l-4-3M12 15l4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}];
 const gear={};
@@ -8376,7 +8388,7 @@ function thClimb(){const T=Z&&Z.th;if(!T)return;const w2=(lx,lz)=>[T.x+lx*T.cs+l
  if(crouch)setCrouch(false);actKey='';actUI()}
 function nearBench(){if(!Z||!Z.benches)return null;let b=null,bd=2.3;for(const s of Z.benches){if(Z.th&&!!s.up!==!!Z.th.up)continue;const d=Math.hypot(s.x-player.x,s.z-player.z);if(d<bd){bd=d;b=s}}return b}
 let sitKey='';
-function sitUI(force){const nb=!sitting&&nearBench(),show=!!(sitting||nb||gear.stool),k=(show?1:0)+'|'+!!sitting+'|'+!!nb;if(k===sitKey&&!force)return;sitKey=k;
+function sitUI(force){const nb=!sitting&&nearBench(),show=!!((sitting&&sitting.b)||nb),k=(show?1:0)+'|'+!!sitting+'|'+!!nb;if(k===sitKey&&!force)return;sitKey=k;
  const el=$('sit');el.hidden=!show;el.textContent=sitting?(sitting.b&&sitting.b.lbl==='trampoline'?'Get off':sitting.b&&sitting.b.lbl==='loft'?'Climb down':'Stand up'):nb?(nb.act||`Sit on ${nb.lbl==='lawn chair'?'the lawn chair':nb.lbl==='swing'?'the swing':nb.lbl||'bench'}`):'Sit';el.setAttribute('aria-pressed',!!sitting)}
 function setSit(v){
  if(v&&!sitting){const b=nearBench();
@@ -8384,10 +8396,7 @@ function setSit(v){
   else if(gear.stool)sitting={eye:groundY(player.x,player.z)+1.1};else return;
   if(crouch)setCrouch(false);keys.f=keys.b=0;walk=0;toast(sitting.b&&sitting.b.msg||'Sitting quietly. Patience builds twice as fast.')}
  else if(!v){const sb=sitting&&sitting.b;if(sb&&sb.grp&&sb.lbl!=='merry')sb.grp.rotation.x=0;sitting=null;if(Z&&(Z.walk||Z.th)&&!playerWalk(player.x,player.z)){let ok=false;for(let r=.4;r<5&&!ok;r+=.35)for(let k=0;k<16;k++){const a=k/16*6.283,x=player.x+Math.sin(a)*r,z=player.z+Math.cos(a)*r;if(playerWalk(x,z)&&groundY(x,z)>-.3){player.x=x;player.z=z;ok=true;break}}}}
- whereUI();sitUI(true)}
-let resetArm=0;
-$('reset').onclick=()=>{if(!resetArm){resetArm=1;$('reset').textContent='Tap again to erase every sighting';setTimeout(()=>{resetArm=0;$('reset').textContent='Reset field guide'},3500);return}
- resetArm=0;st.found={};st.fset={};st.coins=0;st.inv={};st.tools={};st.ch=null;$('ccount').textContent=0;st.mammals={};st.fday={};$('reset').textContent='Reset field guide';save();renderGuide();toast('Field guide cleared.')};
+ whereUI();sitUI(true);moveBtn()}
 
 // ---------- input ----------
 for(const ev of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(ev,ensureAudio,true);
@@ -8410,8 +8419,16 @@ for(const [id,d] of [['wf',1],['wb',-1]]){const el=$(id);
  el.addEventListener('pointerdown',e=>{e.preventDefault();walk=d;try{el.setPointerCapture(e.pointerId)}catch(err){}});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,()=>{walk=0});
  el.addEventListener('contextmenu',e=>e.preventDefault());}
-const setCrouch=v=>{if(v&&sitting){sitting=null;sitUI(true)}crouch=v;$('crouch').setAttribute('aria-pressed',crouch);whereUI()};
-$('crouch').onclick=()=>setCrouch(!crouch);
+// how you get about: walking, running (twice as fast, but you scare animals from farther off) or crouching (slow and sneaky)
+// once you've earned the folding stool, the same button also lets you sit down anywhere: walk -> run -> crouch -> sit -> walk
+const MOVEN={walk:'Walk',run:'Run',crouch:'Crouch',stool:'Sit'},MOVEW={walk:'walking',run:'running',crouch:'crouching',stool:'sitting on your stool'};
+const nextMove=m=>m==='walk'?'run':m==='run'?'crouch':m==='crouch'?(gear.stool?'stool':'walk'):'walk';
+const moveNow=()=>sitting?'stool':crouch?'crouch':running?'run':'walk';
+function moveBtn(){const m=moveNow(),b=$('crouch'),n=nextMove(m);b.textContent=sitting&&sitting.b?'Walk':MOVEN[m];b.dataset.m=m;b.setAttribute('aria-label',`Movement: ${MOVEW[m]}. Tap to ${n==='stool'?'sit down':n==='walk'&&sitting?'stand up':MOVEN[n].toLowerCase()}.`)}
+function setMove(m){if(m==='stool'){crouch=false;running=false;if(!sitting){if(!gear.stool){moveBtn();return}sitting={eye:groundY(player.x,player.z)+1.1};keys.f=keys.b=0;walk=0;toast('You unfold your stool and sit quietly. Patience builds twice as fast.')}whereUI();sitUI(true);moveBtn();return}
+ if(sitting){setSit(false)}crouch=m==='crouch';running=m==='run';moveBtn();whereUI()}
+const setCrouch=v=>setMove(v?'crouch':running?'run':'walk');
+$('crouch').onclick=()=>setMove(nextMove(moveNow()));
 $('goBtn').onclick=()=>{const e=nearExit();if(e)goTo(st.hab,e.to)};
 $('snd').onclick=()=>setSound(!soundOn);$('sit').onclick=()=>setSit(!sitting);$('openGear').onclick=()=>showPanel('pGear');$('openNb').onclick=()=>showPanel('pNb');$('nbBtn').onclick=nbPickUp;$('signBtn').onclick=()=>{const g=Z&&Z.signCur;if(g){if(!g.img&&g.imgF)g.img=g.imgF();$('signImg').hidden=!g.img;if(g.img)$('signImg').src=g.img;$('signImg').alt=g.txt;$('signTxt').textContent=g.txt;$('signBody').innerHTML=g.html||'';showPanel('pSign')}};$('openTasks').onclick=()=>showPanel('pTasks');document.querySelector('.tr .cc').onclick=()=>showPanel('pGear');
 $('shopList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.gbuy)buyG(b.dataset.gbuy);else if(b.dataset.buy)buy(b.dataset.buy);else if(b.dataset.put)putOut(b.dataset.put)};$('openCase').onclick=()=>showPanel('pCase');document.querySelector('.tr .fc').onclick=()=>showPanel('pCase');$('cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cf=b.dataset.k;renderCase();save()};$('openGuide').onclick=()=>showPanel('pGuide');$('openHab').onclick=()=>showPanel('pHab');$('openSet').onclick=()=>showPanel('pSet');$('uiDn').onclick=()=>{const i=UISTEPS.indexOf(uiScale);if(i>0){uiScale=UISTEPS[i-1];try{localStorage.setItem(KEY+'.ui',uiScale)}catch(e){}applyUi()}};$('uiUp').onclick=()=>{const i=UISTEPS.indexOf(uiScale);if(i<UISTEPS.length-1){uiScale=UISTEPS[i+1];try{localStorage.setItem(KEY+'.ui',uiScale)}catch(e){}applyUi()}};
@@ -8458,7 +8475,8 @@ addEventListener('keydown',e=>{
  if(map[k]){keys[map[k]]=1;if(inGame)e.preventDefault()}
  if((k==='b'||k==='z')&&!e.repeat)setZoom(!zoom);
  if(zoom&&(k==='+'||k==='='))setZl((st.zl==null?1:st.zl)+.1);if(zoom&&(k==='-'||k==='_'))setZl((st.zl==null?1:st.zl)-.1);
- if(k==='c'&&!e.repeat)setCrouch(!crouch);
+ if(k==='c'&&!e.repeat)setMove(crouch?'walk':'crouch');
+ if(k==='r'&&!e.repeat)setMove(running?'walk':'run');
  if(k==='e'&&!e.repeat)setSit(!sitting);
  if(k==='m'&&!e.repeat)setSound(!soundOn);
  if(k==='p'&&!e.repeat)setCam(!camOn);
@@ -9366,7 +9384,10 @@ function pondTick(dt){const B=Z&&Z.wdBox;if(!B)return;const on=st.season==='s'&&
  const vis=on&&!!B.M;if(B.M){B.M.root.visible=vis;for(const k of B.kids)k.M.root.visible=vis}
  if(vis){B.t+=dt*.035;const at=u=>{const a=u*6.283;return new V3(B.c.x+Math.cos(a)*3.2,0,B.c.z+Math.sin(a)*2.2)};
   const p=at(B.t),q=at(B.t+.01);B.M.root.position.copy(p);face(B.M,q.x-p.x,q.z-p.z);if(B.hb)B.hb.pos.copy(p);
-  B.kids.forEach((k,i)=>{k.ph+=dt*3;const u=B.t-.035*(i+1)-.006*Math.sin(k.ph*.7),a=at(u),b=at(u+.01),j=.12*Math.sin(k.ph+i);a.x+=(b.z-a.z)*j*20;a.z-=(b.x-a.x)*j*20;k.M.root.position.copy(a);face(k.M,b.x-a.x,b.z-a.z)})}
+  B.kids.forEach((k,i)=>{k.ph+=dt;const u=B.t-.032*(i+1)-.004*Math.sin(k.ph*.6+i),a=at(u),b=at(u+.01),tx=b.x-a.x,tz=b.z-a.z,tl=Math.hypot(tx,tz)||1,w=.22*Math.sin(k.ph*.8+i*1.7);
+   a.x+=-tz/tl*w;a.z+=tx/tl*w;a.y=Math.sin(k.ph*1.6+i)*.012;   // a gentle side-to-side weave, at right angles to the path
+   const P=k.M.root.position,mx=a.x-P.x,mz=a.z-P.z;if(k.yaw==null)k.yaw=Math.atan2(-tz,tx);if(Math.hypot(mx,mz)>.0005){const want=Math.atan2(-mz,mx);let d=want-k.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));k.yaw+=d*Math.min(1,dt*3)}
+   P.copy(a);k.M.root.quaternion.setFromAxisAngle(UP,k.yaw)})}   // turn smoothly toward where it's going
  if(!B.msg&&Math.hypot(player.x-B.x,player.z-B.z)<9){B.msg=1;toast(vis?'A wood duck hen is leading her ducklings! They hatched in that nest box, and the day after, they jumped out and dropped into the water.':'A wood duck nest box on a post. Wood ducks nest in tree holes, and these boxes give them a safe spot. The metal cone keeps raccoons and snakes from climbing up.',true)}
  if(Z.slides&&!Z.slMsg)for(const sl of Z.slides)if(Math.hypot(player.x-sl.x,player.z-sl.z)<2.2){Z.slMsg=1;toast('A beaver slide: a smooth, muddy chute worn into the bank where beavers slip in and out of the water and drag branches down to the pond.',true)}}
 function drawGC(){const f=d=>new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}),li=(d,t,w)=>`<li style="border-left:3px solid #c9a227;padding:2px 0 2px 10px"><b>${d}</b> · ${t} <i style="color:var(--mute)">— ${w}</i></li>`;
